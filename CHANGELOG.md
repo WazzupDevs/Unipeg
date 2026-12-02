@@ -1,5 +1,10 @@
 # Değişiklik kaydı
 
+## 2026-12-02 — R01 ilk karar kıyası
+
+- T1–T3 yeni bir Actual Budget dosyasında tekrarlandı ve tarihli defterle kontrol edildi.
+- Gözlenen işlem sayısı, koşullu ilk girdi adayları ve dengeli saha kıyası için ikinci sentetik kart belgelendi.
+
 ## 2026-12-02 — UniPeg GitHub bağlantısı
 
 - Proje sahibinin izniyle public UniPeg deposuna mevcut başlangıç commit’i korunarak temel ve R01 geçmişi aktarıldı.

@@ -61,3 +61,5 @@ Erişim satırları ilk ekran gözlemidir. Hesap arkasındaki işlev hakkında s
 ## Ürün hipotezine etkisi
 
 Günlük tahmin ve tarihli senaryo işlevi için açık karşı kanıt var. Kalan hipotez, öğrencinin aynı güvenilir tarih/etki cevabını daha az ilk giriş ve yeniden düzenleme ile alması, belirsiz tutarı doğru okuması ve beklenen geliri mevcut para sanmamasıdır. Bir sonraki yetkili ölçümde aynı cihaz ve taze çalışma alanı kullanılır. Açılıştan ilk açıklanabilir cevaba süre, yapılan etkileşim ve zorunlu alan sayısı, geri dönüşler, yönlendirme ihtiyacı ve yanlış kesinlik kaydedilir. Bu masa başı oturumu hız, kullanım kolaylığı ve bölgesel erişim sıralaması üretmez.
+
+Aynı T1–T3 kartının yeni boş bütçede tekrarı, tarihli defter karşılaştırması ve saha taslağı [tekrarlanabilir kıyasta](R01-repeatable-benchmark.md) yer alır.

@@ -10,10 +10,10 @@
 |---|---|
 | Vizyon, ilkeler ve ajan talimatları | Temel dokümantasyon hazır. |
 | Araştırma paketleri, yöntem ve sıra | 12 paket. Öncüller ve karar bağlantıları kayıtlı. |
-| R01 | IN_PROGRESS. 26 kayıtlı kaynak, ülke matrisi, iki açık rakipte sentetik uygulama testi, altı kayıtlı rakipte erişim gözlemi ve araştırma protokolü. |
+| R01 | IN_PROGRESS. 26 kayıtlı kaynak, ülke matrisi, iki açık rakipte sentetik uygulama testi, altı kayıtlı rakipte erişim gözlemi ve araştırma protokolü. Tarihli defter ile Actual Budget’ta T1–T3 tekrarlandı. [Girdi adayları ve saha kıyası](docs/research/R01-repeatable-benchmark.md) hazır. |
 | R01 açık | Öğrenci görüşmeleri, ödeme/tutundurma ve pilot kanal kanıtı, tam çevrimdışı ve mobil doğrulama, eşit kurulum süreleri, erişim engelli işlevler ve bağımsız inceleme. |
 | R02–R12 | NOT_STARTED. Soru setleri ve bağımlılıklar hazır. |
-| Kararlar | AP01–AP04 Master V1.0 kaynaklı. D01–D15 RESEARCH_REQUIRED. D01/D02/D11/D13’e kanıt ve karşı kanıt eklendi. |
+| Kararlar | AP01–AP04 Master V1.0 kaynaklı. D01–D15 RESEARCH_REQUIRED. D01/D02/D11/D13 kanıtı kayıtlı. D02/D03/D04 tekrarlanabilir görev sonuçlarıyla güncellendi. |
 | Tasarım, risk ve test | Kavramsal taslak, 12 risk, 12 kabul kriteri, 28 sınır durumu. |
 | Ürün kodu | Geliştirme kapısı kapalı. |
 

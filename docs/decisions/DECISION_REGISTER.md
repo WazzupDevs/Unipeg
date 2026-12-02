@@ -31,7 +31,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 - **Problem** — Hangi ilk kullanım problemi sürümde çözülecek?
 - **Alternatifler** — Sadece kişisel karar / kişisel karar ve sınırlı katalog / ayrıca davet
-- **Araştırma bulguları ve girdiler** — **Kanıt** — Actual Budget v26.12.0’da T1 ve T2 tarih/tutarları gözlendi. T3’te boş tutar 0 oldu. FlyBudget değişken tutarda eski tahmini korudu. Öğrencinin eksik girdiyi açıklayan düşük emekli akışı sınamaya değer. **Karşı kanıt ve sınır** — Actual ücretsiz ve hesapsız aynı hesabı yapabildi. PocketSmith tarihli senaryoyu belgeliyor (S008, S024). Kâğıt ve takvim de hesap sonucu verebilir (S013). Kullanıcı hızı, anlaşılabilirlik ve tekrar kullanımı ölçülmedi. Katalog ve davet için ilave değer gözlenmedi. [Görev raporu](../research/R01-competitor-tasks.md)
+- **Araştırma bulguları ve girdiler** — **Kanıt** — Actual Budget v26.12.0’da T1 ve T2 tarih/tutarları gözlendi. Boş bütçede T1–T3 tekrarlandı. T3’te boş tutar 0 oldu ve 8. gün 680 TL kesin sayı olarak gösterildi. Tarihli defterde aynı gün 680 TL eksi bilinmeyen etkinlik tutarı. FlyBudget değişken tutarda eski tahmini korudu. Öğrencinin eksik girdiyi açıklayan düşük emekli akışı sınamaya değer. **Karşı kanıt ve sınır** — Actual ücretsiz ve hesapsız aynı hesabı yapabildi. PocketSmith tarihli senaryoyu belgeliyor (S008, S024). Kâğıt ve takvim de hesap sonucu verebilir (S013). Kullanıcı hızı, anlaşılabilirlik ve tekrar kullanımı ölçülmedi. Katalog ve davet için ilave değer ölçümü açık. [Görev raporu](../research/R01-competitor-tasks.md) ve [tekrarlanabilir kıyas](../research/R01-repeatable-benchmark.md)
 - **Maliyet etkisi** — Katalog ve sosyal kapsam bakım yükünü büyütür.
 - **Kullanıcı deneyimi etkisi** — İlk fayda ve boş durum akışları değişir.
 - **Risk** — Çekirdek doğrulanmadan kapsam artışı.
@@ -45,7 +45,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 - **Problem** — İlk sonucu güvenilir hesaplamak için hangi veri gerekli?
 - **Alternatifler** — Kısa elle giriş / koşullu kısa akış / kapsamlı profil
-- **Araştırma bulguları ve girdiler** — R03, R04, R07 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md).
+- **Araştırma bulguları ve girdiler** — R01 tekrarı, 5. güne kadarki ilk karar için mevcut bakiye, aday tutar ve vade içindeki planlı akışların yeterli olabildiği bir sentetik örnek sağlıyor. Eksik tutar için koşullu cevap mümkün. Öğrencinin bu girdileri ilk kullanımda sağlayabildiği R03, R04 ve R07 ile sınanacak. [Girdi adayları](../research/R01-repeatable-benchmark.md#ilk-cevap-için-sınanacak-girdi-adayları)
 - **Maliyet etkisi** — Soru bankası ve destek yükü değişir.
 - **Kullanıcı deneyimi etkisi** — Tamamlama ve sonuç açıklığı dengelenir.
 - **Risk** — Eksik veriyle sahte kesinlik, kayıt terk etme.
@@ -59,7 +59,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 - **Problem** — Belirsiz gelir ve ödeme sırası nasıl modellenir?
 - **Alternatifler** — Gelirsiz temel görünüm + senaryo / tarih aralığı / muhafazakâr tek tahmin
-- **Araştırma bulguları ve girdiler** — R03, R04 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md).
+- **Araştırma bulguları ve girdiler** — R01 tekrarında bursun tarihini değiştirmek 8. gün tahminini +530’dan −70’e taşıdı. Açılış bakiyesi 600 kaldı. T3’te bilinmeyen tutar için kesin bakiye öncesi ve koşullu kapanış ayrımı çıktı adayıdır. R03/R04 aynı gün işlem sırasını ve eksik gelir tarihini ayrıca sınayacak. [Tekrar sonuçları](../research/R01-repeatable-benchmark.md#üç-görevin-sonucu)
 - **Maliyet etkisi** — Hesap ve doğrulama karmaşıklığı değişir.
 - **Kullanıcı deneyimi etkisi** — İhtiyat ve anlaşılabilirlik etkilenir.
 - **Risk** — Şişirilmiş kullanılabilir bakiye veya çift sayım.

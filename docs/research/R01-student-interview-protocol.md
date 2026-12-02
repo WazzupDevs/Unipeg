@@ -36,7 +36,7 @@
 - “Etkinliğin fiyatını öğrenemediniz. Şu anda hangi kısmı hesaplayabilirsiniz? Hangi sonuç koşullu?”
 - “İnternet yok ve uygulama yakınınızdaki yerleri bilmiyor. Elinizdeki hangi bilgiyle devam eder, hangi cevabı yine de almak istersiniz?”
 
-İlk katılımcı grubunda T1'i kişinin mevcut yönteminde, ikinci grupta kartı görerek başlat. Öğrenme etkisi yüzünden aynı cevabı ikinci kez verdirme. Sıra, tutulan notta işaretlenir. Kavram değerlendirmesinde A/B/C, B/C/A, C/A/B sıralarını döndür. Önce T1–T3 cevaplarını kilitle, sonra kartları sırayla okut. Kart tercihi ile bir aracın görev başarısı ayrı not edilir.
+Yöntemleri ölçerken [iki eşdeğer sentetik kartı ve dönüşümlü sırayı](R01-repeatable-benchmark.md#saha-için-eşdeğer-ikinci-kart-ve-ölçüm) kullan. Keşif oturumu tek yöntemle yürüyorsa orijinal kart yeterli. İlk söylenen ve ilk doğru cevaba geçen süreyi ayrı kaydet. Sıra, cihaz ve boş/hazır başlangıç gözlem formuna yazılır. Kavram değerlendirmesinde A/B/C, B/C/A, C/A/B sıralarını döndür. Önce T1–T3 cevaplarını kilitle, sonra kartları sırayla okut. Kart tercihi ile bir aracın görev başarısı ayrı not edilir.
 
 ### Katılımcıya verilecek metin
 
@@ -61,7 +61,7 @@ Kartları aşağıdaki metinlerle okut. Bunlar araştırma kavramlarıdır.
 |---|---|
 | Oturum ve kapsam | Rastgele P-kodu, dil, kanal türü, konut/genel gelir düzeni, aile desteği türü, uluslararası/değişim, görev ve kart sırası |
 | Son gerçek olay | Gider türü, hangi vade veya gelir bilgisi eksikti, kullanılan yöntem, sonuç, 30 günlük sıklık kovası, karşı örnek |
-| Sentetik görev | T1/T2/T3 ayrı. Doğru / kısmi / yanlış / denenmedi. İlk cevap süresi, gerekirse yönlendirme, ilk açık tarihi/tutarı, mevcut ve planlı para ayrımı, bilinmeyen tutarın nasıl ele alındığı |
+| Sentetik görev | T1/T2/T3 ayrı. Doğru / kısmi / yanlış / denenmedi. İlk söylenen ve ilk doğru cevap süresi, kullanılan yöntem/kart, boş veya hazır başlangıç, etkileşim türleri ve gerekirse yönlendirme, ilk açık tarihi/tutarı, mevcut ve planlı para ayrımı, bilinmeyen tutarın nasıl ele alındığı |
 | Kavram | En anlamlı kart, kullanım durumu, ek bilgi isteme, tekrar kullanmama koşulu, gözlenen davranış ile sözlü tercihin ayrımı |
 | Değer | Mevcut ücretsiz/ücretli alternatif türü, niyet ve koşul, “hiçbiri” cevabı, harcamaya dair kanıtın kaynağı |
 | Uygulama sınırı | Hesap/ekran paylaşımı isteği, dil, gözlenmeyen/atlanmış alan, bağımsız ikinci göz için açık soru |

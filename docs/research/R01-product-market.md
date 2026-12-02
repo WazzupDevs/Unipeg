@@ -9,7 +9,7 @@
 
 Fransa ve İrlanda’nın ulusal öğrenci araştırmaları, Rusya’nın yaş ve kent kapsamı sınırlı üniversite alt grubu ve Türkiye’nin resmî burs takvimi ülke kanıtına eklendi. Bu veriler harcama kararı sıklığını, pilot erişimini ve ödeme isteğini ölçmüyor. Almanya’nın ana raporu, aile desteği ile çalışma gelirinin aynı öğrenci profillerinde birlikte gözlenebildiğini gösteriyor. [Ülke incelemesi](R01-country-evidence.md)
 
-Actual Budget’ın ücretsiz ve hesapsız web sürümündeki deneysel günlük tahmin, aday kahve ve geciken bursun tarihli etkisini doğru verdi. FlyBudget tarihli kalemlere izin verdi. Örnek veri ve eski satırların listede kalması nedeniyle aynı temiz günlük sonuç doğrulanamadı. Actual boş etkinlik bedelini sıfıra çevirdi, FlyBudget değişken tutarda eski 150 TL tahminini gösterdi. Aday ürün farkı, öğrencinin kişisel fiyatlarla ve belirsiz gelirle daha az girdi ve yorum yüküyle doğru karara varmasıdır. [Görev raporu](R01-competitor-tasks.md) ve [görüşme protokolü](R01-student-interview-protocol.md) bu hipotezin nasıl sınanacağını tanımlar.
+Actual Budget’ın ücretsiz ve hesapsız web sürümündeki deneysel günlük tahmin, aday kahve ve geciken bursun tarihli etkisini doğru verdi. FlyBudget tarihli kalemlere izin verdi. Örnek veri ve eski satırların listede kalması nedeniyle aynı temiz günlük sonuç doğrulanamadı. Actual boş etkinlik bedelini sıfıra çevirdi, FlyBudget değişken tutarda eski 150 TL tahminini gösterdi. Aday ürün farkı, öğrencinin kişisel fiyatlarla ve belirsiz gelirle daha az girdi ve yorum yüküyle doğru karara varmasıdır. [Görev raporu](R01-competitor-tasks.md) ve [görüşme protokolü](R01-student-interview-protocol.md) bu hipotezin nasıl sınanacağını tanımlar. [Kontrollü tekrar](R01-repeatable-benchmark.md), tarihli defterle üç görevi ve girdi adaylarını karşılaştırdı. Actual boş etkinliği 0,00 kabul edip 8. gün için 680 gösterdi. Gerçek bedel bilinmiyorsa defterin aynı cevabı koşullu `680 − x` olarak kalır.
 
 ## 2. Araştırmanın kapsamı
 
@@ -101,6 +101,7 @@ D01 için gelir öngörülebilirliğine göre gerçek olay sıklığı ve karş�
 
 - [x] Her araştırılan ülke için tarihli birincil kanıt veya açık kaynak boşluğu ve iddia sınırı.
 - [x] Aynı görev girdileriyle rakip matrisi. Belge, uygulama ve ilk ekran erişim gözlemi ayrıldı. Plan, ülke/cihaz ve sürüm sınırları kaydedildi.
+- [x] Boş bütçeden T1–T3 masa başı tekrarı, tarihli defter kontrolü, gözlenen arayüz işlemleri ve ikinci saha kartı.
 - [ ] Tam çevrimdışı ilk açılış, mobil/mağaza ve eşit koşullu ilk sonuç süresi. Erişim engelli akışlar izinli test hesabı veya cihaz gerektiriyor.
 - [ ] Segment ve konumlandırma hipotezlerinde saha kanıtı. İlk görev karşı örneği ve uygulanabilir görüşme protokolü hazır.
 - [x] D01, D02, D11 ve D13 için kanıt, karşı kanıt, etki, risk ve karar önkoşulu.
@@ -137,7 +138,7 @@ D01 için gelir öngörülebilirliğine göre gerçek olay sıklığı ve karş�
 | Adım | Yöntem | Teslim |
 |---|---|---|
 | 1. Pazar kanıtı | Birincil istatistikte tanımı, örneklemi ve yılı doğrula. Zamanlama, mali sıkıntı ve eğitim erişimini ayrı ölçü olarak izle. | [Ülke kanıt matrisi](R01-country-evidence.md) ve kalan boşluklar. |
-| 2. Rakip kıyası | Yedi çözüm/yönteme aynı görev ver. Belgeye ve izinli uygulama kullanımına dayanan gözlemleri ayır. | [Rakip görev matrisi](R01-competitor-tasks.md) ve erişim kaydı. Eşit süre ölçümü açık. |
+| 2. Rakip kıyası | Yedi çözüm/yönteme aynı görev ver. Belgeye ve izinli uygulama kullanımına dayanan gözlemleri ayır. | [Rakip görev matrisi](R01-competitor-tasks.md), erişim kaydı ve [tekrarlanabilir kıyas](R01-repeatable-benchmark.md). İnsan süre ölçümü açık. |
 | 3. Saha keşfi | 8–12 gönüllü yetişkin hedefle. Gelir düzeni, konut ve uluslararası duruma göre çeşitlendir. Son gerçek kararı ve kullanılan yöntemi sor. | [Görüşme protokolü](R01-student-interview-protocol.md) hazır. Kimliksiz saha örüntüleri henüz toplanmadı. |
 | 4. Kavram karşılaştırması | A/B/C sırasını değiştirerek aynı sentetik senaryoyu çöz. Süre, doğru ilk açık, gecikme anlatımı, algılanan yük ve geri dönme isteğini kaydet. | İlk fikir elemesi, hipotez ve karşı kanıt. |
 | 5. Ödeme araştırması | Ücretsiz kullanım ve ödeme niyetinin koşulunu sor. Sözlü niyet, mevcut ücretli alternatif ve gerçek davranışı ayrı kaydet. | D11, R09 ve kurum/öğrenci iş modeli girdisi. |

@@ -1,0 +1,12 @@
+# Student Life Economy — Ajan talimatları
+
+1. Yeni oturumda sırasıyla bu dosyayı, [PROJECT_STATE.md](PROJECT_STATE.md), [MASTER_INSTRUCTIONS.md](MASTER_INSTRUCTIONS.md), [Decision Register](docs/decisions/DECISION_REGISTER.md), [oturum devri](docs/management/SESSION_HANDOFF.md) ve görevle ilgili paketleri oku. Sohbet geçmişine dayanma.
+2. Araştırma, analiz, dokümantasyon ve teknik hazırlıkta otonom çalış. Temel ürün davranışını, sürüm kapsamını ve geri dönüşü zor mimari seçimleri proje sahibinin açık onayıyla kesinleştir. Bir önerinin onayı yoksa durumunu kayıtta koru.
+3. [Geliştirme kapısının](docs/management/ROADMAP.md) tüm koşulları sağlanana ve açık onay alınana kadar mobil uygulama, üretim backend'i ve canlı altyapı işlerine başlama. Phase 0'da marka, teknoloji ve V1 kapsamı açık kalır. Ücretli servis, CI/CD, canlı veritabanı ve deployment kurma.
+4. Kişisel beyan birincildir. Gerçekleşen kayıt, kişisel beyan, harici gözlem ve simülasyon çıktısı ayrı anlam taşır. Harici fiyat kişisel fiyatı kendiliğinden değiştiremez. Bilinmeyen, sıfır ve uygulanamaz ayrı tutulur. Kullanıcının mali verilerini araştırma notlarına veya Git'e taşıma.
+5. [Araştırma yöntemi](docs/research/RESEARCH_METHOD.md) ve [şablonla](docs/templates/RESEARCH_TEMPLATE.md) çalış. Açıp incelediğin kaynak için tam URL, erişim tarihi, kanıt ve sınırlama kaydet. Örnekleri sentetik olarak işaretle. Aynı kanıtı yeniden toplamak yerine kaynak kimliğine bağlan. Bir çalışmayı bağımsız inceleme ve kabul kriterleri olmadan tamamlanmış sayma.
+6. Önemli kararlar için [karar şablonunu](docs/templates/DECISION_TEMPLATE.md) kullan. Onaylayan kişi, tarih, kapsam ve yeniden değerlendirme koşulunu kaydet. Onaylanan ilkeleri sessizce değiştirme. Değişen kararın tarihi izini koru.
+7. Yalnızca Student Life Economy deposunda çalış. Uzak hedefi ve private erişimi doğrula. Geniş araştırma ve tasarımı anlamlı dallarda yürüt. Force-push, destructive reset, yetkisiz silme, görünürlük değişikliği veya başka projeye yazma. Token ve hassas veri commit etme. Uzak hedef senkronizasyonu doğrulanamazsa sonucu yerel olarak raporla.
+8. Her oturum sonunda durum, bulgular, değişen dosyalar, riskler, açık kararlar, commit bilgisi, blocker ve tek devam promptunu güncelle. Commit'in kendi hash'i dosyaya yazılamayacağından mevcut commit için ref veya mesaj kullan, kesin hash'i commit sonrası dış raporda ver. Kapasite daralınca yeni iş açmadan mevcut çıktıyı kalıcılaştır.
+
+Ürün sahibinin açık talimatı ile kapsamdaki değişiklikleri tarihçeye ve ilgili karar kaydına işle.

@@ -1,5 +1,11 @@
 # Değişiklik kaydı
 
+## 2026-12-02 — R01 ülke, rakip ve görüşme araştırması
+
+- S014–S026 eklendi. Türkiye, Almanya, Fransa, İrlanda ve Rusya bulguları kaynak sınırlarıyla güncellendi.
+- Actual Budget ve FlyBudget’ta sentetik görevler, altı kayıtlı rakipte erişim ve CFPB kâğıt yöntemi incelendi.
+- Görüşme protokolü, D01/D02/D11/D13 karşı kanıtı ve kalan araştırma kapıları kaydedildi.
+
 ## 2026-12-02 — R01 araştırma başlangıcı
 
 - `research/r01-product-market` dalında ilk 13 kaynak, rakip ve ülke ön bulguları ve test senaryoları kayda alındı.

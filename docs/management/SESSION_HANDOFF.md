@@ -1,22 +1,20 @@
 # Oturum devri
 
-**Oturum:** 2026-12-02, Phase 0.
+**Oturum** — 2026-12-02, Phase 0. R01 ülke ve rakip devam çalışması.
 
 | Alan | Kayıt |
 |---|---|
-| Tamamlanan işler | Başlangıç dokümantasyonu, 12 paket ve sıraları, karar ve risk kayıtları, sınır/kabul, veri ve maliyet çerçeveleri, R01 ayrıntılı plan ve ilk kaynak incelemesi. |
-| Değişen dosyalar | `main` 39 Markdown belgesi. R01 dalında rapor, araştırma dizini, kaynak sicili, karar kaydı, proje durumu, değişiklik kaydı ve bu devir güncellendi. Dosya listesi için `git show --stat main` ve `git diff --stat main..research/r01-product-market`. |
-| Yeni bulgular | PocketSmith tarihli alternatif nakit akışını belgeliyor. YNAB mevcut para ve öğrenci programıyla, Blackbullion öğrenci bütçelemesiyle örtüşüyor. Öğrenci çalışmalarındaki mali zorluk, gelir/vade karar sıklığı veya ödeme isteğini ölçmüyor. |
-| Açık kararlar | D01–D15 RESEARCH_REQUIRED. AP01–AP04 proje sahibinin Master V1.0 ilkelerini kaydeder. |
-| Engel ve bağlantı | GitHub bağlayıcısı repo oluşturamıyor ve tarayıcı/CLI kimliği yok. WazzupDevs hesabında repo oluşturabilecek oturum açılırsa yetkiyi doğrula ve yeni boş private repo oluştur. Alternatif olarak sahip yeni boş private repo açıp URL'sini bağlayabilir. Var olan bir hedefe veya private durumu doğrulanamayan depoya yazma. |
-| Araştırma kapsamı | R01 IN_PROGRESS. 13 birincil rapor bölümü, kurum özeti ve ürün belgesi kaydı var. Ülke boşlukları, rakip görevleri ve saha/ödeme kanıtı açık. R02–R12 NOT_STARTED. |
-| Git | `main`: `c3b1112`, `docs: establish Student Life Economy foundation`. Çalışma dalı `research/r01-product-market`, R01 başlangıç commit'i için `git rev-parse research/r01-product-market`. Uzak ref yok. |
-| Denetim kapsamı | Dosya ağacı, yerel bağlantılar, paket sırası ve bağımlılıkları, karar statüsü, kaynak kimlikleri, sentetik örnek hesabı ve sınır-kriter eşleşmesi. Ürün kodu ve bağımsız geliştirme denetimi henüz yok. |
+| Tamamlanan işler | Dal ZIP içindeki Git bundle’dan geri yüklendi. S001–S013 korundu. S014–S026, ülke matrisi, ürün belgeleri ve tarayıcı görev gözlemleri, öğrenci görüşme protokolü ve karar karşı kanıtı eklendi. |
+| Değişen dosyalar | [R01](../research/R01-product-market.md), [ülke kanıtı](../research/R01-country-evidence.md), [rakip görevleri](../research/R01-competitor-tasks.md), [protokol](../research/R01-student-interview-protocol.md), [kaynak sicili](../evidence/SOURCE_REGISTER.md), [karar kaydı](../decisions/DECISION_REGISTER.md), [araştırma dizini](../research/RESEARCH_INDEX.md), [değişiklik kaydı](../../CHANGELOG.md), [proje durumu](../../PROJECT_STATE.md) ve bu devir. |
+| Bulgular | Actual Budget’ta kahveyle 5. gün −50, kahvesiz +50, burs gecikince 8. gün −70, zamanındaysa +530. Boş etkinlik fiyatı 0,00 kaydoldu. FlyBudget zamanlanmış kalemleri aldı, eski tahmini veya önceki tarih satırlarını da gösterdi. Beş ülkede yeni belgeler, mevcut ABD kanıtıyla birlikte değerlendirildi. |
+| Açık kararlar | D01–D15 RESEARCH_REQUIRED. D01/D02/D11/D13 için karşı kanıt ve önkoşullar güncel. |
+| Riskler ve kanıt açıkları | T1/T2’de tarihli tahmin farklılaşma varsayımı zayıfladı. Daha az giriş emeği ve açık belirsizlik sunumu için kullanıcı testi gerekiyor. Türkiye’de tarihli ulusal öğrenci mikro verisi bulunamadı. Rus örneklemi yaş/kent bakımından dar. Ülke oranları eşdeğer değil. K01, K02–K03, K09, K11 izleniyor. |
+| Erişim ve Git | `main`: `c3b1112`. Önceki R01: `bd752b2`. Çalışma dalı `research/r01-product-market`, yeni commit mesajı `research: extend R01 market evidence and competitor tasks`. Beklenen GitHub hedefi 404, bağlı projelerde eşleşme yok. Yerel `origin` ve doğrulanmış uzak ref yok. Push yalnız yeni boş private hedef ve yazma yetkisi doğrulanınca yapılır. |
+| Denetim ve kapsam | R01 IN_PROGRESS, R02–R12 NOT_STARTED. Gözlenen ve belgeden çıkarılan iddialar, kaynak kimlikleri, işaretli sentetik aritmetik ve karar durumları kontrol edildi. Bağımsız inceleme, saha, ücretli davranış, mobil, tam çevrimdışı soğuk başlangıç ve eşit süre ölçümü açık. |
+| Yetki ve hazırlık | Katılımcı teması, ödeme ve ürün kodlaması yok. Ürün kararı sahibi onayına, bağımsız saha çalışması da araştırma ve temas onayına bağlı. |
 
-## En verimli sonraki görev
-
-R01 kaynak boşluklarını kapatmaya ve aynı sentetik görevle rakip kıyasına başla. İlk saha protokolünü kullanıma hazırla. Katılımcı daveti veya ücret gerektiren adıma gelinirse gerekli yetkiyi al. Depo erişimi sağlanırsa private görünürlüğü ve mevcut geçmişi doğrulayarak iki dalı gönder.
+## Devam promptu
 
 ```text
-Student Life Economy projesinde research/r01-product-market dalından devam et. AGENTS.md, PROJECT_STATE.md, MASTER_INSTRUCTIONS.md, docs/decisions/DECISION_REGISTER.md, docs/management/SESSION_HANDOFF.md ve docs/research/R01-product-market.md dosyalarını sırayla oku. Çalışma ağacı yoksa teslimdeki Git bundle'dan bu dalı aç. R01'in 13 kayıtlı kaynağını yeniden toplamadan §17'deki pazar kanıtı boşluklarını birincil kaynaklarla araştır. Sentetik görevi aynı koşullarla rakiplerde incele, dokümanı uygulama gözleminden ayır ve saha görüşme protokolünü hazırla. D01/D02/D11/D13 için kanıt ve karşı kanıtı işle. Açık onay olmadan ürün kararı verme, katılımcıya ulaşma, ödeme yapma veya kodlama başlatma. Kaynak sicilini, PROJECT_STATE.md ve SESSION_HANDOFF.md dosyalarını güncelleyip commit oluştur. Yalnız yeni boş private GitHub hedefi ve izin doğrulanırsa iki yerel dalı gönder.
+Student Life Economy projesinde research/r01-product-market dalından devam et. AGENTS.md ile başlayan oturum okuma sırasını izle. R01 kaynaklarını yeniden toplama. R01 görev raporundaki Actual Budget sonuçlarını ve FlyBudget sınırlarını bağımsız incelemeye hazırla. Sahip tarafından onaylanmış test hesabı/cihaz varsa kalan mobil, çevrimdışı ilk açılış ve eşit süre kıyaslarını aynı sentetik kartla çalıştır. Katılımcıya ulaşma yetkisi verilirse R01 protokolüyle ilk görüşmeleri yürüt, gerçek davranışı sözel ödeme niyetinden ayır ve D01/D02/D11/D13 karar girdilerini güncelle. Yetki yoksa protokol ve test planı üzerinden ilerle. Ürün kapsamı, ücretli işlem veya kodlama için açık sahip onayı gerekir. Push yalnız yeni boş private hedef ve yazma yetkisi doğrulanırsa main ve araştırma dalı için yapılır.
 ```

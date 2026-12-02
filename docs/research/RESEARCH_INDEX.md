@@ -6,7 +6,7 @@
 
 | Paket | Durum | Öncül çıktı | Beklenen teslim |
 |---|---|---|---|
-| [R01 — Ürün vizyonu, hedef kitle ve global rakipler](R01-product-market.md) | IN_PROGRESS | Yok | Segment karşılaştırması, rakip matrisi, sınanmış ve açık hipotezler, D01–D02 ve D11 girdileri. |
+| [R01 — Ürün vizyonu, hedef kitle ve global rakipler](R01-product-market.md) | IN_PROGRESS | Yok | Ülke kanıtı, rakip görevleri ve görüşme protokolü kayıtta. Saha ve bağımsız inceleme açık. D01, D02, D11 ve D13 girdileri. |
 | [R02 — Davranışsal ekonomi ve kullanıcı psikolojisi](R02-behavioral-economics.md) | NOT_STARTED | Yok | Bilimsel kanıt matrisi, tasarım ilkeleri, kanıt boşluğu ve kullanıcı testleri. |
 | [R03 — Kişisel yaşam modeli ve dinamik kayıt sistemi](R03-personal-life-model.md) | NOT_STARTED | R01, R02 | Kavramsal veri sözlüğü, dallanma haritası, koşullu ilk simülasyon girdi sözleşmesi. |
 | [R04 — Finansal simülasyon motoru](R04-financial-simulation.md) | NOT_STARTED | R03 | Matematiksel kurallar, örnek defterler ve ödeme sırası/çift sayım testleri. |

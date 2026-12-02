@@ -16,13 +16,13 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 ### D01 — Öncelikli öğrenci segmenti
 
 - **Problem** — Kimin en sık ve en yoğun karar ihtiyacı var?
-- **Alternatifler** — Düzensiz gelirli öğrenci / ailesi destekleyen öğrenci / Erasmus öncelikli
-- **Araştırma bulguları ve girdiler** — R01, R02 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md). R01 ilk geçişte S001–S005 ile mali sıkıntı ve yaşam koşulu farklarını kaydetti. Günlük karar sıklığı ve segment üstünlüğü için saha kanıtı açık.
+- **Alternatifler** — Düzensiz gelirli öğrenci / öngörülebilir aile desteği alan öğrenci / Erasmus ve uluslararası öğrenci önceliği. Kesişimler ayrı işaretlenir.
+- **Araştırma bulguları ve girdiler** — **Kanıt** — S017’de gecikmiş/ödenmemiş gider, S019 ve S020’de konut ve gelir kaynağı farklılıkları görüldü. Bunlar gelir tarihi, nakdî/ayni aile desteği ve konutun ayrı sorgulanmasını destekliyor. **Karşı kanıt ve sınır** — S015 belirli burs/kredi alıcısında aylık takvim sunuyor. S018’de dönem içi çalışma durumuna göre mali zorlukta belirgin fark yok. Çalışma durumu ve gelir düzensizliği eşdeğer değildir. S019 yetişkinlerin tümünü temsil etmiyor. Erasmus için karşılaştırmalı karar sıklığı verisi yok. [Ülke kanıtı](../research/R01-country-evidence.md)
 - **Maliyet etkisi** — Katılımcı bulma ve dil/destek yükü değişir.
 - **Kullanıcı deneyimi etkisi** — Kısa soru akışındaki öncelik değişir.
 - **Risk** — Yanlış segment ve kampüs yanlılığı.
 - **İlişkili kararlar** — D02, D03, D13
-- **Önerilen yaklaşım** — Düzensiz gelirli yetişkin öğrenciyi ilk araştırma hipotezi olarak sınamak.
+- **Önerilen yaklaşım** — Aynı 30 günlük olay sorusunu düzenli/düzensiz ve değişim profillerine ver. Sıfır ihtiyaç ve mevcut yöntemle başarılı kararları da say. Karar önkoşulu, benzer konut/gelir desteği koşullarında gözlenen olay sıklığı ve etkisi ile R02 bulgusu. [Görüşme protokolü](../research/R01-student-interview-protocol.md)
 - **Durum** — RESEARCH_REQUIRED
 - **Onay tarihi** — Açık
 - **Yeniden değerlendirme** — Segment veya ihtiyaç sıklığına dair karşı kanıt.
@@ -31,12 +31,12 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 - **Problem** — Hangi ilk kullanım problemi sürümde çözülecek?
 - **Alternatifler** — Sadece kişisel karar / kişisel karar ve sınırlı katalog / ayrıca davet
-- **Araştırma bulguları ve girdiler** — R01, R03–R11 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md). R01 S008 ve S012 ile tarihli simülasyon ve öğrenci bütçelemesinde rekabeti belgeledi. İlk karar görevi kıyaslanmadı.
+- **Araştırma bulguları ve girdiler** — **Kanıt** — Actual Budget v26.12.0’da T1 ve T2 tarih/tutarları gözlendi. T3’te boş tutar 0 oldu. FlyBudget değişken tutarda eski tahmini korudu. Öğrencinin eksik girdiyi açıklayan düşük emekli akışı sınamaya değer. **Karşı kanıt ve sınır** — Actual ücretsiz ve hesapsız aynı hesabı yapabildi. PocketSmith tarihli senaryoyu belgeliyor (S008, S024). Kâğıt ve takvim de hesap sonucu verebilir (S013). Kullanıcı hızı, anlaşılabilirlik ve tekrar kullanımı ölçülmedi. Katalog ve davet için ilave değer gözlenmedi. [Görev raporu](../research/R01-competitor-tasks.md)
 - **Maliyet etkisi** — Katalog ve sosyal kapsam bakım yükünü büyütür.
 - **Kullanıcı deneyimi etkisi** — İlk fayda ve boş durum akışları değişir.
 - **Risk** — Çekirdek doğrulanmadan kapsam artışı.
 - **İlişkili kararlar** — D01, D03–D11, D14
-- **Önerilen yaklaşım** — Kişisel harcama etkisini önce ayrı test etmek.
+- **Önerilen yaklaşım** — Kişisel akışı, mevcut yöntem ve rakiple aynı girdilerde karşılaştır. İlk doğru cevap süresi, bilinmeyenin işlenişi ve mevcut/planlı para ayrımı için öğrenci kanıtı gerekir. Katalog ve davet faydası ile maliyeti ayrıca R06/R08’de araştırılır. R03–R07 hesap ve akış önkoşullarını birlikte doğrular.
 - **Durum** — RESEARCH_REQUIRED
 - **Onay tarihi** — Açık
 - **Yeniden değerlendirme** — İlk görev başarısı veya bağlılık yetersiz kalırsa.
@@ -157,12 +157,12 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 - **Problem** — Çekirdek değeri koruyan sürdürülebilir gelir nasıl oluşur?
 - **Alternatifler** — Freemium / kurum lisansı / şeffaf fırsatlar / karma model
-- **Araştırma bulguları ve girdiler** — R01, R09, R10, R11 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md). R01 S007 öğrenciye bir yıllık teklif belgeliyor. Yerel ödeme isteği, fiyat esnekliği ve kurum alım davranışı açık.
+- **Araştırma bulguları ve girdiler** — **Kanıt** — PocketSmith ve Goodbudget ücretsiz/ücretli plan ayırıyor (S024, S026). Blackbullion kurumlara öğrenci finansı teklifi sunuyor (S012). **Karşı kanıt ve sınır** — Actual ve FlyBudget ücretsiz alternatif (S021–S023), YNAB kayıt doğrulamasıyla bir yıl ücretsiz sunuyor (S007). S017–S019’daki mali baskı ve öğrenci beyanı ödeme davranışını ölçmüyor. Kurumsal lisans fiyatı, bütçe sahibi, alım süresi ve yenileme doğrulanmadı.
 - **Maliyet etkisi** — Mağaza, operasyon ve destek payı değişir.
 - **Kullanıcı deneyimi etkisi** — Ücretsiz kapsam ve güven algısı etkilenir.
 - **Risk** — Ödeme zayıf, sponsor etkisi, kişisel veri riski.
 - **İlişkili kararlar** — D02, D05, D06, D10, D12
-- **Önerilen yaklaşım** — Ödeme isteğini ve ticari ayrımı önce kanıtlamak.
+- **Önerilen yaklaşım** — Görüşmede ücretsiz ikame, daha önce ödenmiş alternatif ve sözlü niyeti ayrı kaydet. R09 için ayrı onaylı davranış kanıtı, kurum alım verisi ve düşük/orta/yüksek senaryo maliyeti ile R10/R11 gizlilik ve işletme sınırları gerekir. Fırsat geliri için AP03 geçerlidir.
 - **Durum** — RESEARCH_REQUIRED
 - **Onay tarihi** — Açık
 - **Yeniden değerlendirme** — Düşük kullanım, katkı marjı veya güven kaybı.
@@ -184,13 +184,13 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 ### D13 — Pilot pazar ve kanal
 
 - **Problem** — Hangi pazar araştırma ve organik dağıtım için ilk sırada?
-- **Alternatifler** — Türkiye / Almanya / çok pazarlı küçük pilot / başka aday
-- **Araştırma bulguları ve girdiler** — R01, R06, R09, R10, R12 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md). R01 ülke kanıtı ölçü ve yıl bakımından heterojen. Türkiye ve Almanya pilot erişimi ayrıca doğrulanacak.
+- **Alternatifler** — Türkiye / Almanya / çok pazarlı küçük pilot / Fransa, İrlanda, ABD veya Rusya gibi başka aday
+- **Araştırma bulguları ve girdiler** — **Kanıt** — Türkiye’de YÖK kapsamı ve GSB takvimi (S014–S015), Almanya’da ulusal yaşam profilleri (S002/S020), Fransa ve İrlanda’da ülke anketleri (S017–S018) çalışma evreni ve görüşme soruları için dayanak sunuyor. **Karşı kanıt ve sınır** — Türkiye’de temsili tarihli öğrenci verisi yok. Almanya verisi 2021, Rusya S019 yaş/kent kısıtlı, ABD S004 farklı ölçü. Hiçbiri sahaya erişim, mağaza uygunluğu, dağıtım veya ödemeyi göstermiyor. Araştırma ortamında PocketGuard bölge uyarısı, coğrafi erişimin ayrıca test edilmesi gerektiğine işaret ediyor. [Ülke kanıtı](../research/R01-country-evidence.md)
 - **Maliyet etkisi** — Yerelleştirme ve saha maliyeti değişir.
 - **Kullanıcı deneyimi etkisi** — Dil, fiyat kapsamı ve erişim etkilenir.
 - **Risk** — Yetersiz saha erişimi veya mevzuat engeli.
 - **İlişkili kararlar** — D01, D06, D09–D11
-- **Önerilen yaklaşım** — Türkiye erişimini doğrulayıp Almanya örneğiyle kıyaslamak.
+- **Önerilen yaklaşım** — Türkiye ve Almanya’yı aynı saha erişimi, dil, organik kanal ve çalışma yükü şablonunda karşılaştır. R06 izinli veri, R10 hukuk/mağaza, R12 organik kanal ve R09 maliyet çıktısı olmadan pazar seçimine geçme.
 - **Durum** — RESEARCH_REQUIRED
 - **Onay tarihi** — Açık
 - **Yeniden değerlendirme** — Katılımcı, dil veya dağıtım varsayımları çürütülürse.

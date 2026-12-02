@@ -2,9 +2,9 @@
 
 - **Tarih (TSİ)** — 2026-12-02
 - **Faz** — Phase 0 — Project Foundation. Araştırma ve ürün tasarımı.
-- **Kanonik başlangıç** — `main`, başlangıç commit'i `c3b1112`.
+- **Kanonik başlangıç** — GitHub `main`, başlangıçta UniPeg README commit’i `0107cc5`, ardından proje temeli. Orijinal temel commit’i `c3b1112`.
 - **Aktif araştırma dalı** — `research/r01-product-market`.
-- **Private GitHub** — Yerel dal teslimi. `origin` yok. WazzupDevs altında beklenen depo sorgusu 404 döndü ve bağlı depolarda proje adı eşleşmedi. Yeni boş private hedef ve yazma yetkisi doğrulanamadı.
+- **GitHub** — [WazzupDevs/Unipeg](https://github.com/WazzupDevs/Unipeg), public. Proje sahibi bu hedefi ve mevcut README geçmişine eklemeyi yetkilendirdi. `main` temel belgeleri, `research/r01-product-market` araştırma ve oturum kayıtlarını taşır. UniPeg depo adıdır. D15 marka kararı açıktır.
 
 | Alan | Durum |
 |---|---|

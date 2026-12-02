@@ -9,7 +9,7 @@
 | AP03 | Özel veri, sosyal katman ve ticari çıkar | Gizlilik, opsiyonel sosyal ve reklam/sponsor sınırları Master V1.0 §3, §5'te belirlendi. | Veri paraya çevrilmez. Özel ve sosyal veri ayrımı güven ve moderasyon çalışması gerektirir. | P11–P12, R08–R11 | Mali veri satışı ve reklamverene özel veri akışı yasak. Sponsor sıralamayı etkileyemez. Sosyal katılım isteğe bağlı. APPROVED | 2026-12-02, proje sahibi Master V1.0. Yalnızca açık sahip değişikliğiyle. |
 | AP04 | Araştırma önceliği ve teslim denetimi | Kapsam ve geliştirme kapısı Master V1.0 §0, §10–15'te doğrudan verildi. | Araştırma ve denetim süresi ayrılır. Sürüm kararından önce üretim yatırımı önlenir. | R01–R12, ROADMAP | Phase 0, private Git hedefi ve açık geliştirme onayı. APPROVED | 2026-12-02, proje sahibi Master V1.0. Faz ilerlemesi kapı koşullarına bağlı. |
 
-Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCIPLES.md) ve [Master Instructions](../../MASTER_INSTRUCTIONS.md) belgesindedir. AP kayıtları kaynak talimattan devralınmıştır.
+Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCIPLES.md) ve [Master Instructions](../../MASTER_INSTRUCTIONS.md) belgesindedir. AP kayıtları kaynak talimattan devralınmıştır. Proje sahibi 2026-12-02’de yalnız [WazzupDevs/Unipeg](https://github.com/WazzupDevs/Unipeg) için public görünürlüğü ve deponun ilk README commit’ini koruyan aktarımı yetkilendirdi. Genel depo kuralı ve ürün kararlarının onay kapısı geçerlidir.
 
 ## Açık kararlar
 

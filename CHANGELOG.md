@@ -1,5 +1,10 @@
 # Değişiklik kaydı
 
+## 2026-12-02 — UniPeg GitHub bağlantısı
+
+- Proje sahibinin izniyle public UniPeg deposuna mevcut başlangıç commit’i korunarak temel ve R01 geçmişi aktarıldı.
+- Çalışma hedefi ve aktarımın commit kimliği eşlemesi kaydedildi.
+
 ## 2026-12-02 — R01 ülke, rakip ve görüşme araştırması
 
 - S014–S026 eklendi. Türkiye, Almanya, Fransa, İrlanda ve Rusya bulguları kaynak sınırlarıyla güncellendi.

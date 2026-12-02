@@ -17,7 +17,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 - **Problem** — Kimin en sık ve en yoğun karar ihtiyacı var?
 - **Alternatifler** — Düzensiz gelirli öğrenci / ailesi destekleyen öğrenci / Erasmus öncelikli
-- **Araştırma bulguları ve girdiler** — R01, R02 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md).
+- **Araştırma bulguları ve girdiler** — R01, R02 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md). R01 ilk geçişte S001–S005 ile mali sıkıntı ve yaşam koşulu farklarını kaydetti. Günlük karar sıklığı ve segment üstünlüğü için saha kanıtı açık.
 - **Maliyet etkisi** — Katılımcı bulma ve dil/destek yükü değişir.
 - **Kullanıcı deneyimi etkisi** — Kısa soru akışındaki öncelik değişir.
 - **Risk** — Yanlış segment ve kampüs yanlılığı.
@@ -31,7 +31,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 - **Problem** — Hangi ilk kullanım problemi sürümde çözülecek?
 - **Alternatifler** — Sadece kişisel karar / kişisel karar ve sınırlı katalog / ayrıca davet
-- **Araştırma bulguları ve girdiler** — R01, R03–R11 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md).
+- **Araştırma bulguları ve girdiler** — R01, R03–R11 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md). R01 S008 ve S012 ile tarihli simülasyon ve öğrenci bütçelemesinde rekabeti belgeledi. İlk karar görevi kıyaslanmadı.
 - **Maliyet etkisi** — Katalog ve sosyal kapsam bakım yükünü büyütür.
 - **Kullanıcı deneyimi etkisi** — İlk fayda ve boş durum akışları değişir.
 - **Risk** — Çekirdek doğrulanmadan kapsam artışı.
@@ -157,7 +157,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 - **Problem** — Çekirdek değeri koruyan sürdürülebilir gelir nasıl oluşur?
 - **Alternatifler** — Freemium / kurum lisansı / şeffaf fırsatlar / karma model
-- **Araştırma bulguları ve girdiler** — R01, R09, R10, R11 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md).
+- **Araştırma bulguları ve girdiler** — R01, R09, R10, R11 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md). R01 S007 öğrenciye bir yıllık teklif belgeliyor. Yerel ödeme isteği, fiyat esnekliği ve kurum alım davranışı açık.
 - **Maliyet etkisi** — Mağaza, operasyon ve destek payı değişir.
 - **Kullanıcı deneyimi etkisi** — Ücretsiz kapsam ve güven algısı etkilenir.
 - **Risk** — Ödeme zayıf, sponsor etkisi, kişisel veri riski.
@@ -185,7 +185,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 - **Problem** — Hangi pazar araştırma ve organik dağıtım için ilk sırada?
 - **Alternatifler** — Türkiye / Almanya / çok pazarlı küçük pilot / başka aday
-- **Araştırma bulguları ve girdiler** — R01, R06, R09, R10, R12 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md).
+- **Araştırma bulguları ve girdiler** — R01, R06, R09, R10, R12 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md). R01 ülke kanıtı ölçü ve yıl bakımından heterojen. Türkiye ve Almanya pilot erişimi ayrıca doğrulanacak.
 - **Maliyet etkisi** — Yerelleştirme ve saha maliyeti değişir.
 - **Kullanıcı deneyimi etkisi** — Dil, fiyat kapsamı ve erişim etkilenir.
 - **Risk** — Yetersiz saha erişimi veya mevzuat engeli.

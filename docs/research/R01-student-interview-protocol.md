@@ -29,6 +29,8 @@
 3. “Son 30 günde benzer karar kaç defa gündeme geldi?” Önce açık uçlu cevap al. Notta 0 / 1 / 2–3 / 4+ / hatırlamıyor kullan. Aynı bütçe açığı için tekrarlanan kontrolleri ayrı harcama kararı sayma.
 4. “Paranın ne zaman geleceğini baştan bildiğiniz ve işin hızlı çözüldüğü bir örnek oldu mu?” Gelirin/tutarın değişmesi, aileden doğrudan destek, kredi kartı, ortak etkinlik ve hiç karar ihtiyacı olmaması olası karşı örneklerdir. Bunları önce söylemeden sor. Sonuç zorunlu gider, isteğe bağlı gider, ertelenen sosyal katılım veya sonuçsuz olarak kodlanır.
 
+**Değişim deneyimi olan öğrencide ek modül.** Temel görev tamamlandıktan sonra ve zaman varsa [hibe zamanlaması kartı](R01-mobility-grant-timing.md) uygulanabilir. Sonuçları temel görev puanına katma.
+
 **Sentetik görev.** Aşağıdaki katılımcı metnini ver. [Cevap anahtarı](R01-competitor-tasks.md#test-kartı-ve-beklenen-sonuç) moderatörde kalır. T1, T2 ve T3 aynı değerlerle ve bağımsız başlangıç durumlarıyla sorulur. T4, internetsiz ve kataloğu boş varsayan masa başı kavram sorusudur. Cihaz testi diye kodlama. Gerçek hesap kullanımı ve ürün prototipi bu görüşme için şart değildir.
 
 - “Kahveyi eklerseniz ilk zorunlu ödeme hangi gün ve ne kadar açık verir? Kahve çıkarılınca o gün kaç kalır?”

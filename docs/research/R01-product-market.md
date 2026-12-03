@@ -1,7 +1,7 @@
 # R01 — Ürün vizyonu, hedef kitle ve global rakipler
 
 - **Durum** — IN_PROGRESS
-- **Çalışma tarihi (TSİ)** — 2026-12-02
+- **Çalışma tarihi (TSİ)** — 2026-12-02–2026-12-03
 - **Kararlar** — D01, D02, D11, D13
 - **İnceleme** — Masa başı kanıtı ve ilk görev gözlemleri kaydedildi. Bağımsız inceleme ve saha çalışması bekliyor.
 
@@ -109,13 +109,16 @@ D01 için gelir öngörülebilirliğine göre gerçek olay sıklığı ve karş�
 
 ## 17. Eksik bilgiler ve doğrulanmamış iddialar
 
-- **Türkiye.** YÖK’ün kurum kapsamlı öğrenci sayısı ve GSB’nin resmî burs takvimi doğrulandı. Ulusal temsili öğrenci bazında tarihli gelir, gecikme, vade ve karar sıklığı verisi açık. TÜİK 53897 ve İstanbul 2026 anketi doğrudan/uygun yöntemle doğrulanamadı. İPA’nın açılabilen yerel 2023/24 yöntemi kullanıldı. [Ülke incelemesi](R01-country-evidence.md)
+- **Türkiye.** YÖK’ün kurum kapsamlı öğrenci sayısı ve GSB’nin resmî burs takvimi doğrulandı. Ulusal temsili öğrenci bazında tarihli gelir, gecikme, vade ve karar sıklığı verisi açık. TÜİK 53897 göstergesi resmi 6.15 tablosu üzerinden okundu, kişisel nakit akışını ölçmüyor. İPA için 2023/24 yöntemi ve 2024 yurt/kira ayrımı var. İstanbul 2026 anketinin yöntem ve örneklemi doğrulanmadı. [Ülke incelemesi](R01-country-evidence.md)
 - **Almanya dışı Avrupa.** Fransa ve İrlanda ülke kaynakları okundu. Ölçülen dönem, ölçek ve yanıt kapsamı değişiyor. Bir ülke sıralaması kurulmadı.
+- **Değişim öğrencileri.** S052–S054 hibe sürecini ve ödeme deneyimini kaynak türüyle birlikte belgeliyor. Kurum bazında gerçekleşme ve madde paydası, ertelenen ilk gider, karar sıklığı ve segmentin ürün kullanımı açık. [Hibe araştırması](R01-mobility-grant-timing.md)
 - **Rusya.** Doğrudan üniversite alt grubu bulundu. Yaş, kent ve internet sınırı var. Yetişkin öğrencilerin tarihli gelir ve gider nakit akışı açık.
 - **Rakipler.** Actual Budget ve FlyBudget açık yüzeylerinde sentetik görevler çalıştırıldı. Mobil, tam çevrimdışı ilk kullanım, coğrafi mağaza/plan erişimi ve eşit zamanlı ilk kullanım kıyası açık. Hesap veya cihaz engelleri [görev raporunda](R01-competitor-tasks.md).
 - **Saha, ödeme ve inceleme.** Görüşme protokolü hazır. Görüşme, kurum satın alma araştırması, ödeme, tutundurma doğrulaması ve bağımsız inceleme yürütülmedi.
 
 ## 18. Kaynakça
+
+S052–S056 ile Erasmus hibe zamanlaması, TÜİK eğitim harcaması göstergesi ve İPA’nın 2024 yerel barınma bağlamı eklendi. [Kaynak sicili](../evidence/SOURCE_REGISTER.md).
 
 - S001 — EUROSTUDENT 8, koşullar özeti. 2021–2024 turu, 2024 raporu. Erişim 2026-12-02. [Birincil kaynak](https://eurostudent.eu/download_files/documents/Eurostudent8_2024_bf.pdf#page=187).
 - S002 — Deutsches Studierendenwerk, 22. Sozialerhebung. Mayıs–Eylül 2021 saha. Erişim 2026-12-02. [Birincil kaynak](https://www.studierendenwerke.de/themen/hochschulpolitik/sozialerhebung).

@@ -1,11 +1,11 @@
 # Ülke araştırma dizini
 
-R06 kapsamında yerel fiyat verisi araştırması başlamadı. R01'de okunan pazar verisi fiyat gözlemi değildir. D13 pilot kararı açıktır.
+R06 kapsamında Sakarya ve Frankfurt kaynak yapısı çalışıldı. R01 ülke ve hareketlilik kanıtı ayrı. Bir kampüs veya ülke kataloğu yayımlanmadı. D13 pilot kararı açık.
 
 | Ülke/bölge | Durum | Araştırma giriş noktası |
 |---|---|---|
-| Türkiye | NOT_STARTED | Üniversite ve kampüs kimliği, yemekhane ve belediye/ulaşım kaynak yapısı, yaşam bölgesi. |
-| Almanya | NOT_STARTED | Üniversite ve kampüs ayrımı, Studierendenwerk hizmet ve koşulları, yerel ulaşım. |
+| Türkiye | IN_PROGRESS | Sakarya Esentepe kurumsal yemek erişimi ve eski tarife S033–S034. İPA 2024 yerel maliyet yöntemi S056. Güncel tarife ve yeniden yayın izni açık. |
+| Almanya | IN_PROGRESS | Frankfurt Westend Mensa Casino için tarih, alıcı koşulu ve işletmeci kaynağı S035. Yeniden yayın izni ve sistematik fiyat kapsamı açık. |
 | Almanya dışı Avrupa | NOT_STARTED | Önce ülke seçimi, yerel farklılık ve kurum veri kapsamı. |
 | ABD | NOT_STARTED | Kampüs hizmetleri, ücret/öğrenci koşulu ve yerelleştirme. |
 | Rusya | NOT_STARTED | Yerel dil, erişilebilir resmî kaynak ve dağıtım/hukuk koşulları. |

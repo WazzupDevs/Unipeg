@@ -58,8 +58,12 @@ R09/R11/R12 IN_PROGRESS. S042–S051, [kota ve gelir duyarlılığı](../finance
 
 R01–R12 ilk geçişte IN_PROGRESS. [Bağımsız inceleme dosyası](RESEARCH_REVIEW.md) D01–D15 kanıtlarını ve karşı kanıtları üç kapsam adayıyla birleştiriyor. [Ortak dönem kartında](../testing/CROSS_PERIOD_BUDGET_REVIEW.md) ilk 8 günde 50 TL harcama payı ve 4 Şubat’ta 180 TL açık aynı defterden çıktı. Altı değişiklik masa başında tekrar hesaplandı. Ürün kapsamı, kabul ölçütü, yol haritası, karar/durum/değişiklik kaydı ve devir güncellendi. D01–D15 araştırma aşamasında. Bağımsız inceleyen, öğrenci/dönüş kanıtı, cihaz ve yayın hakkı açık. Önceki commit `b998e7d`. Yeni commit mesajı `research: assemble review packet and cross-period cases`.
 
+## 3 Aralık — Hibe zamanlaması ve Türkiye kaynak sınırı
+
+[R01 hibe eki](../research/R01-mobility-grant-timing.md), ülke kanıtı, protokol, ülke dizini, S052–S056, karar/durum/değişiklik kaydı ve devir güncellendi. Sakarya duyuruları farklı hareketlilik ve açıklama tarihlerini kapsıyor. ESN özeti gerçekleşme beyanı sağlıyor, kesin madde paydası doğrulanmadı. TÜİK ve İPA tabloları yaşam ve eğitim gideri türleri için bağlam, ulusal kişisel nakit akışı için ölçüm bulunmadı. Sentetik 350 € vade için 150 € erken açık ve iki farklı hibe zamanlamasında 450 € son bakiye kontrol edildi. Saha, ödeme, cihaz, lisans ve bağımsız inceleme açık. Önceki commit `72781ce`. Yeni commit mesajı `research: verify mobility grant and country evidence`.
+
 ## Devam promptu
 
 ```text
-Unipeg projesinde research/r01-product-market dalından devam et, AGENTS.md okuma sırasını izle. RESEARCH_REVIEW.md ile D01–D15 kanıtını ve CROSS_PERIOD_BUDGET_REVIEW.md defterini tekrar et. Her kararın açık kanıtını uygun yetkili araştırma adımına bağla. Katılımcı erişimi, ödeme, ürün kapsamı ve geliştirme için mevcut sahip kapılarına uy. Yeni bulguyu durum, kaynak, karar ve tek oturum devriyle kaydet.
+Unipeg projesinde research/r01-product-market dalından devam et ve AGENTS.md okuma sırasını izle. RESEARCH_REVIEW.md üzerinden D01–D15 ve dönem hesabını incele. R01 görüşme ve hibe modülü ile izinli saha kapsamını ve devam eden belirsizlikleri değerlendir. Katılımcı erişimi, ödeme, ürün kapsamı ve geliştirme için mevcut sahip kapılarına uy. Kanıt, karar, durum, değişiklik kaydı ve tek devam promptunu güncelle.
 ```

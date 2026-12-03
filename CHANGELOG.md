@@ -1,5 +1,10 @@
 # Değişiklik kaydı
 
+## 2026-12-03 — Öğrenci hareketliliği ve ülke kanıtı
+
+- S052–S056 eklendi. Sakarya Erasmus duyuruları, Avrupa Komisyonu çerçevesi, özgün ESN özeti, TÜİK tablosu ve İPA yerel barınma raporu kapsamlarına göre ayrıldı.
+- Hibe hakkı, beklenen tarih ve gerçekleşen para için sentetik görev ve görüşme maddesi oluşturuldu. Ülke ve karar kayıtları güncellendi.
+
 ## 2026-12-03 — Karar sentezi ve dönem tutarlılığı
 
 - On iki paketi D01–D15 ve geliştirme kapısıyla ilişkilendiren inceleme dosyası, üç kapsam kıyası ve altı karşılaştırmalı dönem kontrolü hazırlandı.

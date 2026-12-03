@@ -10,7 +10,7 @@
 |---|---|
 | Vizyon, ilkeler ve ajan talimatları | Temel dokümantasyon hazır. |
 | Araştırma paketleri, yöntem ve sıra | 12 paket. Öncüller ve karar bağlantıları kayıtlı. |
-| R01 | IN_PROGRESS. 26 kayıtlı kaynak, ülke matrisi, iki açık rakipte sentetik uygulama testi, altı kayıtlı rakipte erişim gözlemi ve araştırma protokolü. Tarihli defter ile Actual Budget’ta T1–T3 tekrarlandı. [Girdi adayları ve saha kıyası](docs/research/R01-repeatable-benchmark.md) hazır. |
+| R01 | IN_PROGRESS. Kendi paketinde 31 kayıtlı kaynak, ülke matrisi, iki açık rakipte sentetik uygulama testi, altı kayıtlı rakipte erişim gözlemi ve araştırma protokolü. Tarihli defter ile Actual Budget’ta T1–T3 tekrarlandı. [Girdi adayları ve saha kıyası](docs/research/R01-repeatable-benchmark.md) hazır. [Değişim öğrencilerinde hibe kanıtı](docs/research/R01-mobility-grant-timing.md) ve tarihli sentetik kontrol eklendi. |
 | R01 açık | Öğrenci görüşmeleri, ödeme/tutundurma ve pilot kanal kanıtı, tam çevrimdışı ve mobil doğrulama, eşit kurulum süreleri, erişim engelli işlevler ve bağımsız inceleme. |
 | R04 | IN_PROGRESS. [İlk hesap taslağı ve 8 sentetik defter](docs/research/R04-financial-simulation.md) hazır. Kart, iade ve farklı para birimi için [beş ek kontrol grubu](docs/research/R04-card-refunds-currencies.md) hazır. R03 sentezi ve bağımsız inceleme açık. |
 | R03 | IN_PROGRESS. [İlk kullanım soruları ve girdi sözlüğü](docs/research/R03-personal-life-model.md) hazır. R02 sentezi, öğrenci testi ve bağımsız inceleme açık. [Önerilen kısa süre ve dönem görünümleri](docs/design/BUDGET_PLANNING_PERIODS.md) tasarım adayı. [Düzenli kalem girişi ve değişiklik kapsamı](docs/design/RECURRING_BUDGET_ITEMS.md) örneklendi. |

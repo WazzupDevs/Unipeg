@@ -1,5 +1,10 @@
 # Değişiklik kaydı
 
+## 2026-12-03 — Kampüs ulaşımının fiyat ve dönem modeli
+
+- S057–S060 ile Sakarya kampüs hattı ve Frankfurt dönem bileti karşılaştırıldı. Çoğaltma koşulu, ödeme vadesi, hizmet kapsamı ve biniş gideri ayrıldı.
+- Sentetik kart yükleme ve dönem katkısı örneklerinde çift sayım sınandı. Ülke dizini, kaynak ve karar kayıtları güncellendi.
+
 ## 2026-12-03 — Öğrenci hareketliliği ve ülke kanıtı
 
 - S052–S056 eklendi. Sakarya Erasmus duyuruları, Avrupa Komisyonu çerçevesi, özgün ESN özeti, TÜİK tablosu ve İPA yerel barınma raporu kapsamlarına göre ayrıldı.

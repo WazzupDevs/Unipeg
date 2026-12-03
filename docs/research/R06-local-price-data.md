@@ -6,11 +6,11 @@
 
 ## 1. Yönetici özeti
 
-Sakarya ve Frankfurt’ta resmî yemek kaynağı bulunuyor. Aynı veri kalitesi yok. Sakarya’nın bağlı tarifesi eski dönem, Frankfurt menüsü tarih ve öğrenci koşulu içeriyor. Pilot katalog için izin, geçerlilik ve karşılaştırılabilirlik ayrı değerlendirilir.
+Sakarya ve Frankfurt’ta resmî yemek kaynağı bulunuyor. Aynı veri kalitesi yok. Sakarya’nın bağlı tarifesi eski dönem, Frankfurt menüsü tarih ve öğrenci koşulu içeriyor. Ulaşım örneğinde Sakarya hat tarifesi ve Frankfurt dönem bileti farklı ödeme birimi taşıyor. Pilot katalog için izin, geçerlilik ve karşılaştırılabilirlik ayrı değerlendirilir.
 
 ## 2. Araştırmanın kapsamı
 
-Kampüs kimliği, hizmet noktası, yemek fiyatı örneği, izin ve güncellik. Şehir/ülke endeksi, canlı çekim hattı ve kapsamlı fiyat envanteri açık.
+Kampüs kimliği, hizmet noktası, yemek ve ulaşım örnekleri, izin ve güncellik. Şehir/ülke endeksi, canlı çekim hattı ve kapsamlı fiyat envanteri açık.
 
 ## 3. Araştırma soruları
 
@@ -25,11 +25,11 @@ Kurum tarifesi, işletmeci menüsü ve ayrı lisanslı harita verisi farklı kap
 
 ## 5. Bilimsel, teknik veya ticari kaynaklar
 
-S033–S035 ve S040. [Kaynak sicili](../evidence/SOURCE_REGISTER.md)
+S033–S035, S040, S057–S060. [Kaynak sicili](../evidence/SOURCE_REGISTER.md)
 
 ## 6. Doğrulanmış bulgular
 
-S033 öğrenci tutarını 2023–24 için verir. S034, 2026’da Esentepe ve diğer hizmet birimlerini açıklıyor ve eski tarifeye işaret ediyor. S035, Campus Westend Mensa Casino’da günlük öğrenci menüsü yayımlıyor. OSM’de açık veri lisansı kendi veri kümesine ait. [Kampüs matrisi](../design/CATALOG_SOCIAL_PRIVACY_BOUNDARIES.md#iki-kampüs-iki-veri-örneği)
+S033 öğrenci tutarını 2023–24 için verir. S034, 2026’da Esentepe ve diğer hizmet birimlerini açıklıyor ve eski tarifeye işaret ediyor. S035, Campus Westend Mensa Casino’da günlük öğrenci menüsü yayımlıyor. OSM’de açık veri lisansı kendi veri kümesine ait. S057 hat tarife ve çoğaltma koşulu, S058–S060 dönem katkısı, bilet geçerliliği ve kapsamı için birincil kanıttır. [Kampüs matrisi](../design/CATALOG_SOCIAL_PRIVACY_BOUNDARIES.md#iki-kampüs-iki-veri-örneği) · [Ulaşım kıyası](R06-campus-transit.md)
 
 ## 7. Alternatif yaklaşımlar
 
@@ -49,7 +49,7 @@ Eski tarifeyi güncel sanma, fiyatı yanlış alıcı grubuna uygulama, veri tab
 
 ## 11. Sınır durumları
 
-Boş katalog, bilinmeyen gün, kaynak geri çekilmesi, öğrenci indiriminden yararlanamama, birden fazla kampüse hizmet eden işletme. [Katalog işlemleri](../design/CATALOG_SOCIAL_PRIVACY_BOUNDARIES.md#katalog-kaydı-ve-yönlendirme)
+Boş katalog, bilinmeyen gün, kaynak geri çekilmesi, öğrenci indiriminden yararlanamama, birden fazla kampüse hizmet eden işletme, kart yükleme ve binişin çift sayılması, önceden ödenmiş dönem hakkının ücretsiz tarife gibi işlenmesi. [Katalog işlemleri](../design/CATALOG_SOCIAL_PRIVACY_BOUNDARIES.md#katalog-kaydı-ve-yönlendirme)
 
 ## 12. Önerilen yaklaşım
 
@@ -79,4 +79,4 @@ Sakarya güncel öğrenci fiyatı ve Frankfurt günlük menüsünün katalogda y
 
 ## 18. Kaynakça
 
-[S033–S035, S040](../evidence/SOURCE_REGISTER.md) ve [kampüs kataloğu taslağı](../design/CATALOG_SOCIAL_PRIVACY_BOUNDARIES.md).
+[S033–S035, S040, S057–S060](../evidence/SOURCE_REGISTER.md) ve [kampüs kataloğu taslağı](../design/CATALOG_SOCIAL_PRIVACY_BOUNDARIES.md).

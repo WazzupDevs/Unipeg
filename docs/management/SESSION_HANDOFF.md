@@ -62,6 +62,10 @@ R01–R12 ilk geçişte IN_PROGRESS. [Bağımsız inceleme dosyası](RESEARCH_RE
 
 [R01 hibe eki](../research/R01-mobility-grant-timing.md), ülke kanıtı, protokol, ülke dizini, S052–S056, karar/durum/değişiklik kaydı ve devir güncellendi. Sakarya duyuruları farklı hareketlilik ve açıklama tarihlerini kapsıyor. ESN özeti gerçekleşme beyanı sağlıyor, kesin madde paydası doğrulanmadı. TÜİK ve İPA tabloları yaşam ve eğitim gideri türleri için bağlam, ulusal kişisel nakit akışı için ölçüm bulunmadı. Sentetik 350 € vade için 150 € erken açık ve iki farklı hibe zamanlamasında 450 € son bakiye kontrol edildi. Saha, ödeme, cihaz, lisans ve bağımsız inceleme açık. Önceki commit `72781ce`. Yeni commit mesajı `research: verify mobility grant and country evidence`.
 
+## 3 Aralık — Kampüs ulaşımı
+
+[R06 ulaşım kıyası](../research/R06-campus-transit.md), S057–S060, veri standardı, ülke dizini, R06, katalog taslağı, karar/durum/değişiklik kaydı ve devir güncellendi. Sakarya hat kaynağında çoğaltma uyarısı kaydedildi ve tarife tutarı kopyalanmadı. Frankfurt dönem biletinde vade, bileşen, kullanım hakkı ve istisna ayrıldı. Sentetik defterlerde kart yükleme ve dönem katkısı iki kez sayılmadı. Fiilî güncellik, öğrenci hakkı ve yayın izni, daha geniş fiyat kapsamı ve bağımsız inceleme açık. Önceki commit `6218f39`. Yeni commit mesajı `research: compare campus transit payment models`.
+
 ## Devam promptu
 
 ```text

@@ -111,6 +111,8 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 - **Onay tarihi** — Açık
 - **Yeniden değerlendirme** — Lisans, tazelik veya katkı kalitesi değişirse.
 
+Ulaşım veri girdisi S057–S060, biniş ücreti ile dönemlik katkının farklı kayıt olduğunu ve çoğaltma izninin sayfaya erişimden ayrı olduğunu gösteriyor. [Ulaşım örneği](../research/R06-campus-transit.md)
+
 ### D07 — Yerel saklama ve hesap
 
 - **Problem** — Kişisel verinin güvenliği, kurtarma ve erişim nasıl dengelenir?

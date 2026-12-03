@@ -19,6 +19,8 @@ S033–S035, [kaynak sicili](../evidence/SOURCE_REGISTER.md). Şehir veya ülke 
 3. Kaynak izni veya geçerlilik kontrolü eksikse kaydı ürün kataloğuna alma. Bu aşamada kullanıcının kişisel fiyatı ile simülasyon yapılabilir. İzinli kaynak bulunursa aynı ürünü kıyas için kullan ve kişisel tutarın yerine geçirmeden öğrencinin seçimine bırak.
 4. Kaynak geri çekilirse ona dayanan gözlemleri belirleyip yayın akışından çıkar. Tarih geçmişse açıkça tarihli gözlem etiketiyle yalnız izinli arşiv bağlamında değerlendir.
 
+[Ulaşım örneği](../research/R06-campus-transit.md) ödeme vadesini, bilete dahil kullanımı ve biniş başına gideri ayrı sınar. Hat kaynağındaki çoğaltma kısıtı nedeniyle araştırma kaynak bağlantısı ve kapsamla sınırlıdır.
+
 ## Sosyal kapsam seçenekleri
 
 | Aday | Kullanıcının gördüğü/gönderdiği | Risk ve önkoşul |

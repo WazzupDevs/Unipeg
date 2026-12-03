@@ -11,8 +11,8 @@ Kampüs → öğrenci yaşam bölgesi → şehir → ülke yönünde kapsama ç�
 | Alan | Araştırma ve kontrol |
 |---|---|
 | Kimlik | Benzersiz gözlem, işletme/şube, kampüs bölge ilişkisi, ürün/hizmet. Birim ve kimlik belirsizse kurallara göre beklet. |
-| Tutar | Para birimi, miktar, ölçü birimi, paket/içerik, hazırlama veya hizmet bağlamı. |
-| Zaman | Gözlem, geçerlilik başlangıcı/bitişi, erişim, son kontrol. Bilinmeyen vade açık kalır. |
+| Tutar | Para birimi, miktar, ölçü birimi, paket/içerik, hazırlama veya hizmet bağlamı. Kullanım başına ücret, dönemlik ödeme ve önceden ödenmiş erişimin ek ücreti ayrı. |
+| Zaman | Gözlem, geçerlilik başlangıcı/bitişi, erişim, son kontrol. Tarife revizyonu, fatura/ödeme günü ve kullanım hakkı dönemi farklı alanlar olabilir. Bilinmeyen vade açık kalır. |
 | Erişim | Öğrenci uygunluğu, kampüs kartı, saat/gün, kontenjan, indirim veya geçici teklif koşulları. |
 | Kaynak | Tam URL, yayıncı ve kaynak türü, erişilen bölüm, kanıt konumu ve izinli kopya/atıf. |
 | Hak ve doğrulama | Otomatik erişim, saklama/yeniden yayın, lisans ve atıf ayrı kontrol edilir. Doğrulanmış resmî, işletme, kullanıcı katkısı ve artık geçerli olmayan gibi durumların gösterimini R06 belirler. |

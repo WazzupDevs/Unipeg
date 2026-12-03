@@ -8,3 +8,5 @@
 | İleride araştırılacak kullanım | Küçükler ve farklı yaş grupları, daha geniş topluluk, ülke ölçekli katalog ve toplulaştırma | Yaş ve veri hakları ayrıca değerlendirilecek |
 
 Phase 0 teslimi dokümantasyon ve kaynaklı araştırma başlangıcıdır. Canlı uygulama, arka uç ve yayın için [geliştirme kapısı](../management/ROADMAP.md) uygulanır. Geçici proje adı korunur.
+
+[Kapsam adaylarının ortak görevde kıyası](../management/RESEARCH_REVIEW.md) katalog ve davetin ayrı fayda, hak ve maliyet koşullarını gösterir.

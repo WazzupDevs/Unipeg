@@ -9,6 +9,10 @@
 | Denetim, prototip ve sahip onayı | Bağımsız denetim, araştırma prototipi için ayrı kapsam, sahip onayı | Bekliyor |
 | Kodlama, test, yayın | Onaylı V1, test kanıtı ve yayın planı | Kapalı |
 
+## Araştırma incelemesi
+
+[R01–R12 sentezi, karar kanıtı ve bağımsız tekrar adımları](RESEARCH_REVIEW.md) hazır. [Kısa ve uzun dönem tutarlılık kartı](../testing/CROSS_PERIOD_BUDGET_REVIEW.md) tekrar hesaplanabilir. Kapı koşulları saha, cihaz, hak ve bağımsız inceleme kanıtıyla işaretlenir.
+
 ## Kodlama kapısı
 
 Aşağıdaki koşulların her birini kanıt bağlantısı ve tarihle işaretle.

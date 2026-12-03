@@ -36,7 +36,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 - **Kullanıcı deneyimi etkisi** — İlk fayda ve boş durum akışları değişir.
 - **Risk** — Çekirdek doğrulanmadan kapsam artışı.
 - **İlişkili kararlar** — D01, D03–D11, D14
-- **Önerilen yaklaşım** — Kişisel akışı, mevcut yöntem ve rakiple aynı girdilerde karşılaştır. İlk doğru cevap süresi, bilinmeyenin işlenişi ve mevcut/planlı para ayrımı için öğrenci kanıtı gerekir. Katalog ve davet faydası ile maliyeti ayrıca R06/R08’de araştırılır. R03–R07 hesap ve akış önkoşullarını birlikte doğrular.
+- **Önerilen yaklaşım** — Kişisel akışı, mevcut yöntem ve rakiple aynı girdilerde karşılaştır. İlk doğru cevap süresi, bilinmeyenin işlenişi ve mevcut/planlı para ayrımı için öğrenci kanıtı gerekir. Katalog ve davet faydası ile maliyeti ayrıca R06/R08’de araştırılır. [Aynı kişisel görevde kapsam alternatifleri](../management/RESEARCH_REVIEW.md#aynı-kişisel-görevde-üç-sürüm-kapsamı-adayı). R03–R07 hesap ve akış önkoşullarını birlikte doğrular.
 - **Durum** — RESEARCH_REQUIRED
 - **Onay tarihi** — Açık
 - **Yeniden değerlendirme** — İlk görev başarısı veya bağlılık yetersiz kalırsa.
@@ -78,7 +78,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 - **Kullanıcı deneyimi etkisi** — İhtiyat ve anlaşılabilirlik etkilenir.
 - **Risk** — Şişirilmiş kullanılabilir bakiye veya çift sayım.
 - **İlişkili kararlar** — D05, D14
-- **Önerilen yaklaşım** — Gerçek bakiye ile koşullu geliri ayrı göster. Aynı tarihli olayları kısa karar, aylık, okul dönemi ve 12 aylık görünümde test et. Her görünümde ilk açığı ve kapanışı koru. [Dönem seçenekleri](../design/BUDGET_PLANNING_PERIODS.md)
+- **Önerilen yaklaşım** — Gerçek bakiye ile koşullu geliri ayrı göster. Aynı tarihli olayları kısa karar, aylık, okul dönemi ve 12 aylık görünümde test et. Her görünümde ilk açığı ve kapanışı koru. [Dönem seçenekleri](../design/BUDGET_PLANNING_PERIODS.md) ve [ortak dönem defteri](../testing/CROSS_PERIOD_BUDGET_REVIEW.md)
 - **Durum** — RESEARCH_REQUIRED
 - **Onay tarihi** — Açık
 - **Yeniden değerlendirme** — Gecikme veya aynı gün vade testleri hata verirse.
@@ -87,7 +87,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 - **Problem** — Uygulanabilir planlar nasıl bulunur ve sıralanır?
 - **Alternatifler** — Kurallar / ağırlıklı sıralama / kısıtlı optimizasyon
-- **Araştırma bulguları ve girdiler** — R02, R04, R05 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md).
+- **Araştırma bulguları ve girdiler** — R05 aynı kartta tutar, zaman ve korunan ihtiyaca göre dört seçenek üretti. R02, seçenek mesajının bağlam ve bilişsel yük açısından ölçülmesi gerektiğini gösteriyor. Öğrenciye ek seçenek göstermenin anlama ve karar etkisi gözlenmedi. [İlk karar ve A/B testi](../design/FIRST_DECISION_OPTIONS_AND_TEST.md)
 - **Maliyet etkisi** — Test ve teknik bakım maliyeti değişir.
 - **Kullanıcı deneyimi etkisi** — Açıklama yükü ve seçenek kalitesi etkilenir.
 - **Risk** — Temel ihtiyaç ihlali veya opak skor.
@@ -213,7 +213,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 - **Problem** — Çoklu para senaryosunda kapsam ve hesap kuralları ne?
 - **Alternatifler** — Tek ana para + ayrı defter / tarihli dönüşüm senaryosu / otomatik kur entegrasyonu
-- **Araştırma bulguları ve girdiler** — R03, R04, R10, R11 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md).
+- **Araştırma bulguları ve girdiler** — R04 ayrı TL ve EUR bakiyeleri, zamanında kur dönüşümü ve vadesinden sonra dönüşümü sentetik olarak karşılaştırdı. R03 düzenli tekrarlarla ay sonu kuralını örnekledi. Kur hakkı, biçim testleri ve Erasmus ihtiyacı açık. [R04 ek defterler](../research/R04-card-refunds-currencies.md)
 - **Maliyet etkisi** — Kur kaynağı ve hesap testi maliyeti değişir.
 - **Kullanıcı deneyimi etkisi** — Erasmus ve para değiştirme akışı etkilenir.
 - **Risk** — Eski kur veya örtük birleştirme.

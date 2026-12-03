@@ -19,6 +19,7 @@
 | R09, R11, R12 | IN_PROGRESS. [Sentetik maliyet ve gelir senaryoları](docs/finance/COST_MODEL.md), [yerel mimari kıyası](docs/research/R11-technical-architecture.md) ve [pilot ölçüm kartı](docs/design/PILOT_RESEARCH_AND_CHANNELS.md) hazır. Ödeme davranışı, cihaz testleri ve izinli saha erişimi açık. |
 | Kararlar | AP01–AP04 Master V1.0 kaynaklı. D01–D15 RESEARCH_REQUIRED. D01/D02/D11/D13 kanıtı kayıtlı. D02/D03/D04 tekrarlanabilir görev sonuçlarıyla güncellendi. D02’de bugün açık vermeden harcanabilecek tutarın ilk sırada gösterilmesi onaylandı. [Karar kaydı](docs/decisions/DECISION_REGISTER.md#d02-ekran-önceliği-onayı) |
 | Tasarım, risk ve test | Kavramsal taslak, 12 risk, 12 kabul kriteri, 28 sınır durumu. [İlk ekran harcama akışları](docs/design/FIRST_SCREEN_SPENDING_PLANS.md) ve sentetik kontroller hazır. |
+| Ortak inceleme | [R01–R12 sentezi ve kapsam adayları](docs/management/RESEARCH_REVIEW.md) ile [kısa ve uzun dönem ortak defteri](docs/testing/CROSS_PERIOD_BUDGET_REVIEW.md) hazır. Bağımsız inceleyen, saha ve cihaz kanıtı açık. |
 | Ürün kodu | Geliştirme kapısı kapalı. |
 
 [R01 raporu](docs/research/R01-product-market.md), [kaynak sicili](docs/evidence/SOURCE_REGISTER.md) ve [oturum devri](docs/management/SESSION_HANDOFF.md) araştırmanın güncel kayıtlarıdır.

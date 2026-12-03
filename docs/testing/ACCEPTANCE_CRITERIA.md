@@ -23,3 +23,5 @@ Phase 0'da ürün davranışı için taslak ölçütler. Ürün testleri gelişt
 - Karar önerileri açık onay kaydı olmadan statü değiştirmez. [Decision Register](../decisions/DECISION_REGISTER.md).
 - Ürün ve mimari bağımsız denetimi, senaryo kapsamı ve sahip onayı geliştirme öncesi kapıdadır. [Yol haritası](../management/ROADMAP.md).
 - Her ürün testi girdi, beklenen ve gözlenen sonuç, platform/versiyon, kanıt, durum ve ilgili karar kimliğini tutar. [Sınır durumları](EDGE_CASE_REGISTER.md).
+
+[Kısa harcama ve dönem planı için ortak defter](CROSS_PERIOD_BUDGET_REVIEW.md) A03, A04, A05 ve A12 araştırma tekrarını sağlar.

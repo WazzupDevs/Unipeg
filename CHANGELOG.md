@@ -1,5 +1,10 @@
 # Değişiklik kaydı
 
+## 2026-12-03 — Karar sentezi ve dönem tutarlılığı
+
+- On iki paketi D01–D15 ve geliştirme kapısıyla ilişkilendiren inceleme dosyası, üç kapsam kıyası ve altı karşılaştırmalı dönem kontrolü hazırlandı.
+- İlk karar, birikim, bilinçli açık ve asgari gider örnekleri aynı defterde tekrarlandı. Bağımsız inceleme, öğrenci ve cihaz kanıtı açık.
+
 ## 2026-12-03 — Mimari, ürün ekonomisi ve pilot seçenekleri
 
 - R09, R11 ve R12 başladı. S042–S051, mağaza ve sağlayıcı koşulları kıyası, üç mimari seçeneği, sentetik finans hesabı ve iki kampüs için ortak ölçüm kartı eklendi.

@@ -54,8 +54,12 @@ R06/R08/R10 IN_PROGRESS. [Ortak veri sınırları](../design/CATALOG_SOCIAL_PRIV
 
 R09/R11/R12 IN_PROGRESS. S042–S051, [kota ve gelir duyarlılığı](../finance/COST_MODEL.md) ve [Sakarya/Frankfurt pilot kartı](../design/PILOT_RESEARCH_AND_CHANNELS.md) kaydedildi. Raporlar, araştırma dizini, kaynak/karar sicilleri, proje durumu, değişiklik kaydı ve bu devir güncellendi. Örnek yükte 5.000 uzak kullanıcı/gün 60.000 belge okuması, örnek gelir modelinde 1.000 aktifte 15 ödeyenle başa baş üretiyor. Varsayımlar sentetik. Cihaz derlemesi ve veri güvenliği, gerçek satın alma, kaynak hakkı, saha erişimi ve bağımsız inceleme açık. Önceki commit `6a8eb15`. Yeni commit mesajı `research: compare architecture economics and pilot options`.
 
+## 3 Aralık — Kapsam sentezi ve dönem denetim hazırlığı
+
+R01–R12 ilk geçişte IN_PROGRESS. [Bağımsız inceleme dosyası](RESEARCH_REVIEW.md) D01–D15 kanıtlarını ve karşı kanıtları üç kapsam adayıyla birleştiriyor. [Ortak dönem kartında](../testing/CROSS_PERIOD_BUDGET_REVIEW.md) ilk 8 günde 50 TL harcama payı ve 4 Şubat’ta 180 TL açık aynı defterden çıktı. Altı değişiklik masa başında tekrar hesaplandı. Ürün kapsamı, kabul ölçütü, yol haritası, karar/durum/değişiklik kaydı ve devir güncellendi. D01–D15 araştırma aşamasında. Bağımsız inceleyen, öğrenci/dönüş kanıtı, cihaz ve yayın hakkı açık. Önceki commit `b998e7d`. Yeni commit mesajı `research: assemble review packet and cross-period cases`.
+
 ## Devam promptu
 
 ```text
-Unipeg projesinde research/r01-product-market dalından devam et ve AGENTS.md okuma sırasını izle. R01–R12 kanıtlarını karar ve geliştirme kapısı üzerinden birleştir. Aynı defterlerle kapsam seçeneklerini ve bağımsız inceleme paketini hazırla. Katılımcı erişimi, ödemeler, ürün kapsamı ve ürün geliştirme için mevcut sahip kapılarına uy. Durum, kaynak, karar, geliştirme kapısı ve devir kayıtlarını güncelle.
+Unipeg projesinde research/r01-product-market dalından devam et, AGENTS.md okuma sırasını izle. RESEARCH_REVIEW.md ile D01–D15 kanıtını ve CROSS_PERIOD_BUDGET_REVIEW.md defterini tekrar et. Her kararın açık kanıtını uygun yetkili araştırma adımına bağla. Katılımcı erişimi, ödeme, ürün kapsamı ve geliştirme için mevcut sahip kapılarına uy. Yeni bulguyu durum, kaynak, karar ve tek oturum devriyle kaydet.
 ```

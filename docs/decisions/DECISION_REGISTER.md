@@ -92,7 +92,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 - **Kullanıcı deneyimi etkisi** — Açıklama yükü ve seçenek kalitesi etkilenir.
 - **Risk** — Temel ihtiyaç ihlali veya opak skor.
 - **İlişkili kararlar** — D04, D08, D11
-- **Önerilen yaklaşım** — Küçük ve açıklanabilir kural kümesini referans kabul ederek kıyaslamak.
+- **Önerilen yaklaşım** — Küçük ve açıklanabilir kural kümesini referans kabul ederek kıyaslamak. Aynı açığa karşı kişisel fiyatı değiştirme, erteleme ve korunacak kalemi açıkça göster. İlk bilgiye ve öğrenci kararına etkisi ölçülecek. [Ortak kıyas](../design/FIRST_DECISION_OPTIONS_AND_TEST.md)
 - **Durum** — RESEARCH_REQUIRED
 - **Onay tarihi** — Açık
 - **Yeniden değerlendirme** — Kabul edilen kısıtları kapsayamama veya performans açığı.

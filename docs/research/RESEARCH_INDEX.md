@@ -7,12 +7,12 @@
 | Paket | Durum | Öncül çıktı | Beklenen teslim |
 |---|---|---|---|
 | [R01 — Ürün vizyonu, hedef kitle ve global rakipler](R01-product-market.md) | IN_PROGRESS | Yok | Ülke kanıtı, rakip görevleri ve görüşme protokolü kayıtta. Saha ve bağımsız inceleme açık. D01, D02, D11 ve D13 girdileri. |
-| [R02 — Davranışsal ekonomi ve kullanıcı psikolojisi](R02-behavioral-economics.md) | NOT_STARTED | Yok | Bilimsel kanıt matrisi, tasarım ilkeleri, kanıt boşluğu ve kullanıcı testleri. |
+| [R02 — Davranışsal ekonomi ve kullanıcı psikolojisi](R02-behavioral-economics.md) | IN_PROGRESS | Yok | Beş davranış kaynağı ve karşı kanıt. Öğrenci ve bağımsız inceleme açık. |
 | [R03 — Kişisel yaşam modeli ve dinamik kayıt sistemi](R03-personal-life-model.md) | IN_PROGRESS | R01, R02 | İlk akış, koşullu sorular ve girdi sözlüğü hazır. R02 sentezi ve öğrenci testi açık. |
 | [R04 — Finansal simülasyon motoru](R04-financial-simulation.md) | IN_PROGRESS | R03 | 8 sentetik defterin ilk hesabı kayıtta. Veri modeli sentezi, daha geniş ekstre/takvim kapsamı ve bağımsız inceleme açık. |
-| [R05 — Karar ve yaşam optimizasyon motoru](R05-decision-engine.md) | NOT_STARTED | R02, R04 | Algoritma karşılaştırması, yetersiz bütçe davranışı, açıklama sözleşmesi ve referans senaryolar. |
+| [R05 — Karar ve yaşam optimizasyon motoru](R05-decision-engine.md) | IN_PROGRESS | R02, R04 | İlk yöntem kıyası ve dört sentetik seçenek. Sentez ve ölçüm açık. |
 | [R06 — Global yerel fiyat veri ağı](R06-local-price-data.md) | NOT_STARTED | R10 | Türkiye ve Almanya kaynak yapısı örnekleri, veri işleme/yayın hakkı matrisi ve kapsama ölçütü. |
-| [R07 — UX/UI ve kullanıcı deneyimi](R07-user-experience.md) | NOT_STARTED | R03, R05 | Akışlar, içerik kuralları, test protokolü ve ölçülebilir başarı kriterleri. |
+| [R07 — UX/UI ve kullanıcı deneyimi](R07-user-experience.md) | IN_PROGRESS | R03, R05 | İlk ekran mesajı ve A/B öğrenci testi taslağı. Uygulama ve saha ölçümü açık. |
 | [R08 — Sosyal yaşam ve topluluk sistemi](R08-social-system.md) | NOT_STARTED | R02, R10 | Paylaşım modelleri, tehdit/istismar senaryoları ve moderasyon maliyeti. |
 | [R09 — Gelir modeli ve ürün ekonomisi](R09-monetization.md) | NOT_STARTED | R01, R10, R11 | Fiyatlama hipotezleri, ürün bütünlüğü kuralları, düşük/orta/yüksek kullanım hassasiyeti. |
 | [R10 — Veri güvenliği, gizlilik ve global hukuk](R10-security-legal.md) | NOT_STARTED | Yok | Ülke bazlı veri haritası, hukuk kaynakları, risk modeli ve mağaza koşulları. |

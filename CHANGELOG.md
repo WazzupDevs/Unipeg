@@ -1,5 +1,9 @@
 # Değişiklik kaydı
 
+## 2026-12-03 — Davranış, karar önerisi ve öğrenci testi
+
+- R02/R05/R07 ilk geçişi ortak çıktı halinde işlendi. Altı kaynak, dört sentetik seçenek ve öğrenci karşılaştırma protokolü eklendi.
+
 ## 2026-12-03 — Kart, iade ve kur kontrolü
 
 - Kısmi ödeme, kart/nakit iadesi, iptal, farklı para birimi ve bilinmeyen iade günü için beş sentetik kontrol grubu eklendi.

@@ -64,7 +64,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 - **Kullanıcı deneyimi etkisi** — Tamamlama ve sonuç açıklığı dengelenir.
 - **Risk** — Eksik veriyle sahte kesinlik, kayıt terk etme.
 - **İlişkili kararlar** — D01, D04, D07
-- **Önerilen yaklaşım** — İlk kararı çözecek koşullu veri minimumunu test etmek.
+- **Önerilen yaklaşım** — Önce nakit ile tarihli gelir ve giderleri test et. Aynı gün sıra, birikim, kart ve esnek gider soruları yalnız ilgili sonuca etki ettiğinde açılır. Bu dalların yükü ve anlaşılabilirliği R03/R07’de sınanacak. [İlk soru adayları](../design/FIRST_SCREEN_SPENDING_PLANS.md#ilk-ekranda-gerekecek-bilgi-adayları)
 - **Durum** — RESEARCH_REQUIRED
 - **Onay tarihi** — Açık
 - **Yeniden değerlendirme** — Sık eksik girdi veya yüksek terk.
@@ -73,7 +73,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 - **Problem** — Belirsiz gelir ve ödeme sırası nasıl modellenir?
 - **Alternatifler** — Gelirsiz temel görünüm + senaryo / tarih aralığı / muhafazakâr tek tahmin
-- **Araştırma bulguları ve girdiler** — R01 tekrarında bursun tarihini değiştirmek 8. gün tahminini +530’dan −70’e taşıdı. Açılış bakiyesi 600 kaldı. T3’te bilinmeyen tutar için kesin bakiye öncesi ve koşullu kapanış ayrımı çıktı adayıdır. R03/R04 aynı gün işlem sırasını ve eksik gelir tarihini ayrıca sınayacak. [Tekrar sonuçları](../research/R01-repeatable-benchmark.md#üç-görevin-sonucu)
+- **Araştırma bulguları ve girdiler** — R01 tekrarında bursun tarihini değiştirmek 8. gün tahminini +530’dan −70’e taşıdı. Açılış bakiyesi 600 kaldı. T3’te bilinmeyen tutar için kesin bakiye öncesi ve koşullu kapanış ayrımı çıktı adayıdır. R04’ün ilk sentetik kontrolünde aynı gün sırası değişince kapanış aynı kaldı ve ödeme önce olduğunda 160 TL açık oluştu. Kart örneğinde bugün 100 TL nakit korunurken ekstre gününde 70 TL açık çıktı. R03 sentezi, hangi ufkun ve belirsizlik görünümünün temel olacağı açık. [İlk hesap defterleri](../research/R04-first-screen-ledgers.md)
 - **Maliyet etkisi** — Hesap ve doğrulama karmaşıklığı değişir.
 - **Kullanıcı deneyimi etkisi** — İhtiyat ve anlaşılabilirlik etkilenir.
 - **Risk** — Şişirilmiş kullanılabilir bakiye veya çift sayım.

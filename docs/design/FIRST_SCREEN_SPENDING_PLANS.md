@@ -49,6 +49,15 @@ Ekran, aday harcama 0 TL iken ilk açık gününü ve gereken tutarı önce gös
 - **Açık kapanabiliyorsa.** Burs 10. güne gecikirse 8. günde 70 TL açık vardır. Öğrenci 150 TL’lik etkinliği esnek işaretler ve ertelerse, korunan ödemeler sonrası 8. günde 80 TL kalır. Etkinliğin yeni tarihi hesap ufkundaysa gider o güne taşınır.
 - **Açık kapanamıyorsa.** Aynı gecikme örneğine 7. gün 110 TL zorunlu ilaç gideri eklenirse, etkinlik ertelendikten sonra 8. günde hâlâ 30 TL eksik kalır. Ekran “Temel giderlerle 8. gün 30 TL eksik” der. Bu planın ek para gerektirdiği açık kalır.
 
+## İlk ekranda gerekecek bilgi adayları
+
+- Başlangıç için eldeki kullanılabilir para ve sonucu görmek istediği tarihe kadarki gelir/giderlerin günü ile tutarı. Tarih veya tutar eksikse kullanıcı bunu belirtebilmeli.
+- Aynı gün gelir ve vade varsa sıralama yalnız sonucu etkilediğinde sorulur. Sıra bilinmiyorsa iki koşul gösterilir. Tutar veya tarih bilinmeyen burs hesaba geçmiş para gibi görünmez.
+- Birikim hedefi seçildiğinde tutar ve ne zaman ayrılacağı sorulur. Kullanıcı kartlı senaryo açarsa boş kart limiti ve ilgili ekstre ödemesinin tutarı/vadesi ayrı gerekir.
+- Ek harcama olmadan açık varsa kullanıcı, hangi planlı giderlerin ertelenebildiğini belirtebilir. Vadesi ve tutarı bilinen temel ödemeler korunur.
+
+Bu soru listesi R03/R07 için adaydır. [İlk hesap ve defter testleri](../research/R04-first-screen-ledgers.md) aynı gün sırası, kart ve birikim hedefi çakışmalarına karşı örnek verir.
+
 ## Araştırma kontrolleri
 
 - Birikim hedefi, bugünün ve sonraki günlerin bütçesini doğru değiştirmeli. Aynı tutar bir transfer ve hedef olarak iki kez düşülürse, test başarısız.

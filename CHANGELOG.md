@@ -1,5 +1,9 @@
 # Değişiklik kaydı
 
+## 2026-12-03 — R04 ilk nakit akışı kontrolleri
+
+- Sekiz sentetik defterle ilk harcama payı, aynı gün işlem sırası, ekstre vadesi, birikim hedefi ve açık durumları kontrol edildi. İlk ekran girdi adayları ve kalan araştırma soruları kaydedildi.
+
 ## 2026-12-03 — İlk ekranın harcama akışları
 
 - Birikim hedefli günlük plan, eşiği aşma uyarısı ve aylara devreden açık, temel ihtiyaçları koruyan asgari harcama örnekleri kaydedildi.

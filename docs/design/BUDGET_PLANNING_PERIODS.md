@@ -28,6 +28,8 @@ Hesap süresi gerekir. Öğrenciye ilk girişte boş bir tarih alanı vermek yer
 - Girilen sabit tutar, belirtilen süre boyunca senaryoda korunur. Tutar belirsizleşirse kullanıcı zam, gecikme veya durma koşulunu ayrı senaryo olarak deneyebilir. Gelecekteki tutar veya artış oranı kendiliğinden üretilmez.
 - Dönem toplamı pozitif olsa da gelir ve vade günleri ayrı izlenir. Biten dönem, önceki kapanışı bir sonraki döneme devreder. İlk açık ile bu tarihe kadar kalan para ayrı görünür.
 
+[Düzenli gelir ve gider girişinde](RECURRING_BUDGET_ITEMS.md) değişiklik kapsamı, kısa ay ve gerçekleşen kayıt örnekleri vardır.
+
 ## Sentetik kontrol — Yıl sonunda para var, ekimde açık var
 
 1 Eylül’de 3.000 TL mevcut. Her ayın 5’inde 2.400 TL düzenli gider, ekim–mayıs arasında her ayın 10’unda 4.000 TL burs var. Burs zamanında geliyor varsayımı. Bu örnek yalnız listelenen gelir ve giderleri içeriyor.

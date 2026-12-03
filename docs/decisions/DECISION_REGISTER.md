@@ -223,6 +223,8 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 - **Onay tarihi** — Açık
 - **Yeniden değerlendirme** — Pilot kullanımda çoklu para ihtiyacı veya kur hakkı değişirse.
 
+D14 takvim araştırma girdisi olarak ay sonu, günü sonradan belirleme ve tek seferlik istisnalar [düzenli kalem taslağına](../design/RECURRING_BUDGET_ITEMS.md#takvim-günü-bulunmadığında) bağlandı. Gerçek banka takvimleri ve varsayılan davranış açık.
+
 ### D15 — Marka adı
 
 - **Problem** — Global kullanım için hangi ad uygulanabilir?

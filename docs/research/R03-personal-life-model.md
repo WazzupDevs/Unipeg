@@ -85,6 +85,7 @@ R01 görevleri ve öğrenci görüşme planı kapsamı besliyor. R02 belirsizlik
 | Açılış bakiyesi | Kullanılabilir tutar, para birimi ve bakiyenin ait olduğu an. Banka ve nakit ayrıntısı isteğe bağlı. |
 | Hesap ufku | Sonraki gelire göre önerilen kısa bitiş veya kullanıcının seçtiği tarih. Aylık, dönemlik ve 12 aylık görünümler aynı olay takvimini kullanır. Tarih ve gelir varsayımı sonuçla birlikte tutulur. [Dönem adayları](../design/BUDGET_PLANNING_PERIODS.md) |
 | Tarihli olay | Giriş/çıkış, tutar, gün veya aralık, planlı/gerçekleşmiş ve ilgili hesap. İhtiyaç halinde temel/esnek ve gün içi sıra. Beklenen ve gerçekleşen tek olaya bağlanabilir. |
+| Düzenli kalem | Tutar, para birimi, tekrar, ilk geçerli gün ve varsa bitiş veya duraklama. Kullanıcı tek bir oluşumu, gelecekteki planı veya ilgili gerçekleşmeyi farklı işlemlerle güncelleyebilir. [Düzenli giriş](../design/RECURRING_BUDGET_ITEMS.md) |
 | Kişisel fiyat | Öğrencinin belirttiği miktar ve bağlam. Harici fiyat gözlemi ile ayrı tutulur. |
 | Birikim hedefi | Kullanıcı seçtiyse ayrılacak tutar ve zaman. Ayrılan para gerçek bakiyede zaten hariçse ikinci kez düşülmez. |
 | Kart senaryosu | Aday tutar, kullanılabilir kart limiti ve ilgili ekstre vadesi/tutarı. Nakit hesabı vadedeki ödemeyi izler. |

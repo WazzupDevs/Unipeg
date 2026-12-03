@@ -42,6 +42,8 @@ Dönem örneğinde 12 aylık kapanış 6.200 TL iken 5 Ekim’de 1.800 TL açık
 
 Bunlar seçilen sentetik girdiler ve sıralar için kontrol edildi. Tüm zaman, borç veya ürün kuralları doğrulanmış sayılmaz. [Defterler ve beklenen çıktılar](R04-first-screen-ledgers.md#sentetik-kontrol-defterleri)
 
+Düzenli kira ve burs takvimine iki tutar değişikliği uygulanan sentetik örnekte, akademik yıl kapanışı 10.700 TL ve 12 aylık kapanış 5.100 TL oldu. Tek seferlik tarih değişikliği, etkilediği ayın nakit akışını değiştirdi. [Tekrar kontrolleri](../design/RECURRING_BUDGET_ITEMS.md#sentetik-kontroller)
+
 ## 7. Alternatif yaklaşımlar
 
 | Aday | Çıktı | Varsayım |

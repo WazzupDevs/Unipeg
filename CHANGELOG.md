@@ -1,5 +1,9 @@
 # Değişiklik kaydı
 
+## 2026-12-03 — Düzenli gelir ve gider girişi
+
+- Aynı takvimde tekrar, duraklama, tek tarih ve ileriye dönük düzenleme ile kısa ay davranışı taslaklaştırıldı. Altı sentetik kontrol kaydedildi.
+
 ## 2026-12-03 — Kısa hesap ve dönem planı
 
 - İlk kullanımda değiştirilebilir kısa süre önerisi, aylık, okul dönemi ve 12 aylık plan görünümleriyle karşılaştırıldı. Düzenli gelir ve giderlerin farklı aylarda devam ettiği örnekte ilk açık ve kapanışlar doğrulandı.

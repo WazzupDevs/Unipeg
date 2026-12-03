@@ -7,7 +7,7 @@
 
 ## 1. Yönetici özeti
 
-İlk cevap için üç soru adayı hazırlandı: eldeki kullanılabilir para, ne zamana kadar hesap yapılacağı ve o tarihe kadarki kişisel ödemeler. Birikim, kart, aynı gün sırası ve esnek giderler yalnız ilişkili durumda açılan dallardır. Bilinmeyen girdi kesin harcama tutarı olarak gösterilmez. [Soru akışı](../design/FIRST_USE_QUESTION_FLOW.md)
+İlk cevap için üç soru adayı hazırlandı. Eldeki kullanılabilir para, bir sonraki gelirin günü ve yaklaşan kişisel ödemeler. Hesap süresi mevcut bilgilerden önerilebilir ve kullanıcı değiştirebilir. Birikim, kart, aynı gün sırası ve esnek giderler yalnız ilişkili durumda açılan dallardır. Bilinmeyen girdi kesin harcama tutarı olarak gösterilmez. [Soru akışı](../design/FIRST_USE_QUESTION_FLOW.md)
 
 ## 2. Araştırmanın kapsamı
 
@@ -83,7 +83,7 @@ R01 görevleri ve öğrenci görüşme planı kapsamı besliyor. R02 belirsizlik
 | Alan | Anlamı ve en az bilgi |
 |---|---|
 | Açılış bakiyesi | Kullanılabilir tutar, para birimi ve bakiyenin ait olduğu an. Banka ve nakit ayrıntısı isteğe bağlı. |
-| Hesap ufku | Sonraki gelirden hemen öncesine kadar veya kullanıcının seçtiği bitiş. Seçim ve gelir varsayımı sonuçla birlikte tutulur. |
+| Hesap ufku | Sonraki gelire göre önerilen kısa bitiş veya kullanıcının seçtiği tarih. Aylık, dönemlik ve 12 aylık görünümler aynı olay takvimini kullanır. Tarih ve gelir varsayımı sonuçla birlikte tutulur. [Dönem adayları](../design/BUDGET_PLANNING_PERIODS.md) |
 | Tarihli olay | Giriş/çıkış, tutar, gün veya aralık, planlı/gerçekleşmiş ve ilgili hesap. İhtiyaç halinde temel/esnek ve gün içi sıra. Beklenen ve gerçekleşen tek olaya bağlanabilir. |
 | Kişisel fiyat | Öğrencinin belirttiği miktar ve bağlam. Harici fiyat gözlemi ile ayrı tutulur. |
 | Birikim hedefi | Kullanıcı seçtiyse ayrılacak tutar ve zaman. Ayrılan para gerçek bakiyede zaten hariçse ikinci kez düşülmez. |

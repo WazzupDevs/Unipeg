@@ -1,5 +1,9 @@
 # Değişiklik kaydı
 
+## 2026-12-03 — Kısa hesap ve dönem planı
+
+- İlk kullanımda değiştirilebilir kısa süre önerisi, aylık, okul dönemi ve 12 aylık plan görünümleriyle karşılaştırıldı. Düzenli gelir ve giderlerin farklı aylarda devam ettiği örnekte ilk açık ve kapanışlar doğrulandı.
+
 ## 2026-12-03 — R03 ilk kullanım taslağı
 
 - Üç ilk soru, kart ve birikim gibi koşullu dallar, veri durumları ve beş sentetik ekran cevabı yazıldı. Öğrenci ve bağımsız inceleme için gözlem maddeleri eklendi.

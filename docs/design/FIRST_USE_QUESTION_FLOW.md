@@ -7,10 +7,10 @@
 | Sıra | Ekrandaki soru | Cevap ve devamı |
 |---|---|---|
 | 1 | **Şu anda harcayabileceğin ne kadar paran var?** | Tek tutarla başla, para birimini düzenlenebilir göster. Öğrenci isterse nakit ve banka bakiyesini ayrı ekleyebilir. Başlangıç tutarı bilinmiyorsa bir bakiye tahmini üretilmeden tarihli giderler girilebilir. Kullanıma kapalı para ve kart limiti bu alana dahil edilmez. |
-| 2 | **Ne zamana kadar hesaplayalım?** | “Sonraki gelire kadar” veya “Bir tarih seç.” Gelirin günü biliniyorsa önerilen aralık bugün ile gelirin geldiği andan hemen öncesi. Takvimde gün içi sıra bilinmiyorsa ilgili vade ve gelir sırası ayrıca ele alınır. Gün bilinmiyorsa öğrenci bir tarih seçebilir, beklenen gelir bu koşullu temel hesapta dışarıda kalır. |
+| 2 | **Bir sonraki paran ne zaman gelecek?** | Öğrenci biliyorsa günü ve tutarı girer, bilmiyorsa bunu belirtebilir. Tarih biliniyorsa ilk kısa hesap, bugün ile gelirin gerçekleşeceği varsayılan andan hemen öncesini önerir. Burs ve vade aynı güne geliyorsa ilgili sıra ayrıca ele alınır. Gelir günü bilinmiyorsa kullanıcı “Bir ödeme gününe kadar” veya “Bir tarih seç” ile süreyi belirleyebilir. |
 | 3 | **O zamana kadar hangi ödemelerin veya harcama planların var?** | Her kalemde tutar, gün ve “Ödenmesi gerekiyor / planlı ama değişebilir” seçimi. “Başka ödeme yok” ve “Henüz hepsini bilmiyorum” ayrı cevap. Seçilen tarihe kadar gelebilecek başka bir geliri öğrenci ekleyebilir. Gelir planlı olarak işaretlenir. |
 
-Bu üç soru, üç giriş ekranı gerektirmez. Vadeler listesi birden fazla kalem içerebilir. Karar için gerekli tutar, tarih ve dönem kapsamı biliniyorsa ilk sonuç gösterilir. Sonuçla birlikte **hesabın bitişi** ve **o hesaba katılan gelir varsayımı** görünür olur. Bitiş sonraki gelirin öncesiyse, sonrasında ödenecek bir gider için kullanıcı süreyi uzatabilir. Örnek kartın 8. gün sonucu bu genişletilmiş süreyi kullanır.
+Bu üç soru, üç giriş ekranı gerektirmez. Vadeler listesi birden fazla kalem içerebilir. Karar için gerekli tutar, tarih ve dönem kapsamı biliniyorsa ilk sonuç gösterilir. Sonuçla birlikte **hesabın bitişi** ve **o hesaba katılan gelir varsayımı** görünür olur. Bitiş sonraki gelirin öncesiyse, sonrasında ödenecek bir gider için kullanıcı süreyi uzatabilir. Örnek kartın 8. gün sonucu bu genişletilmiş süreyi kullanır. [Aylık, okul dönemlik ve 12 aylık plan](BUDGET_PLANNING_PERIODS.md), aynı takvimi farklı tarih aralıklarında gösteren tasarım adaylarıdır.
 
 ## Etkilediğinde açılan sorular
 

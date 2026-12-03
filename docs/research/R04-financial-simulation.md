@@ -38,6 +38,8 @@ R01’de Actual Budget’ın tarihli tahmini gerçek bakiye ile planlı geliri a
 | Bugün 80 TL birikim | Temel ödemeler korunuyorsa bugün 50 TL ayrılabiliyor, hedefte 30 TL eksik kalıyor. |
 | Nakit zaten açık | Esnek etkinlik ertelendikten sonra temel giderlerle 8. gün 30 TL açık kalıyor. |
 
+Dönem örneğinde 12 aylık kapanış 6.200 TL iken 5 Ekim’de 1.800 TL açık oluştu. Gelir düzenli olsa da ödeme tarihi ilk açığı değiştirebilir. [Dönem kontrolü](../design/BUDGET_PLANNING_PERIODS.md#sentetik-kontrol--yıl-sonunda-para-var-ekimde-açık-var)
+
 Bunlar seçilen sentetik girdiler ve sıralar için kontrol edildi. Tüm zaman, borç veya ürün kuralları doğrulanmış sayılmaz. [Defterler ve beklenen çıktılar](R04-first-screen-ledgers.md#sentetik-kontrol-defterleri)
 
 ## 7. Alternatif yaklaşımlar

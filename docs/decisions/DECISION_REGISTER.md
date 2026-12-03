@@ -64,7 +64,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 - **Kullanıcı deneyimi etkisi** — Tamamlama ve sonuç açıklığı dengelenir.
 - **Risk** — Eksik veriyle sahte kesinlik, kayıt terk etme.
 - **İlişkili kararlar** — D01, D04, D07
-- **Önerilen yaklaşım** — Önce nakit ile tarihli gelir ve giderleri test et. Aynı gün sıra, birikim, kart ve esnek gider soruları yalnız ilgili sonuca etki ettiğinde açılır. İlk üç soru, eksik cevap durumları ve koşullu dallar [ilk kullanım taslağında](../design/FIRST_USE_QUESTION_FLOW.md) tanımlandı. Yük ve anlaşılabilirlik R03/R07’de sınanacak.
+- **Önerilen yaklaşım** — Önce nakit ile tarihli gelir ve giderleri test et. Aynı gün sıra, birikim, kart ve esnek gider soruları yalnız ilgili sonuca etki ettiğinde açılır. İlk üç soru, eksik cevap durumları ve koşullu dallar [ilk kullanım taslağında](../design/FIRST_USE_QUESTION_FLOW.md) tanımlandı. Tarih, ilk adımda zorunlu seçim olarak ve gelir gününden önerilen değiştirilebilir süre olarak karşılaştırılacak. Yük ve anlaşılabilirlik R03/R07’de sınanacak.
 - **Durum** — RESEARCH_REQUIRED
 - **Onay tarihi** — Açık
 - **Yeniden değerlendirme** — Sık eksik girdi veya yüksek terk.
@@ -78,7 +78,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 - **Kullanıcı deneyimi etkisi** — İhtiyat ve anlaşılabilirlik etkilenir.
 - **Risk** — Şişirilmiş kullanılabilir bakiye veya çift sayım.
 - **İlişkili kararlar** — D05, D14
-- **Önerilen yaklaşım** — Gerçek bakiye ile koşullu gelir senaryosu ayrımını test etmek.
+- **Önerilen yaklaşım** — Gerçek bakiye ile koşullu geliri ayrı göster. Aynı tarihli olayları kısa karar, aylık, okul dönemi ve 12 aylık görünümde test et. Her görünümde ilk açığı ve kapanışı koru. [Dönem seçenekleri](../design/BUDGET_PLANNING_PERIODS.md)
 - **Durum** — RESEARCH_REQUIRED
 - **Onay tarihi** — Açık
 - **Yeniden değerlendirme** — Gecikme veya aynı gün vade testleri hata verirse.

@@ -1,5 +1,9 @@
 # Değişiklik kaydı
 
+## 2026-12-03 — Katalog, sosyal kapsam ve veri sınırı
+
+- R06/R08/R10 ilk geçişi. İki kampüs, üç sosyal kapsam, amaç bazlı veri haritası ve dokuz kaynak kaydedildi.
+
 ## 2026-12-03 — Davranış, karar önerisi ve öğrenci testi
 
 - R02/R05/R07 ilk geçişi ortak çıktı halinde işlendi. Altı kaynak, dört sentetik seçenek ve öğrenci karşılaştırma protokolü eklendi.

@@ -11,11 +11,11 @@
 | [R03 — Kişisel yaşam modeli ve dinamik kayıt sistemi](R03-personal-life-model.md) | IN_PROGRESS | R01, R02 | İlk akış, koşullu sorular ve girdi sözlüğü hazır. R02 sentezi ve öğrenci testi açık. |
 | [R04 — Finansal simülasyon motoru](R04-financial-simulation.md) | IN_PROGRESS | R03 | 8 sentetik defterin ilk hesabı kayıtta. Veri modeli sentezi, daha geniş ekstre/takvim kapsamı ve bağımsız inceleme açık. |
 | [R05 — Karar ve yaşam optimizasyon motoru](R05-decision-engine.md) | IN_PROGRESS | R02, R04 | İlk yöntem kıyası ve dört sentetik seçenek. Sentez ve ölçüm açık. |
-| [R06 — Global yerel fiyat veri ağı](R06-local-price-data.md) | NOT_STARTED | R10 | Türkiye ve Almanya kaynak yapısı örnekleri, veri işleme/yayın hakkı matrisi ve kapsama ölçütü. |
+| [R06 — Global yerel fiyat veri ağı](R06-local-price-data.md) | IN_PROGRESS | R10 | Türkiye ve Almanya kaynak yapısı örnekleri, veri işleme/yayın hakkı matrisi ve kapsama ölçütü. |
 | [R07 — UX/UI ve kullanıcı deneyimi](R07-user-experience.md) | IN_PROGRESS | R03, R05 | İlk ekran mesajı ve A/B öğrenci testi taslağı. Uygulama ve saha ölçümü açık. |
-| [R08 — Sosyal yaşam ve topluluk sistemi](R08-social-system.md) | NOT_STARTED | R02, R10 | Paylaşım modelleri, tehdit/istismar senaryoları ve moderasyon maliyeti. |
+| [R08 — Sosyal yaşam ve topluluk sistemi](R08-social-system.md) | IN_PROGRESS | R02, R10 | Paylaşım modelleri, tehdit/istismar senaryoları ve moderasyon maliyeti. |
 | [R09 — Gelir modeli ve ürün ekonomisi](R09-monetization.md) | NOT_STARTED | R01, R10, R11 | Fiyatlama hipotezleri, ürün bütünlüğü kuralları, düşük/orta/yüksek kullanım hassasiyeti. |
-| [R10 — Veri güvenliği, gizlilik ve global hukuk](R10-security-legal.md) | NOT_STARTED | Yok | Ülke bazlı veri haritası, hukuk kaynakları, risk modeli ve mağaza koşulları. |
+| [R10 — Veri güvenliği, gizlilik ve global hukuk](R10-security-legal.md) | IN_PROGRESS | Yok | Ülke bazlı veri haritası, hukuk kaynakları, risk modeli ve mağaza koşulları. |
 | [R11 — Yazılım mimarisi, maliyet ve ölçeklenebilirlik](R11-technical-architecture.md) | NOT_STARTED | R04, R06, R10 | Alternatif mimariler, güven sınırları, sağlayıcı kota/maliyet tablosu ve geri dönüş planları. |
 | [R12 — Global lansman ve organik büyüme](R12-global-growth.md) | NOT_STARTED | R01, R06, R09 | Lansman seçenekleri, sıfır bütçeli deney planı ve gözlenebilir karar eşikleri. |
 

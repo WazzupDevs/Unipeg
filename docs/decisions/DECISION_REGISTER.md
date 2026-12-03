@@ -101,7 +101,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 - **Problem** — Hangi gözlemler işlenip yayınlanabilir?
 - **Alternatifler** — Yalnız resmî kaynak / lisanslı ortak / izinli topluluk katkısı
-- **Araştırma bulguları ve girdiler** — R06, R10 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md).
+- **Araştırma bulguları ve girdiler** — R06/R10 iki kampüs kaynak örneğini açtı. Eski tarife, tarihli menü ve izin durumları ayrı. [Kampüs matrisi](../design/CATALOG_SOCIAL_PRIVACY_BOUNDARIES.md#iki-kampüs-iki-veri-örneği)
 - **Maliyet etkisi** — Doğrulama, lisans ve tazeleme maliyeti değişir.
 - **Kullanıcı deneyimi etkisi** — Katalog erişimi ve fiyat güveni etkilenir.
 - **Risk** — Hak ihlali, veri eskimesi, mükerrer fiyat.
@@ -129,7 +129,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 - **Problem** — Ortak kararlar mali veriyi sızdırmadan nasıl desteklenir?
 - **Alternatifler** — Sosyal yok / davetli plan / daha geniş keşif
-- **Araştırma bulguları ve girdiler** — R02, R05, R08, R10 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md).
+- **Araştırma bulguları ve girdiler** — R08, bağlantı / özel davet / açık sosyal alanı karşılaştırdı. Mali veri ve türetilmiş uygunluk etiketi sosyal yüzeyden ayrıldı. R02/R05 öğrenci kanıtı açık. [Sosyal seçenekler](../design/CATALOG_SOCIAL_PRIVACY_BOUNDARIES.md#sosyal-kapsam-seçenekleri)
 - **Maliyet etkisi** — Moderasyon, servis ve destek maliyeti değişir.
 - **Kullanıcı deneyimi etkisi** — Yalnız kullanım ve paylaşım algısı etkilenir.
 - **Risk** — Bakiye çıkarımı, küçüklerle kötüye kullanım.
@@ -143,7 +143,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 - **Problem** — Kimin hangi veriyi hangi yetkiyle paylaşabileceği nasıl belirlenir?
 - **Alternatifler** — Yalnız yetişkin / yerel yaş sınırı / yaşa bağlı katmanlar
-- **Araştırma bulguları ve girdiler** — R06, R08, R10 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md).
+- **Araştırma bulguları ve girdiler** — R06/R08/R10, Apple ve Google UGC koşulları ile GDPR m.8 kapsamını incelemeye aldı. Mağaza, yaş ve moderasyon politikası somut akış üzerinden karara hazırlanacak. [R10](../research/R10-security-legal.md)
 - **Maliyet etkisi** — Yaş güvencesi ve moderasyon maliyeti değişir.
 - **Kullanıcı deneyimi etkisi** — Erişim, izin ve şikâyet adımları etkilenir.
 - **Risk** — Küçük güvenliği, mahremiyet ve rıza hatası.
@@ -157,7 +157,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 - **Problem** — Veri amaç, coğrafya, hak ve saklama sınırları nasıl belirlenir?
 - **Alternatifler** — Yalnız cihaz / isteğe bağlı bölgesel veri / koşullu ayrı servisler
-- **Araştırma bulguları ve girdiler** — R06, R08, R10, R11 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md).
+- **Araştırma bulguları ve girdiler** — R06/R08/R10 ile amaç bazlı veri akışı ve kaynak hak sınırı yazıldı. Cihaz yedeği ayrı veri yoludur. R11 saklama ve sağlayıcı seçeneklerini karşılaştıracak. [Veri akışları](../design/CATALOG_SOCIAL_PRIVACY_BOUNDARIES.md#amaç-bazında-veri-akışı)
 - **Maliyet etkisi** — Hukuk, operasyon ve veri taşıma maliyeti değişir.
 - **Kullanıcı deneyimi etkisi** — İzin, silme ve destek davranışı değişir.
 - **Risk** — Sızıntı, yasal uyumsuzluk, veri çıkarımı.

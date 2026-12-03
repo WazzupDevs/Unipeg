@@ -1,5 +1,9 @@
 # Değişiklik kaydı
 
+## 2026-12-03 — R03 ilk kullanım taslağı
+
+- Üç ilk soru, kart ve birikim gibi koşullu dallar, veri durumları ve beş sentetik ekran cevabı yazıldı. Öğrenci ve bağımsız inceleme için gözlem maddeleri eklendi.
+
 ## 2026-12-03 — R04 ilk nakit akışı kontrolleri
 
 - Sekiz sentetik defterle ilk harcama payı, aynı gün işlem sırası, ekstre vadesi, birikim hedefi ve açık durumları kontrol edildi. İlk ekran girdi adayları ve kalan araştırma soruları kaydedildi.

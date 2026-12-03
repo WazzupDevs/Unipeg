@@ -56,7 +56,7 @@ Ekran, aday harcama 0 TL iken ilk açık gününü ve gereken tutarı önce gös
 - Birikim hedefi seçildiğinde tutar ve ne zaman ayrılacağı sorulur. Kullanıcı kartlı senaryo açarsa boş kart limiti ve ilgili ekstre ödemesinin tutarı/vadesi ayrı gerekir.
 - Ek harcama olmadan açık varsa kullanıcı, hangi planlı giderlerin ertelenebildiğini belirtebilir. Vadesi ve tutarı bilinen temel ödemeler korunur.
 
-Bu soru listesi R03/R07 için adaydır. [İlk hesap ve defter testleri](../research/R04-first-screen-ledgers.md) aynı gün sırası, kart ve birikim hedefi çakışmalarına karşı örnek verir.
+Bu soru listesi R03/R07 için adaydır. [İlk kullanım akışı](FIRST_USE_QUESTION_FLOW.md) soruları, dalları ve örnek sonuç metinlerini tarif eder. [İlk hesap ve defter testleri](../research/R04-first-screen-ledgers.md) aynı gün sırası, kart ve birikim hedefi çakışmalarına karşı örnek verir.
 
 ## Araştırma kontrolleri
 

@@ -64,7 +64,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 - **Kullanıcı deneyimi etkisi** — Tamamlama ve sonuç açıklığı dengelenir.
 - **Risk** — Eksik veriyle sahte kesinlik, kayıt terk etme.
 - **İlişkili kararlar** — D01, D04, D07
-- **Önerilen yaklaşım** — Önce nakit ile tarihli gelir ve giderleri test et. Aynı gün sıra, birikim, kart ve esnek gider soruları yalnız ilgili sonuca etki ettiğinde açılır. Bu dalların yükü ve anlaşılabilirliği R03/R07’de sınanacak. [İlk soru adayları](../design/FIRST_SCREEN_SPENDING_PLANS.md#ilk-ekranda-gerekecek-bilgi-adayları)
+- **Önerilen yaklaşım** — Önce nakit ile tarihli gelir ve giderleri test et. Aynı gün sıra, birikim, kart ve esnek gider soruları yalnız ilgili sonuca etki ettiğinde açılır. İlk üç soru, eksik cevap durumları ve koşullu dallar [ilk kullanım taslağında](../design/FIRST_USE_QUESTION_FLOW.md) tanımlandı. Yük ve anlaşılabilirlik R03/R07’de sınanacak.
 - **Durum** — RESEARCH_REQUIRED
 - **Onay tarihi** — Açık
 - **Yeniden değerlendirme** — Sık eksik girdi veya yüksek terk.

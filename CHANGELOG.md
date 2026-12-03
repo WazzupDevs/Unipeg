@@ -1,5 +1,9 @@
 # Değişiklik kaydı
 
+## 2026-12-03 — Kart, iade ve kur kontrolü
+
+- Kısmi ödeme, kart/nakit iadesi, iptal, farklı para birimi ve bilinmeyen iade günü için beş sentetik kontrol grubu eklendi.
+
 ## 2026-12-03 — Düzenli gelir ve gider girişi
 
 - Aynı takvimde tekrar, duraklama, tek tarih ve ileriye dönük düzenleme ile kısa ay davranışı taslaklaştırıldı. Altı sentetik kontrol kaydedildi.

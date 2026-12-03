@@ -11,7 +11,7 @@
 
 ## 2. Araştırmanın kapsamı
 
-Tek para biriminde, bireysel ve sentetik nakit akışı. Günlük ve ay geçişli vadeler, gelir belirsizliği, kart kapasitesi ve tek ekstre, ayrılmış birikim payı, bilinmeyen harcama, asgari plan ve dönem kapanışı ele alındı. Canlı öğrenci verisi, banka ürünü ve kart sözleşmesi incelenmedi.
+Bireysel ve sentetik nakit akışı. İlk defterler tek para biriminde, ek kontroller ayrı para birimi ve tarihli dönüşüm senaryosunda. Günlük ve ay geçişli vadeler, gelir belirsizliği, kart kapasitesi ve tek ekstre, ayrılmış birikim payı, bilinmeyen harcama, asgari plan ve dönem kapanışı ele alındı. Canlı öğrenci verisi, banka ürünü ve kart sözleşmesi incelenmedi.
 
 ## 3. Araştırma soruları
 
@@ -44,6 +44,8 @@ Bunlar seçilen sentetik girdiler ve sıralar için kontrol edildi. Tüm zaman, 
 
 Düzenli kira ve burs takvimine iki tutar değişikliği uygulanan sentetik örnekte, akademik yıl kapanışı 10.700 TL ve 12 aylık kapanış 5.100 TL oldu. Tek seferlik tarih değişikliği, etkilediği ayın nakit akışını değiştirdi. [Tekrar kontrolleri](../design/RECURRING_BUDGET_ITEMS.md#sentetik-kontroller)
 
+Kısmi ödeme sentetiğinde 10 TL nakit kalırken 80 TL kart borcu devretti. 20 € dönüşüm örneğinde işlem vadesinden önce gerçekleştiğinde açık 10 TL, sonra gerçekleştiğinde 800 TL kaldı. [Ek hesap kontrolleri](R04-card-refunds-currencies.md#sentetik-kontrol-defterleri)
+
 ## 7. Alternatif yaklaşımlar
 
 | Aday | Çıktı | Varsayım |
@@ -58,7 +60,7 @@ Tek tutar hızlı okunur ve varsayım gizlenirse güven yanıltabilir. İki gör
 
 ## 9. Maliyet etkileri
 
-Bu geçiş 8 kısa elle doğrulanabilir defter kullandı. Çoklu para, kart sağlayıcıları, farklı ödeme kuralları ve yeniden hesaplama süresi için maliyet veya altyapı tahmini açık. Sentetik çekirdek hesabı yerel olarak sınanabilir.
+İlk geçiş 8 kısa elle doğrulanabilir defter kullandı. Kart, iade ve farklı para birimi için beş kontrol grubu eklendi. Çoklu para, kart sağlayıcıları, farklı ödeme kuralları ve yeniden hesaplama süresi için maliyet veya altyapı tahmini açık. Sentetik çekirdek hesabı yerel olarak sınanabilir.
 
 ## 10. Teknik ve ticari riskler
 
@@ -70,7 +72,7 @@ Bu geçiş 8 kısa elle doğrulanabilir defter kullandı. Çoklu para, kart sağ
 
 ## 11. Sınır durumları
 
-[Mevcut kayıt](../testing/EDGE_CASE_REGISTER.md) ile bağlantı: E05 eksik fiyat, E08/E09 tarih ve gecikme, E10 gerçekleşen gelir uzlaştırması, E11 ilk açık ve etkilenen vade, E12 uygun temel planın olmaması, E13 birikimin isteğe bağlı olması, E18 nakit ve kart ayrımı. E17 çoklu para ile E19 iade ve iptal sonraki doğrulama grubunda.
+[Mevcut kayıt](../testing/EDGE_CASE_REGISTER.md) ile bağlantı: E05 eksik fiyat, E08/E09 tarih ve gecikme, E10 gerçekleşen gelir uzlaştırması, E11 ilk açık ve etkilenen vade, E12 uygun temel planın olmaması, E13 birikimin isteğe bağlı olması, E18 nakit ve kart ayrımı. E17 çoklu para ile E19 iade ve iptal [ek sentetik kontrollerde](R04-card-refunds-currencies.md) işlendi. R11 uygulama dayanıklılığı ayrıca açık.
 
 ## 12. Önerilen yaklaşım
 
@@ -93,7 +95,8 @@ D04 için ufuk ve hangi belirsizlik görünümünün varsayılan olacağı, D03 
 - [x] R01 tabanı ve 8 sentetik defter için tarihler, tutarlar, koşullar ve sonuçlar aritmetik olarak doğrulandı.
 - [x] Beklenen/gerçekleşen gelir, sıfır/bilinmeyen tutar, kart/nakit, hedef eksiği/temel gider açığı ve taşınan bakiye ayrı gösterildi.
 - [ ] R03 veri modeliyle ilişki ve eksik girdi politikası sentezlendi.
-- [ ] Çoklu para, tekrar, farklı ekstreler, iade/iptal ve düzeltme kontrolleri tamamlandı.
+- [x] Kısmi ödeme, iade/iptal, bilinmeyen iade tarihi ve tarihli kur için beş ek sentetik kontrol grubu doğrulandı.
+- [ ] Gerçek kart ürünü kuralları, uç takvim/düzeltme durumları, yuvarlama ve çoklu para kapsamı incelendi.
 - [ ] Bağımsız inceleyen ve öğrenci anlaşılırlığı kaydı tamamlandı.
 
 ## 17. Eksik bilgiler ve doğrulanmamış iddialar

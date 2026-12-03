@@ -73,7 +73,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 - **Problem** — Belirsiz gelir ve ödeme sırası nasıl modellenir?
 - **Alternatifler** — Gelirsiz temel görünüm + senaryo / tarih aralığı / muhafazakâr tek tahmin
-- **Araştırma bulguları ve girdiler** — R01 tekrarında bursun tarihini değiştirmek 8. gün tahminini +530’dan −70’e taşıdı. Açılış bakiyesi 600 kaldı. T3’te bilinmeyen tutar için kesin bakiye öncesi ve koşullu kapanış ayrımı çıktı adayıdır. R04’ün ilk sentetik kontrolünde aynı gün sırası değişince kapanış aynı kaldı ve ödeme önce olduğunda 160 TL açık oluştu. Kart örneğinde bugün 100 TL nakit korunurken ekstre gününde 70 TL açık çıktı. R03 sentezi, hangi ufkun ve belirsizlik görünümünün temel olacağı açık. [İlk hesap defterleri](../research/R04-first-screen-ledgers.md)
+- **Araştırma bulguları ve girdiler** — R01 tekrarında bursun tarihini değiştirmek 8. gün tahminini +530’dan −70’e taşıdı. Açılış bakiyesi 600 kaldı. T3’te bilinmeyen tutar için kesin bakiye öncesi ve koşullu kapanış ayrımı çıktı adayıdır. R04’ün ilk sentetik kontrolünde aynı gün sırası değişince kapanış aynı kaldı ve ödeme önce olduğunda 160 TL açık oluştu. Kart örneğinde bugün 100 TL nakit korunurken ekstre gününde 70 TL açık çıktı. Kısmi ödeme, kart ve nakit iadesi, eksik iade günü ve tarihli kur sentetik olarak kontrol edildi. R03 sentezi, hangi ufkun ve belirsizlik görünümünün temel olacağı açık. [Ek defterler](../research/R04-card-refunds-currencies.md) [İlk hesap defterleri](../research/R04-first-screen-ledgers.md)
 - **Maliyet etkisi** — Hesap ve doğrulama karmaşıklığı değişir.
 - **Kullanıcı deneyimi etkisi** — İhtiyat ve anlaşılabilirlik etkilenir.
 - **Risk** — Şişirilmiş kullanılabilir bakiye veya çift sayım.

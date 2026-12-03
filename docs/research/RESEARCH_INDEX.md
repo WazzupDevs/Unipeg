@@ -14,10 +14,10 @@
 | [R06 — Global yerel fiyat veri ağı](R06-local-price-data.md) | IN_PROGRESS | R10 | Türkiye ve Almanya kaynak yapısı örnekleri, veri işleme/yayın hakkı matrisi ve kapsama ölçütü. |
 | [R07 — UX/UI ve kullanıcı deneyimi](R07-user-experience.md) | IN_PROGRESS | R03, R05 | İlk ekran mesajı ve A/B öğrenci testi taslağı. Uygulama ve saha ölçümü açık. |
 | [R08 — Sosyal yaşam ve topluluk sistemi](R08-social-system.md) | IN_PROGRESS | R02, R10 | Paylaşım modelleri, tehdit/istismar senaryoları ve moderasyon maliyeti. |
-| [R09 — Gelir modeli ve ürün ekonomisi](R09-monetization.md) | NOT_STARTED | R01, R10, R11 | Fiyatlama hipotezleri, ürün bütünlüğü kuralları, düşük/orta/yüksek kullanım hassasiyeti. |
+| [R09 — Gelir modeli ve ürün ekonomisi](R09-monetization.md) | IN_PROGRESS | R01, R10, R11 | Ücretsiz çekirdek kıyası, gelir alternatifleri ve sentetik katkı hesabı. Ödeme davranışı ve bağımsız inceleme açık. |
 | [R10 — Veri güvenliği, gizlilik ve global hukuk](R10-security-legal.md) | IN_PROGRESS | Yok | Ülke bazlı veri haritası, hukuk kaynakları, risk modeli ve mağaza koşulları. |
-| [R11 — Yazılım mimarisi, maliyet ve ölçeklenebilirlik](R11-technical-architecture.md) | NOT_STARTED | R04, R06, R10 | Alternatif mimariler, güven sınırları, sağlayıcı kota/maliyet tablosu ve geri dönüş planları. |
-| [R12 — Global lansman ve organik büyüme](R12-global-growth.md) | NOT_STARTED | R01, R06, R09 | Lansman seçenekleri, sıfır bütçeli deney planı ve gözlenebilir karar eşikleri. |
+| [R11 — Yazılım mimarisi, maliyet ve ölçeklenebilirlik](R11-technical-architecture.md) | IN_PROGRESS | R04, R06, R10 | Yerel çekirdek, şifreli dosya ve senkron kıyası, sağlayıcı ve yük hesabı. Cihaz doğrulaması açık. |
+| [R12 — Global lansman ve organik büyüme](R12-global-growth.md) | IN_PROGRESS | R01, R06, R09 | İki kampüs kıyası, içerik taslakları, paydalı ölçüm ve mağaza kapıları. Saha erişimi açık. |
 
 ## Önerilen sıra
 

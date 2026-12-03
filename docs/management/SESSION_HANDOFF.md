@@ -50,8 +50,12 @@ R02/R05/R07 aynı çalışma paketinde IN_PROGRESS oldu. S027–S032 doğruland�
 
 R06/R08/R10 IN_PROGRESS. [Ortak veri sınırları](../design/CATALOG_SOCIAL_PRIVACY_BOUNDARIES.md), S033–S041, kampüs kaynağı ve amaç bazlı akış matrisi, üç sosyal kapsam ve mağaza kontrolü kaydedildi. Paket raporları ve dizini, kaynak/karar kaydı, proje durumu, değişiklik kaydı ve devir güncellendi. Sakarya güncel fiyatı, Frankfurt yeniden yayın izni, kullanıcı testi ve gerçek veri akışının hukuk/teknik incelemesi açık. Önceki commit `05c3ed7`. Yeni commit mesajı `research: map catalog social and privacy boundaries`.
 
+## 3 Aralık — Mimari, ürün ekonomisi ve pilot
+
+R09/R11/R12 IN_PROGRESS. S042–S051, [kota ve gelir duyarlılığı](../finance/COST_MODEL.md) ve [Sakarya/Frankfurt pilot kartı](../design/PILOT_RESEARCH_AND_CHANNELS.md) kaydedildi. Raporlar, araştırma dizini, kaynak/karar sicilleri, proje durumu, değişiklik kaydı ve bu devir güncellendi. Örnek yükte 5.000 uzak kullanıcı/gün 60.000 belge okuması, örnek gelir modelinde 1.000 aktifte 15 ödeyenle başa baş üretiyor. Varsayımlar sentetik. Cihaz derlemesi ve veri güvenliği, gerçek satın alma, kaynak hakkı, saha erişimi ve bağımsız inceleme açık. Önceki commit `6a8eb15`. Yeni commit mesajı `research: compare architecture economics and pilot options`.
+
 ## Devam promptu
 
 ```text
-Unipeg projesinde research/r01-product-market dalından devam et. AGENTS.md okuma sırasını izle. Araştırmayı tek tek sohbet onayları yerine anlamlı paketler halinde yürüt. FIRST_DECISION_OPTIONS_AND_TEST.md ile R02/R05/R07 girdilerini bağımsız kontrol et ve R01 görevlerle eşleştir. Katılımcı erişimi için açık yetki varsa protokolü uygula. R06/R08/R10 ortak veri sınırlarını koruyarak R11 mimari, R09 ekonomik model ve R12 organik pilot araştırmasını birlikte çalış. Ürün kapsamı, kodlama, ücretli işlem veya katılımcı erişimi için mevcut sahip kapılarına uy. Durum, kaynak, karar ve devir kayıtlarını güncelle.
+Unipeg projesinde research/r01-product-market dalından devam et ve AGENTS.md okuma sırasını izle. R01–R12 kanıtlarını karar ve geliştirme kapısı üzerinden birleştir. Aynı defterlerle kapsam seçeneklerini ve bağımsız inceleme paketini hazırla. Katılımcı erişimi, ödemeler, ürün kapsamı ve ürün geliştirme için mevcut sahip kapılarına uy. Durum, kaynak, karar, geliştirme kapısı ve devir kayıtlarını güncelle.
 ```

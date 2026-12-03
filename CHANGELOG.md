@@ -1,5 +1,10 @@
 # Değişiklik kaydı
 
+## 2026-12-03 — Mimari, ürün ekonomisi ve pilot seçenekleri
+
+- R09, R11 ve R12 başladı. S042–S051, mağaza ve sağlayıcı koşulları kıyası, üç mimari seçeneği, sentetik finans hesabı ve iki kampüs için ortak ölçüm kartı eklendi.
+- D07, D11, D12 ve D13 için kanıt ve karşı kanıt işlendi. Cihaz doğrulaması, ödeme, izinli saha ve bağımsız inceleme açık.
+
 ## 2026-12-03 — Katalog, sosyal kapsam ve veri sınırı
 
 - R06/R08/R10 ilk geçişi. İki kampüs, üç sosyal kapsam, amaç bazlı veri haritası ve dokuz kaynak kaydedildi.

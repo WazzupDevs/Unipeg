@@ -115,7 +115,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 - **Problem** — Kişisel verinin güvenliği, kurtarma ve erişim nasıl dengelenir?
 - **Alternatifler** — Yerel hesap gerektirmeyen / isteğe bağlı şifreli yedek / senkron hesap
-- **Araştırma bulguları ve girdiler** — R03, R10, R11 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md).
+- **Araştırma bulguları ve girdiler** — R11 yerel, şifreli dosya ve uzak hesap yollarını kıyasladı. S041 işletim sistemi yedeği riskini, S043 doğru derleme gereğini gösteriyor. Karşı kanıt cihaz kaybında kurtarma ihtiyacı ve dosya parolası kaybıdır. Cihazda yedek/geri yükleme ölçümü açık. [R11](../research/R11-technical-architecture.md)
 - **Maliyet etkisi** — Saklama, destek ve sürekli hizmet gideri değişir.
 - **Kullanıcı deneyimi etkisi** — İlk kullanım ve telefon değişimi etkilenir.
 - **Risk** — Veri kaybı, anahtar kurtarma ve silme.
@@ -171,7 +171,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 - **Problem** — Çekirdek değeri koruyan sürdürülebilir gelir nasıl oluşur?
 - **Alternatifler** — Freemium / kurum lisansı / şeffaf fırsatlar / karma model
-- **Araştırma bulguları ve girdiler** — **Kanıt** — PocketSmith ve Goodbudget ücretsiz/ücretli plan ayırıyor (S024, S026). Blackbullion kurumlara öğrenci finansı teklifi sunuyor (S012). **Karşı kanıt ve sınır** — Actual ve FlyBudget ücretsiz alternatif (S021–S023), YNAB kayıt doğrulamasıyla bir yıl ücretsiz sunuyor (S007). S017–S019’daki mali baskı ve öğrenci beyanı ödeme davranışını ölçmüyor. Kurumsal lisans fiyatı, bütçe sahibi, alım süresi ve yenileme doğrulanmadı.
+- **Araştırma bulguları ve girdiler** — **Kanıt** — PocketSmith ve Goodbudget ücretsiz/ücretli plan ayırıyor (S024, S026). Blackbullion kurumlara öğrenci finansı teklifi sunuyor (S012). **Karşı kanıt ve sınır** — Actual ve FlyBudget ücretsiz alternatif (S021–S023), YNAB kayıt doğrulamasıyla bir yıl ücretsiz sunuyor (S007). S017–S019’daki mali baskı ve öğrenci beyanı ödeme davranışını ölçmüyor. Kurumsal lisans fiyatı, bütçe sahibi, alım süresi ve yenileme doğrulanmadı. S046–S047 platform kesintisi ve üyelik için girdi sağlar. Sentetik maliyet ve gelir hassasiyeti [maliyet modelinde](../finance/COST_MODEL.md).
 - **Maliyet etkisi** — Mağaza, operasyon ve destek payı değişir.
 - **Kullanıcı deneyimi etkisi** — Ücretsiz kapsam ve güven algısı etkilenir.
 - **Risk** — Ödeme zayıf, sponsor etkisi, kişisel veri riski.
@@ -185,7 +185,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 - **Problem** — Boşta düşük gider ve çevrimdışı kalite hangi yolla sağlanır?
 - **Alternatifler** — Yerel tek uygulama / opsiyonel sync / modüler arka uç
-- **Araştırma bulguları ve girdiler** — R04, R06, R10, R11 üzerinden derlenecek. [Araştırma dizini](../research/RESEARCH_INDEX.md).
+- **Araştırma bulguları ve girdiler** — S042–S043 yerel aday ve şifreleme derleme gereği, S044–S045 uzak maliyet/kota sınırını belgeler. Uzak adayın esnekliği duraklatma, kota ve geri yükleme maliyeti ile birlikte değerlendirilir. Test eden bir cihaz derlemesi veya gerçek servis yükü yok. [R11](../research/R11-technical-architecture.md)
 - **Maliyet etkisi** — Sabit/artan gider, migrasyon ve çıkış maliyeti değişir.
 - **Kullanıcı deneyimi etkisi** — Hız, çevrimdışı ve kurtarma etkilenir.
 - **Risk** — Kota aşımı, erişim ve sağlayıcıya bağımlılık.
@@ -199,7 +199,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 - **Problem** — Hangi pazar araştırma ve organik dağıtım için ilk sırada?
 - **Alternatifler** — Türkiye / Almanya / çok pazarlı küçük pilot / Fransa, İrlanda, ABD veya Rusya gibi başka aday
-- **Araştırma bulguları ve girdiler** — **Kanıt** — Türkiye’de YÖK kapsamı ve GSB takvimi (S014–S015), Almanya’da ulusal yaşam profilleri (S002/S020), Fransa ve İrlanda’da ülke anketleri (S017–S018) çalışma evreni ve görüşme soruları için dayanak sunuyor. **Karşı kanıt ve sınır** — Türkiye’de temsili tarihli öğrenci verisi yok. Almanya verisi 2021, Rusya S019 yaş/kent kısıtlı, ABD S004 farklı ölçü. Hiçbiri sahaya erişim, mağaza uygunluğu, dağıtım veya ödemeyi göstermiyor. Araştırma ortamında PocketGuard bölge uyarısı, coğrafi erişimin ayrıca test edilmesi gerektiğine işaret ediyor. [Ülke kanıtı](../research/R01-country-evidence.md)
+- **Araştırma bulguları ve girdiler** — **Kanıt** — Türkiye’de YÖK kapsamı ve GSB takvimi (S014–S015), Almanya’da ulusal yaşam profilleri (S002/S020), Fransa ve İrlanda’da ülke anketleri (S017–S018) çalışma evreni ve görüşme soruları için dayanak sunuyor. **Karşı kanıt ve sınır** — Türkiye’de temsili tarihli öğrenci verisi yok. Almanya verisi 2021, Rusya S019 yaş/kent kısıtlı, ABD S004 farklı ölçü. Hiçbiri sahaya erişim, mağaza uygunluğu, dağıtım veya ödemeyi göstermiyor. Araştırma ortamında PocketGuard bölge uyarısı, coğrafi erişimin ayrıca test edilmesi gerektiğine işaret ediyor. S033–S035 Sakarya ve Frankfurt için farklı fiyat güncelliği gösteriyor. S048–S051 API ve mağaza test kısıtını belgeliyor. İzinli katılımcı ve kanal erişimi henüz gözlenmedi. [Pilot kıyası](../design/PILOT_RESEARCH_AND_CHANNELS.md)
 - **Maliyet etkisi** — Yerelleştirme ve saha maliyeti değişir.
 - **Kullanıcı deneyimi etkisi** — Dil, fiyat kapsamı ve erişim etkilenir.
 - **Risk** — Yetersiz saha erişimi veya mevzuat engeli.

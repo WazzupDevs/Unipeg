@@ -32,6 +32,19 @@ T1’de deftere üç gideri yazıp çıkarmak, 5. gün için kahvesiz sonucu ver
 
 Bu tablo D03/D04 için bir araştırma girdisidir. Görevler kısa bir akışın matematiksel olarak mümkün olduğunu gösterir. Öğrencinin hangi bilgiyi ne kadar kolay hatırladığını ve verebildiğini ise görüşmeler gösterebilir. Ürün kararları açık.
 
+## İlk ekranda sınanacak durumlar
+
+Proje sahibi 2026-12-03 tarihinde ilk görünen bilgi olarak bugün açık vermeden harcanabilecek tutarı onayladı. Aşağıdaki durumlar mevcut sentetik karttan türetilen gösterim örnekleridir. Hesap ufku ve birikimin nasıl uygulanacağı R03/R04/R07 kapsamında araştırılır.
+
+| Kullanıcının amacı veya koşulu | Örnek gösterim |
+|---|---|
+| Planlı ödemeleri karşılamak | Bugün 50 TL’ye kadar harcayabilirsin. Burs 6. gün gelirse ve planlanan giderler değişmezse, 50 TL harcadığında 5. günün sonunda 0 TL kalır. |
+| 30 TL’yi şimdi birikime ayırmak | Birikim için 30 TL ayırırsan, aynı ödemeleri karşılayarak bugün harcayabileceğin tutar 20 TL olur. Örnek, ayrılan tutarın bu senaryo boyunca harcanmadığını varsayar. |
+| 100 TL’lik planı yine de değerlendirmek | Bugün 100 TL harcarsan 5. gün 50 TL açık oluşur. Kullanıcı harcamanın bu sonuca değip değmediğine karar verir. |
+| Burs 10. güne gecikirse | Bugünkü aday harcama 0 TL olsa bile 8. gün 70 TL açık var. Bu durumda açık vermeyen bir ek harcama tutarı gösterilemez. |
+
+Kıyas sırasında kullanıcının üst sınırı harcama tavsiyesi sanıp sanmadığı, birikim payının etkisini anlayıp anlamadığı ve açık durumunda hangi günün etkilendiğini görebildiği kontrol edilir. Bu örnekler bağımsız öğrenci testi verisi içermez.
+
 ## Saha için eşdeğer ikinci kart ve ölçüm
 
 İlk kart [orijinal görev kartıdır](R01-competitor-tasks.md#test-kartı-ve-beklenen-sonuç). İkinci kart aynı günleri ve soru yapısını kullanır. Yeni rakamlar cevap ezberini azaltır. İki kart da sentetiktir.

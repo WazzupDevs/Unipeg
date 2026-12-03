@@ -41,6 +41,14 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 - **Onay tarihi** — Açık
 - **Yeniden değerlendirme** — İlk görev başarısı veya bağlılık yetersiz kalırsa.
 
+#### D02 ekran önceliği onayı
+
+- **Onay** — Proje sahibi, 2026-12-03.
+- **Kapsam** — İlk görünen bilgi, bugün açık vermeden harcanabilecek tutardır. Tutar, geçerli senaryonun sonucu olarak sunulur ve kullanıcıya harcama sınırı dayatmaz. Kullanıcı birikim için pay ayırabilmeli veya olası açığı görerek harcama senaryosunu değerlendirebilmelidir.
+- **Açık kalanlar** — D02'nin V1 kapsamı, hesap ufku, birikim davranışı, açıktaki senaryonun sunumu ve borç kuralları araştırma aşamasındadır.
+- **Yeniden değerlendirme** — Kullanıcı testi ilk tutarın hedefi örttüğünü, harcamaya teşvik gibi anlaşıldığını veya beklenen gelire aşırı güven yarattığını gösterirse.
+- **İz** — [Sentetik ekran durumları](../research/R01-repeatable-benchmark.md#ilk-ekranda-sınanacak-durumlar)
+
 ### D03 — İlk kullanım ve minimum model
 
 - **Problem** — İlk sonucu güvenilir hesaplamak için hangi veri gerekli?

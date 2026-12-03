@@ -1,5 +1,9 @@
 # Değişiklik kaydı
 
+## 2026-12-03 — İlk ekran önceliği
+
+- Bugün açık vermeden harcanabilecek tutarın ilk sırada gösterilmesine yönelik sahip onayı kaydedildi. Birikim, bilerek açık ve mevcut açık sentetik örnekleri eklendi.
+
 ## 2026-12-02 — R01 ilk karar kıyası
 
 - T1–T3 yeni bir Actual Budget dosyasında tekrarlandı ve tarihli defterle kontrol edildi.

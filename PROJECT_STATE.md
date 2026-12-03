@@ -1,6 +1,6 @@
 # Proje durumu
 
-- **Tarih (TSİ)** — 2026-12-02
+- **Tarih (TSİ)** — 2026-12-03
 - **Faz** — Phase 0 — Project Foundation. Araştırma ve ürün tasarımı.
 - **Kanonik başlangıç** — GitHub `main`, başlangıçta UniPeg README commit’i `0107cc5`, ardından proje temeli. Orijinal temel commit’i `c3b1112`.
 - **Aktif araştırma dalı** — `research/r01-product-market`.
@@ -13,7 +13,7 @@
 | R01 | IN_PROGRESS. 26 kayıtlı kaynak, ülke matrisi, iki açık rakipte sentetik uygulama testi, altı kayıtlı rakipte erişim gözlemi ve araştırma protokolü. Tarihli defter ile Actual Budget’ta T1–T3 tekrarlandı. [Girdi adayları ve saha kıyası](docs/research/R01-repeatable-benchmark.md) hazır. |
 | R01 açık | Öğrenci görüşmeleri, ödeme/tutundurma ve pilot kanal kanıtı, tam çevrimdışı ve mobil doğrulama, eşit kurulum süreleri, erişim engelli işlevler ve bağımsız inceleme. |
 | R02–R12 | NOT_STARTED. Soru setleri ve bağımlılıklar hazır. |
-| Kararlar | AP01–AP04 Master V1.0 kaynaklı. D01–D15 RESEARCH_REQUIRED. D01/D02/D11/D13 kanıtı kayıtlı. D02/D03/D04 tekrarlanabilir görev sonuçlarıyla güncellendi. |
+| Kararlar | AP01–AP04 Master V1.0 kaynaklı. D01–D15 RESEARCH_REQUIRED. D01/D02/D11/D13 kanıtı kayıtlı. D02/D03/D04 tekrarlanabilir görev sonuçlarıyla güncellendi. D02’de bugün açık vermeden harcanabilecek tutarın ilk sırada gösterilmesi onaylandı. [Karar kaydı](docs/decisions/DECISION_REGISTER.md#d02-ekran-önceliği-onayı) |
 | Tasarım, risk ve test | Kavramsal taslak, 12 risk, 12 kabul kriteri, 28 sınır durumu. |
 | Ürün kodu | Geliştirme kapısı kapalı. |
 

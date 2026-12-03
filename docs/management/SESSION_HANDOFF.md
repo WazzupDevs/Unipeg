@@ -12,8 +12,14 @@
 | Git | [WazzupDevs/Unipeg](https://github.com/WazzupDevs/Unipeg), public. Çalışma dalı `research/r01-product-market`. Önceki görünür ref `8686537`. Yeni oturum commit mesajı `research: repeat R01 first-decision benchmark`. Önceki kaynak ve commit eşlemesi Git tarihçesinde. |
 | Yetki | Masa başı araştırma ve dokümantasyon. Araştırma oturumu katılımcı teması, ödeme veya ürün kodu içermedi. |
 
+## 3 Aralık — İlk ekran önceliği
+
+Proje sahibi bugün açık vermeden harcanabilecek tutarın ilk sırada görünmesini onayladı. Birikim için pay ayırma ve açığı görerek harcama, senaryo seçenekleri olarak kıyas raporuna eklendi. D02 araştırma statüsünde. Hesap ufku, borç, belirsizlik ve birikim kuralları açık. [Karar kaydı](../decisions/DECISION_REGISTER.md#d02-ekran-önceliği-onayı) ve [sentetik durumlar](../research/R01-repeatable-benchmark.md#ilk-ekranda-sınanacak-durumlar)
+
+Bu ek oturum karar kaydı, kıyas, proje durumu, değişiklik kaydı ve devri güncelledi. Önceki araştırma commit’i `d659835`. Yeni commit mesajı `docs: record first-screen spending priority`.
+
 ## Devam promptu
 
 ```text
-Unipeg projesinde research/r01-product-market dalından devam et. AGENTS.md okuma sırasını izle. R01-repeatable-benchmark.md içindeki T1–T3 tekrarını ve iki sentetik kartı kullan. Önce bağımsız incelemeyi ve ölçüm kayıtlarını hazırla. Katılımcı erişimi için açık yetki varsa mevcut yöntemle görev kıyasını protokole göre yürüt. Masa başında R02'nin belirsizlik ve dil, R10'un gereksiz veri toplama sorularıyla devam et. R03/R04 için koşullu giriş ve nakit akışı adaylarını ayır. Durum ve devir dosyalarını güncelle, karar statülerini yalnız açık sahip kararıyla değiştir.
+Unipeg projesinde research/r01-product-market dalından devam et. AGENTS.md okuma sırasını izle. R01-repeatable-benchmark.md içindeki T1–T3 tekrarını ve iki sentetik kartı kullan. Önce bağımsız incelemeyi ve ölçüm kayıtlarını hazırla. Katılımcı erişimi için açık yetki varsa mevcut yöntemle görev kıyasını protokole göre yürüt. Masa başında R02'nin belirsizlik ve dil, R10'un gereksiz veri toplama sorularıyla devam et. R03/R04 için koşullu giriş ve nakit akışı adaylarını ayır. Onaylı ekran önceliğini kullanarak birikim, bilerek açık ve zaten açık durumlarını sentetik kartla sınamaya hazırla. Durum ve devir dosyalarını güncelle, karar statülerini yalnız açık sahip kararıyla değiştir.
 ```

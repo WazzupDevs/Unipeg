@@ -18,8 +18,12 @@ Proje sahibi bugün açık vermeden harcanabilecek tutarın ilk sırada görünm
 
 Bu ek oturum karar kaydı, kıyas, proje durumu, değişiklik kaydı ve devri güncelledi. Önceki araştırma commit’i `d659835`. Yeni commit mesajı `docs: record first-screen spending priority`.
 
+## 3 Aralık — Harcama akışları
+
+Proje sahibi birikim hedefli günlük plan, açık uyarısı ve asgari harcama önerisi yönünü verdi. [Tasarım belgesi](../design/FIRST_SCREEN_SPENDING_PLANS.md), [R01 kıyası](../research/R01-repeatable-benchmark.md), [karar kaydı](../decisions/DECISION_REGISTER.md#d02d04d05-için-sahip-yönü--üç-harcama-akışı), proje durumu, değişiklik kaydı ve devir güncellendi. İlk açık ile aylara devreden açık, esnek gider ertelendikten sonra kalan açık ve beklenen borç/gelirin bugünkü bakiyeden ayrılması kontrol edildi. R03–R05/R07 ve kullanıcı doğrulaması açık. Bu oturum tasarım belgelerini kapsıyor. Önceki commit `f1267ac`. Yeni commit mesajı `docs: define three first-screen spending flows`.
+
 ## Devam promptu
 
 ```text
-Unipeg projesinde research/r01-product-market dalından devam et. AGENTS.md okuma sırasını izle. R01-repeatable-benchmark.md içindeki T1–T3 tekrarını ve iki sentetik kartı kullan. Önce bağımsız incelemeyi ve ölçüm kayıtlarını hazırla. Katılımcı erişimi için açık yetki varsa mevcut yöntemle görev kıyasını protokole göre yürüt. Masa başında R02'nin belirsizlik ve dil, R10'un gereksiz veri toplama sorularıyla devam et. R03/R04 için koşullu giriş ve nakit akışı adaylarını ayır. Onaylı ekran önceliğini kullanarak birikim, bilerek açık ve zaten açık durumlarını sentetik kartla sınamaya hazırla. Durum ve devir dosyalarını güncelle, karar statülerini yalnız açık sahip kararıyla değiştir.
+Unipeg projesinde research/r01-product-market dalından devam et. AGENTS.md okuma sırasını izle. R01-repeatable-benchmark.md içindeki T1–T3 tekrarını ve iki sentetik kartı kullan. Önce bağımsız incelemeyi ve ölçüm kayıtlarını hazırla. Katılımcı erişimi için açık yetki varsa mevcut yöntemle görev kıyasını protokole göre yürüt. Masa başında R02'nin belirsizlik ve dil, R10'un gereksiz veri toplama sorularıyla devam et. R03/R04 için koşullu giriş ve nakit akışı adaylarını ayır. Onaylı ekran önceliği ve FIRST_SCREEN_SPENDING_PLANS.md üzerinden birikim hedefini, ay içi ve aylara devreden açıkları ve temel giderleri koruyan asgari harcama önerisini sınamaya hazırla. Durum ve devir dosyalarını güncelle, karar statülerini yalnız açık sahip kararıyla değiştir.
 ```

@@ -45,6 +45,8 @@ Proje sahibi 2026-12-03 tarihinde ilk görünen bilgi olarak bugün açık verme
 
 Kıyas sırasında kullanıcının üst sınırı harcama tavsiyesi sanıp sanmadığı, birikim payının etkisini anlayıp anlamadığı ve açık durumunda hangi günün etkilendiğini görebildiği kontrol edilir. Bu örnekler bağımsız öğrenci testi verisi içermez.
 
+Günlük birikim planı, aylara devreden açık ve temel ihtiyaçlarla asgari harcama durumları [ilk ekran tasarımına](../design/FIRST_SCREEN_SPENDING_PLANS.md) eklendi.
+
 ## Saha için eşdeğer ikinci kart ve ölçüm
 
 İlk kart [orijinal görev kartıdır](R01-competitor-tasks.md#test-kartı-ve-beklenen-sonuç). İkinci kart aynı günleri ve soru yapısını kullanır. Yeni rakamlar cevap ezberini azaltır. İki kart da sentetiktir.

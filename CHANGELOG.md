@@ -1,5 +1,9 @@
 # Değişiklik kaydı
 
+## 2026-12-03 — İlk ekranın harcama akışları
+
+- Birikim hedefli günlük plan, eşiği aşma uyarısı ve aylara devreden açık, temel ihtiyaçları koruyan asgari harcama örnekleri kaydedildi.
+
 ## 2026-12-03 — İlk ekran önceliği
 
 - Bugün açık vermeden harcanabilecek tutarın ilk sırada gösterilmesine yönelik sahip onayı kaydedildi. Birikim, bilerek açık ve mevcut açık sentetik örnekleri eklendi.

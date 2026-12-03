@@ -14,7 +14,7 @@
 | R01 açık | Öğrenci görüşmeleri, ödeme/tutundurma ve pilot kanal kanıtı, tam çevrimdışı ve mobil doğrulama, eşit kurulum süreleri, erişim engelli işlevler ve bağımsız inceleme. |
 | R02–R12 | NOT_STARTED. Soru setleri ve bağımlılıklar hazır. |
 | Kararlar | AP01–AP04 Master V1.0 kaynaklı. D01–D15 RESEARCH_REQUIRED. D01/D02/D11/D13 kanıtı kayıtlı. D02/D03/D04 tekrarlanabilir görev sonuçlarıyla güncellendi. D02’de bugün açık vermeden harcanabilecek tutarın ilk sırada gösterilmesi onaylandı. [Karar kaydı](docs/decisions/DECISION_REGISTER.md#d02-ekran-önceliği-onayı) |
-| Tasarım, risk ve test | Kavramsal taslak, 12 risk, 12 kabul kriteri, 28 sınır durumu. |
+| Tasarım, risk ve test | Kavramsal taslak, 12 risk, 12 kabul kriteri, 28 sınır durumu. [İlk ekran harcama akışları](docs/design/FIRST_SCREEN_SPENDING_PLANS.md) ve sentetik kontroller hazır. |
 | Ürün kodu | Geliştirme kapısı kapalı. |
 
 [R01 raporu](docs/research/R01-product-market.md), [kaynak sicili](docs/evidence/SOURCE_REGISTER.md) ve [oturum devri](docs/management/SESSION_HANDOFF.md) araştırmanın güncel kayıtlarıdır.

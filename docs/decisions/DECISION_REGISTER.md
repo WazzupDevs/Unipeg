@@ -49,6 +49,12 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 - **Yeniden değerlendirme** — Kullanıcı testi ilk tutarın hedefi örttüğünü, harcamaya teşvik gibi anlaşıldığını veya beklenen gelire aşırı güven yarattığını gösterirse.
 - **İz** — [Sentetik ekran durumları](../research/R01-repeatable-benchmark.md#ilk-ekranda-sınanacak-durumlar)
 
+#### D02/D04/D05 için sahip yönü — Üç harcama akışı
+
+- **Kayıt** — Proje sahibi, 2026-12-03. Birikim hedefi bugünü ve sonraki günleri planlamalı. Açığı bilerek harcama senaryosu eşik uyarısı vermeli ve ileriki aylarda gelirin üzerinde gereken tutarı göstermeli. Aday harcama olmadan da açık varsa asgari harcama önerisi sunulmalı.
+- **Tasarım karşılığı** — Eşik bilgilendirici uyarı ve gözden geçirme noktası olarak ele alındı. Asgari plan temel ihtiyaçları korur, esnek gider değişikliklerini ve kalan açığı gösterir. [Harcama planı ve açık uyarısı](../design/FIRST_SCREEN_SPENDING_PLANS.md)
+- **Açık kalanlar** — Hesap ve gösterim ayrıntıları, öneri sıralaması, kullanıcı testi ve V1 kapsamı. R03–R05 ve R07 kontrolünden sonra yeniden değerlendir.
+
 ### D03 — İlk kullanım ve minimum model
 
 - **Problem** — İlk sonucu güvenilir hesaplamak için hangi veri gerekli?

@@ -13,7 +13,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 ## Açık kararlar
 
-[5 Aralık karar öncelikleri](../management/ROADMAP.md#kodlama-öncesinde-ilk-beş-karar), ilk cihaz kapsamının D02, D04, D10, D07 ve D12 bağımlılıklarını izler. [Beta hesap kuralları](../design/BETA_BALANCE_RULES.md) D04 ve D14 için tasarım önerisidir.
+[5 Aralık karar öncelikleri](../management/ROADMAP.md#kodlama-öncesinde-ilk-beş-karar), ilk cihaz kapsamının D02, D04, D10, D07 ve D12 bağımlılıklarını izler. [İlk prototip mimari önerisi](../management/BETA_ARCHITECTURE_REVIEW.md) D07/D10/D12 için yerel veri ve kurtarma sınırlarını kaydeder. [Beta hesap kuralları](../design/BETA_BALANCE_RULES.md) D04 ve D14 için tasarım önerisidir.
 
 ### D01 — Öncelikli öğrenci segmenti
 

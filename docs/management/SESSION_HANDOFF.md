@@ -86,8 +86,12 @@ Proje sahibinin hesabında 12 soruluk [Google Form](../research/CLOSED_BETA_GOOG
 
 Proje sahibinin sunduğu rapor `2433b8b` üzerindeki BT01–BT06 ve altı ek örneği ayrı kontrol etti. [Hesap incelemesi kaydı](BETA_CALCULATION_AUDIT.md), [üç dilde beta kuralları](../design/BETA_BALANCE_RULES.md), [ilk cihaz kabul listesi](../testing/FIRST_DEVICE_ACCEPTANCE.md), yol haritası, karar, durum, değişiklik ve devir güncellendi. D02/D04/D10/D07/D12 ilk beş karar. Kararlar araştırma statüsünde, mimari denetim ve gerçek cihaz sonuçları yok. Önceki commit `2433b8b`. Yeni commit mesajı `research: translate independent review into prototype criteria`.
 
+## 5 Aralık — Yerel mimari, yedek ve kurtarma
+
+[İlk beta mimari incelemesi](BETA_ARCHITECTURE_REVIEW.md), R10/R11 bağlantıları, S066–S068, karar/yol haritası/durum/değişiklik kayıtları güncellendi. İlk sentetik prototip için yerel, hesap gerektirmeyen ve kapalı dışa aktarım önerildi. Şifreli dosyayla kurtarma ve uzak senkron ayrı adaylar. Kayıt güvencesi, kapsam onayı, bağımsız mimari denetim ve cihaz kanıtı açık. Önceki commit `d681456`. Yeni commit mesajı `research: review local beta storage and recovery`.
+
 ## Devam promptu
 
 ```text
-Unipeg projesinde research/r01-product-market dalından devam et. AGENTS.md okuma sırasını izle. BETA_CALCULATION_AUDIT.md dış hesap incelemesini kaydediyor. BETA_BALANCE_RULES.md ile D02/D04/D10/D07/D12 kararlarını ve mimari incelemeyi sonuçlandır. Yetkili cihaz derlemesi varsa FIRST_DEVICE_ACCEPTANCE.md testlerini sentetik veriyle yürüt ve durum, karar, değişiklik ve tek devir kaydını güncelle. Katılımcı dağıtımı ve ürün geliştirme için mevcut yetkileri koru.
+Unipeg projesinde research/r01-product-market dalından devam et. AGENTS.md okuma sırasını izle. BETA_ARCHITECTURE_REVIEW.md üzerinden ilk sentetik prototip kapsamını ve D07/D10/D12 sınırlarını bağımsız mimari değerlendiriciyle doğrula, D02/D04 ile ilişkilendir. Sadece yetkili cihaz derlemesinde FIRST_DEVICE_ACCEPTANCE.md kontrollerini çalıştır. Ürün kapsamı, geliştirme, ödeme ve katılımcı dağıtımı için mevcut yetki sınırlarına uy. Durum, karar, kaynak, değişiklik ve tek devir kaydını güncelle.
 ```

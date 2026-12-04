@@ -31,6 +31,8 @@
 
 Bu öncelik sırası mevcut 16 kapı maddesini korur. D14'ün tek para biriminde tarih ve tutarı koruma kuralı D04/D12 ile birlikte sınanır. Otomatik dönüşüm ve çoklu para kapsamı ayrı açık karar olarak izlenir. D01 ve D13 saha/pilot hazırlığında ayrıca izlenir. [Karar kaydı](../decisions/DECISION_REGISTER.md) · [İlk cihaz kabul listesi](../testing/FIRST_DEVICE_ACCEPTANCE.md)
 
+[Yerel mimari ve kurtarma incelemesi](BETA_ARCHITECTURE_REVIEW.md) D07/D10/D12 karar girdisidir.
+
 ## Kodlama kapısı
 
 Aşağıdaki koşulların her birini kanıt bağlantısı ve tarihle işaretle.

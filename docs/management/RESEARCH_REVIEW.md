@@ -50,6 +50,10 @@
 
 [İnceleme kaydı](INDEPENDENT_REVIEW_2026-12-04.md), aynı tarihli üç olayda yeni sıra bulgusunu ve 1.125 sentetik defter tekrarını içeriyor. Bağımsız değerlendirme imzası açık. [Kapalı beta](CLOSED_BETA_PLAN.md) öğrenci testi ve tutundurma ölçümünü ayrı izler.
 
+## Mimari inceleme hazırlığı
+
+[5 Aralık mimari incelemesi](BETA_ARCHITECTURE_REVIEW.md) D07/D10/D12 için yerel defter, şifreli dosya ve senkron adaylarının farkını, cihaz yedeği ve kurtarma yolunu açıklar. Bu inceleme masa başı çalışma, bağımsız mimari imza ve cihaz kanıtı ayrı.
+
 ## Başlatma eşiği
 
 Saha çalışması için izinli erişim, araştırma sorumlusu ve saklama süresi belirlenir. Cihaz ve altyapı testleri için ayrı yetkili çalışma kapsamı tanımlanır. Ürün geliştirme için yol haritası kapısı ve proje sahibinin açık onayı aranır. Bu dosya, dış katılımcı gözlemi, danışman incelemesi veya test edilen uygulama sürümü kaydetmiyor.

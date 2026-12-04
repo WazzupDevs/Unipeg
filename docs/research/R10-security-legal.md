@@ -79,4 +79,4 @@ D07 yedek ve hesap; D09 yaş ve erişim; D10 şirket, pazar ve işleme mimarisi.
 
 ## 18. Kaynakça
 
-[S036–S041](../evidence/SOURCE_REGISTER.md) ve [ortak veri akışı](../design/CATALOG_SOCIAL_PRIVACY_BOUNDARIES.md).
+[S036–S041 ve S066–S068](../evidence/SOURCE_REGISTER.md), [yedek ve transfer sınırları](../management/BETA_ARCHITECTURE_REVIEW.md) ve [ortak veri akışı](../design/CATALOG_SOCIAL_PRIVACY_BOUNDARIES.md).

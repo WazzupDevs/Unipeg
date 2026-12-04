@@ -1,5 +1,10 @@
 # Değişiklik kaydı
 
+## 2026-12-05 — İlk prototipin yerel veri ve kurtarma incelemesi
+
+- D07/D10/D12 için yerel defter, şifreli dosya ve hesaplı senkron karşılaştırıldı. İlk sentetik prototip için veri sınırı, kayıt, göç, kurtarma ve silme akışı yazıldı.
+- S066–S068 Apple ve OWASP belgeleri kaydedildi. Platform yedekleri ile cihazdan cihaza aktarım ayrı doğrulama yolları olarak izleniyor.
+
 ## 2026-12-05 — Bağımsız inceleme çıktısı ve cihaz kabulü
 
 - Proje sahibinin ilettiği hesap raporu kaydedildi. BT01–BT06 ve altı ek sentetik örneğin sonuçları örtüşüyor.

@@ -64,7 +64,7 @@ A veya B'nin kişisel hesap yolu tasarım düzeyinde sıfır zorunlu servis iste
 
 ## 12. Önerilen yaklaşım
 
-Araştırma karşılaştırmasında A'yı çevrimdışı taban, B'yi kurtarma seçeneği, C'yi gerçek çok cihaz gereksinimi için test adayı olarak tut. Depolama, platform ve sağlayıcı seçimini cihaz ve geri yükleme kanıtından sonra incele.
+Araştırma karşılaştırmasında A'yı çevrimdışı taban, B'yi kurtarma seçeneği, C'yi gerçek çok cihaz gereksinimi için test adayı olarak tut. 5 Aralık masa başı değerlendirmesi ilk sentetik cihaz prototipi için A’yı öneriyor. B kullanıcı kurtarması için ayrı yetki ve test gerektirir. Depolama, platform ve sağlayıcı seçimini cihaz ve geri yükleme kanıtından sonra incele. [Mimari karar taslağı](../management/BETA_ARCHITECTURE_REVIEW.md)
 
 ## 13. Önerinin gerekçeleri
 
@@ -88,4 +88,4 @@ Cihaz ve derleme matrisi, iOS ve Android yedek davranışı, şifreli dosya kopy
 
 ## 18. Kaynakça
 
-[S041–S045 kaynak sicili](../evidence/SOURCE_REGISTER.md), 3 Aralık 2026 erişimi. S021–S022 R01 ürün belgeleridir. [Maliyet modeli](../finance/COST_MODEL.md).
+[S041–S045 ve S066–S068 kaynak sicili](../evidence/SOURCE_REGISTER.md), 3–5 Aralık 2026 erişimi. S021–S022 R01 ürün belgeleridir. [Maliyet modeli](../finance/COST_MODEL.md).

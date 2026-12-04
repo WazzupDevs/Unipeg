@@ -1,5 +1,10 @@
 # Değişiklik kaydı
 
+## 2026-12-04 — Beta için aynı gün vade ve dönem kontrolü
+
+- Altı sentetik inceleme görevi ve ayrı sonuç kaydı eklendi. Aynı gün kısmi sıra, beklenen gelir ve kısa/uzun plan sınırları üç tasarım belgesinde tutarlı hale getirildi.
+- Bağımsız inceleyenin girdi ve sonuçları ayrı okuyabileceği inceleme akışı hazırlandı. Kapsam ve cihaz kanıtı açık.
+
 ## 2026-12-04 — İlk beta kapsam önerisi ve giriş kontrolleri
 
 - Kişisel karar çekirdeği, kampüs/dil ve gelir kapsamı adayları tek karar dosyasında toplandı.

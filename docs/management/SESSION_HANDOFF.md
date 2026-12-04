@@ -78,8 +78,12 @@ Proje sahibinin hesabında 12 soruluk [Google Form](../research/CLOSED_BETA_GOOG
 
 [V1 önerisi](../design/V1_BETA_PROPOSAL.md), [altı sentetik hesap ve beta giriş kontrolleri](../testing/BETA_ENTRY_CHECKS.md), ürün kapsamı, beta planı, yol haritası, karar/durum/değişiklik kayıtları güncellendi. Keşif formu, ilk uygulama görevi ve ikinci kullanım paydaları ayrı. Kapsam taslak, bağımsız değerlendirici, onaylı cihaz çalışması, pilot erişimi ve sahip onayı açık. Önceki commit `92b48a9`. Yeni commit mesajı `research: prepare beta scope and entry checks`.
 
+## 4 Aralık — Beta aynı gün vade ve dönem kontrolü
+
+[Altı inceleme girdisi](../testing/BETA_REVIEW_TASKS.md) ve [masa başı sonuçları](BETA_CALCULATION_AUDIT.md) kaydedildi. 4. günde kira burstan önceyse mümkün tüm sıralarda 20–100 TL gün içi açık var, kapanış 100 TL. Aynı gün vadeyi gizleyen kısa ufuk riski ve üç belgedeki iki koşul genellemesi düzeltildi. Tasarım, test, karar, durum, değişiklik ve devir kayıtları güncellendi. Ayrı değerlendirici, kapsam kararı ve yetkili cihaz testi açık. Önceki commit `87b8dde`. Yeni commit mesajı `research: check beta payment timing and period boundaries`.
+
 ## Devam promptu
 
 ```text
-Unipeg projesinde research/r01-product-market dalından devam et. AGENTS.md okuma sırasını izle. V1_BETA_PROPOSAL.md kapsamını, bağımsız değerlendiriciyle BETA_ENTRY_CHECKS.md ve önceki R04 defterleri üzerinden incele. Form keşfi ve kapalı beta kanıtını ayrı izle. Kullanıcı daveti, bağımsız cihaz incelemesi, ürün kapsamı ve geliştirme için ilgili yetkileri koru. Durum, karar, değişiklik ve tek devir kaydını güncelle.
+Unipeg projesinde research/r01-product-market dalından devam et. AGENTS.md okuma sırasını izle. Bağımsız değerlendiriciyle BETA_REVIEW_TASKS.md girdilerini BETA_CALCULATION_AUDIT.md sonuçlarını görmeden tekrar et. V1_BETA_PROPOSAL.md ve geliştirme kapısına açık kapsam, prototip ve cihaz kararlarını kaydet. Katılımcı dağıtımı proje sahibine ait. Durum, karar, değişiklik ve tek devir kaydını güncelle.
 ```

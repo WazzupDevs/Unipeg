@@ -85,7 +85,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 - **Kullanıcı deneyimi etkisi** — İhtiyat ve anlaşılabilirlik etkilenir.
 - **Risk** — Şişirilmiş kullanılabilir bakiye veya çift sayım.
 - **İlişkili kararlar** — D05, D14
-- **Önerilen yaklaşım** — Gerçek bakiye ile koşullu geliri ayrı göster. Aynı tarihli olayları kısa karar, aylık, okul dönemi ve 12 aylık görünümde test et. Her görünümde ilk açığı ve kapanışı koru. [Dönem seçenekleri](../design/BUDGET_PLANNING_PERIODS.md) ve [ortak dönem defteri](../testing/CROSS_PERIOD_BUDGET_REVIEW.md)
+- **Önerilen yaklaşım** — Gerçek bakiye ile koşullu geliri ayrı göster. Aynı tarihli olayları kısa karar, aylık, okul dönemi ve 12 aylık görünümde test et. Her görünümde ilk açığı ve kapanışı koru. [Dönem seçenekleri](../design/BUDGET_PLANNING_PERIODS.md), [ortak dönem defteri](../testing/CROSS_PERIOD_BUDGET_REVIEW.md) ve [aynı gün kısmi sıra kontrolü](../management/BETA_CALCULATION_AUDIT.md)
 - **Durum** — RESEARCH_REQUIRED
 - **Onay tarihi** — Açık
 - **Yeniden değerlendirme** — Gecikme veya aynı gün vade testleri hata verirse.

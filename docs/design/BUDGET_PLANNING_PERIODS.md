@@ -6,7 +6,7 @@
 
 Hesap süresi gerekir. Öğrenciye ilk girişte boş bir tarih alanı vermek yerine, girilen gelir ve gider takvimine göre anlamlı bir süre önerilir. Bitiş tarihi sonuçla birlikte görünür ve değiştirilebilir.
 
-- Öğrenci önce kullanılabilir parasını, beklediği sonraki geliri ve yaklaşan ödemelerini girer. Sonraki gelir günü biliniyorsa, ilk kısa görünüm bugünden o gelire kadar hesap yapmayı önerir. Gelir henüz gerçekleşmemişse bugünkü nakde eklenmez. Kesin ödeme sırası bilinmeyen aynı gün olayları iki varsayımla kontrol edilir.
+- Öğrenci önce kullanılabilir parasını, beklediği sonraki geliri ve yaklaşan ödemelerini girer. Sonraki gelir günü biliniyorsa, ilk kısa görünüm bugünden o gelire kadar hesap yapmayı önerir. Gelir henüz gerçekleşmemişse bugünkü nakde eklenmez. Önerilen kısa süre gelir öncesinde bitiyorsa bile aynı gün yaklaşan vade ayrıca görünür. İki olayın sırası bilinmiyorsa iki koşul hesaplanır. Birden çok olayda bilinen sıra korunarak olası sonuç aralığı incelenir. [Aynı gün kontrolleri](../management/BETA_CALCULATION_AUDIT.md)
 - Sonraki gelir günü bilinmiyorsa öğrenci bilinen bir ödeme tarihini veya kendi seçtiği kısa süreyi kullanabilir. Hesap yalnız girilen süre ve kalemler için koşullu gösterilir. Gider kapsamı da bilinmiyorsa ekranda kesin harcama sınırı yerine eksik bilgi görünür.
 - İlk sonuçta “Bu hesap 10 Ekim’deki beklenen gelirden önceki ödemeleri kapsıyor” gibi tarihli bir açıklama ve “Süreyi değiştir” seçeneği sınanır. Kısa görünüm ve uzun plan aynı olay takviminden hesaplanır. Her biri kapsadığı tarihlerdeki riskleri gösterir.
 

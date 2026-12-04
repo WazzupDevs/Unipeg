@@ -12,6 +12,8 @@
 | İlk cihaz daveti | A01–A12 ölçütleri ve cihaz sınamaları hazır. | İzinli ve sürümü kayıtlı derlemede çevrimdışı ilk açılış, kapanıp açılınca aynı defter, faiz/kur varsayımı, dil değişimi, yedekleme ve silme sınırı. Kritik hata varken öğrenciye derleme gönderilmez. |
 | Kapalı beta | İlk ve ikinci oturum planı. | İzinli erişim, aynı sentetik görevle ilk cevap ve farklı bir gün ikinci görev. Yayın değerlendirmesinde araştırma ve cihaz kanıtı ayrı. |
 
+[Bağımsız inceleme görevleri](BETA_REVIEW_TASKS.md), beklenen sonuçlardan ayrı okunabilir. [Masa başı çapraz kontrol](../management/BETA_CALCULATION_AUDIT.md) örneklerin sonuç ve tasarım etkisini kaydeder.
+
 ## Yeniden hesaplanabilir örnekler
 
 Her satır bağımsızdır. Tutarlar sentetik TL. Diğer günlerde ek olay yok. Ekran metni adaydır. İkinci değerlendiriciye yalnız girdi sütunu önce verilir.

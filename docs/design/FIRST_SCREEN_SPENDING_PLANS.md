@@ -52,7 +52,7 @@ Ekran, aday harcama 0 TL iken ilk açık gününü ve gereken tutarı önce gös
 ## İlk ekranda gerekecek bilgi adayları
 
 - Başlangıç için eldeki kullanılabilir para ve sonucu görmek istediği tarihe kadarki gelir/giderlerin günü ile tutarı. Tarih veya tutar eksikse kullanıcı bunu belirtebilmeli.
-- Aynı gün gelir ve vade varsa sıralama yalnız sonucu etkilediğinde sorulur. Sıra bilinmiyorsa iki koşul gösterilir. Tutar veya tarih bilinmeyen burs hesaba geçmiş para gibi görünmez.
+- Aynı gün gelir ve vade varsa sıralama yalnız sonucu etkilediğinde sorulur. İki olayın sırası bilinmiyorsa iki koşul, daha fazla olayda bilinen sıraya uyan olası sonuçlar gösterilir. Kısa hesap aynı günkü zorunlu vade bilgisini görünür tutar. Tutar veya tarih bilinmeyen burs hesaba geçmiş para gibi görünmez.
 - Birikim hedefi seçildiğinde tutar ve ne zaman ayrılacağı sorulur. Kullanıcı kartlı senaryo açarsa boş kart limiti ve ilgili ekstre ödemesinin tutarı/vadesi ayrı gerekir.
 - Ek harcama olmadan açık varsa kullanıcı, hangi planlı giderlerin ertelenebildiğini belirtebilir. Vadesi ve tutarı bilinen temel ödemeler korunur.
 

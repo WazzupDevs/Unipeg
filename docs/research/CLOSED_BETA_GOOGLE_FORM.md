@@ -1,6 +1,6 @@
 # Google Form — UniPeg öğrenci araştırması
 
-**Tarih** — 4 Aralık 2026. Bölüm, soru ve ayarlar hazır. Yanıt formu proje sahibinin Google hesabında oluşturulup kapalı beta grubuna paylaşılabilir. Uygulamayı kullanmamış kişiler araştırma bölümüne ayrılır.
+**Tarih** — 4 Aralık 2026. Form proje sahibinin Google hesabında yayımlandı. 12 soru, iki bölüm yönlendirmesi ve ortak kapanış canlı yanıtlayıcı görünümünde doğrulandı. E-posta toplama ve yanıt özeti kapalı. Erişim bağlantısı proje sahibine teslim edilir. Uygulamayı kullanmamış kişiler araştırma bölümüne ayrılır.
 
 ## Formda görünen metin
 

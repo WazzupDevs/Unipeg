@@ -70,6 +70,10 @@ R01–R12 ilk geçişte IN_PROGRESS. [Bağımsız inceleme dosyası](RESEARCH_RE
 
 Proje sahibi öğrenci doğrulamasını kapalı beta kapsamına aldı ve form bağlantısını kendi paylaşmayı belirtti. [Beta planı](CLOSED_BETA_PLAN.md), [form içeriği](../research/CLOSED_BETA_GOOGLE_FORM.md), [arayüz ve diller](../design/V1_INTERFACE_AND_LOCALIZATION.md), [gelir seçenekleri](../finance/REVENUE_OPTIONS.md) ve [ikinci yöntemle inceleme](INDEPENDENT_REVIEW_2026-12-04.md) eklendi. R04 çok olaylı gün notu, tasarım kapsamı, kaynak/karar kaydı, durum, değişiklik kaydı ve devir güncellendi. 1.125 sentetik defter ve temel ekonomi hesapları tekrarlandı. Bağımsız insan/kurum ve cihaz incelemesi, Google hesabında yanıtlayıcı erişimi, pilot ve ürün kararları açık. Önceki commit `3b32233`. Yeni commit mesajı `research: prepare closed beta interface and revenue review`.
 
+## 4 Aralık — Form yayını
+
+Proje sahibinin hesabında 12 soruluk [Google Form](../research/CLOSED_BETA_GOOGLE_FORM.md) yayımlandı. Beta kullanımı Evet → Beta görevi → Ortak bölüm. Hayır → Öğrenci araştırması → Ortak bölüm. İki yol canlı yanıtlayıcı görünümünde denendi ve test yanıtı gönderilmedi. Yönetim ekranında 0 yanıt görüldü, e-posta toplama ve özet kapalı. Bağlantıyla yanıtlanabilir ve kimseye bildirim gönderilmedi. Dağıtım proje sahibine ait. Yanıtlayıcı ve yönetim bağlantıları Git kaydına yazılmadı. Önceki commit `e153cd6`. Yeni commit mesajı `docs: record published closed beta research form`.
+
 ## Devam promptu
 
 ```text

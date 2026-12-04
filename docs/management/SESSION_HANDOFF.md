@@ -74,8 +74,12 @@ Proje sahibi öğrenci doğrulamasını kapalı beta kapsamına aldı ve form ba
 
 Proje sahibinin hesabında 12 soruluk [Google Form](../research/CLOSED_BETA_GOOGLE_FORM.md) yayımlandı. Beta kullanımı Evet → Beta görevi → Ortak bölüm. Hayır → Öğrenci araştırması → Ortak bölüm. İki yol canlı yanıtlayıcı görünümünde denendi ve test yanıtı gönderilmedi. Yönetim ekranında 0 yanıt görüldü, e-posta toplama ve özet kapalı. Bağlantıyla yanıtlanabilir ve kimseye bildirim gönderilmedi. Dağıtım proje sahibine ait. Yanıtlayıcı ve yönetim bağlantıları Git kaydına yazılmadı. Önceki commit `e153cd6`. Yeni commit mesajı `docs: record published closed beta research form`.
 
+## 4 Aralık — İlk beta için kapsam ve giriş kontrolleri
+
+[V1 önerisi](../design/V1_BETA_PROPOSAL.md), [altı sentetik hesap ve beta giriş kontrolleri](../testing/BETA_ENTRY_CHECKS.md), ürün kapsamı, beta planı, yol haritası, karar/durum/değişiklik kayıtları güncellendi. Keşif formu, ilk uygulama görevi ve ikinci kullanım paydaları ayrı. Kapsam taslak, bağımsız değerlendirici, onaylı cihaz çalışması, pilot erişimi ve sahip onayı açık. Önceki commit `92b48a9`. Yeni commit mesajı `research: prepare beta scope and entry checks`.
+
 ## Devam promptu
 
 ```text
-Unipeg projesinde research/r01-product-market dalından devam et. AGENTS.md okuma sırasını izle. CLOSED_BETA_PLAN.md ve form metninden beta araştırmasını yönet. INDEPENDENT_REVIEW_2026-12-04.md bulgularını bağımsız değerlendiriciyle ve yetkili cihaz kapsamıyla tekrar et. V1_INTERFACE_AND_LOCALIZATION.md ile REVENUE_OPTIONS.md için açık karar ve pilot kanıtlarını işle. Katılımcı dağıtımı proje sahibine ait. Açık geliştirme ve kapsam kapılarını, kaynak/karar/durum kayıtlarını ve tek devam promptunu koru.
+Unipeg projesinde research/r01-product-market dalından devam et. AGENTS.md okuma sırasını izle. V1_BETA_PROPOSAL.md kapsamını, bağımsız değerlendiriciyle BETA_ENTRY_CHECKS.md ve önceki R04 defterleri üzerinden incele. Form keşfi ve kapalı beta kanıtını ayrı izle. Kullanıcı daveti, bağımsız cihaz incelemesi, ürün kapsamı ve geliştirme için ilgili yetkileri koru. Durum, karar, değişiklik ve tek devir kaydını güncelle.
 ```

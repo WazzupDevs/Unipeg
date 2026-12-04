@@ -60,6 +60,7 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 - **Kayıt** — Proje sahibi, 2026-12-04. Öğrenci görüşmeleri, ilk ekran ve tekrar kullanım kapalı betada ele alınır. Proje sahibi hazır Google Form yanıt bağlantısını kendisi dağıtabilir.
 - **Tasarım hazırlığı** — Üniversite/kampüs seçimi, çok dilli arayüz ve gelir seçenekleri proje içinde tasarlanır. İkinci yöntemle hesap incelemesi ve bağımsız kontrol açıkları kaydedilir. [Beta planı](../management/CLOSED_BETA_PLAN.md) ve [arayüz taslağı](../design/V1_INTERFACE_AND_LOCALIZATION.md)
 - **Açık kalanlar** — V1 kapsamı, ilk diller, pilot kampüs, fiyatlandırma ve geliştirme kararı. [Gelir seçenekleri](../finance/REVENUE_OPTIONS.md)
+- **Sınanacak kapsam** — İlk öğrenci betası için [kişisel çekirdek, bir kampüs adayı ve isteğe bağlı dil kapsamı](../design/V1_BETA_PROPOSAL.md) bir arada değerlendirilecek. Araştırma ve onay durumları açık.
 
 ### D03 — İlk kullanım ve minimum model
 

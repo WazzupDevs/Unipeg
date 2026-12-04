@@ -1,5 +1,10 @@
 # Değişiklik kaydı
 
+## 2026-12-04 — İlk beta kapsam önerisi ve giriş kontrolleri
+
+- Kişisel karar çekirdeği, kampüs/dil ve gelir kapsamı adayları tek karar dosyasında toplandı.
+- Altı tarihli hesap örneği ve ilk davet öncesi cihaz kontrolleri kaydedildi. Yayındaki keşif formu, ilk görev ve ikinci kullanım ölçümleri ayrı paydalara bağlandı.
+
 ## 2026-12-04 — Kapalı beta, arayüz ve ürün ekonomisi
 
 - Sahip yönüyle öğrenci görevi ve tekrar kullanım kapalı beta planına alındı. Google Form metni, üç dilde ekran örnekleri, aday kampüsler ve altı gelir yolu kaydedildi.

@@ -9,4 +9,4 @@
 
 Phase 0 teslimi dokümantasyon ve kaynaklı araştırma başlangıcıdır. Canlı uygulama, arka uç ve yayın için [geliştirme kapısı](../management/ROADMAP.md) uygulanır. Geçici proje adı korunur.
 
-[Üniversite, dil ve ekran taslağı](V1_INTERFACE_AND_LOCALIZATION.md) · [Kapsam adaylarının ortak görevde kıyası](../management/RESEARCH_REVIEW.md) katalog ve davetin ayrı fayda, hak ve maliyet koşullarını gösterir.
+[V1 ve kapalı beta kapsam önerisi](V1_BETA_PROPOSAL.md) · [Üniversite, dil ve ekran taslağı](V1_INTERFACE_AND_LOCALIZATION.md) · [Kapsam adaylarının ortak görevde kıyası](../management/RESEARCH_REVIEW.md) katalog ve davetin ayrı fayda, hak ve maliyet koşullarını gösterir.

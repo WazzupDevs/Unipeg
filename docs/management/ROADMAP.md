@@ -17,6 +17,8 @@
 
 4 Aralık 2026 sahip yönüyle ilk kullanım, görüşme ve tekrar kullanım ölçümü [kapalı beta planında](CLOSED_BETA_PLAN.md) yürütülür. Beta öncesinde paketlerin beta kapsamına ait masa başı kanıtı ve açık riskleri incelenir. Gerçek öğrenci sonuçları araştırma raporlarının nihai kapanışı ve genel yayın için gerekli yerde açık kalabilir. Ürün ve mimari incelemesi, ayrı prototip kapsamı, veri güvenliği kontrolü ve açık geliştirme onayı beta planından önce yürür.
 
+[Beta kapsam önerisi](../design/V1_BETA_PROPOSAL.md) ve [ilk davet koşulları](../testing/BETA_ENTRY_CHECKS.md) denetim, bağımsız tekrar, prototip ve öğrenci kullanımını birbirine bağlar.
+
 ## Kodlama kapısı
 
 Aşağıdaki koşulların her birini kanıt bağlantısı ve tarihle işaretle.

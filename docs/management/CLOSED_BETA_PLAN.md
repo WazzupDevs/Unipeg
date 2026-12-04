@@ -2,7 +2,9 @@
 
 **Sahip yönü** — 4 Aralık 2026. Öğrenci kullanımı, ilk ekran anlaşılırlığı ve tekrar kullanım kapalı beta içinde ölçülecek. Gönüllü form bağlantısını proje sahibi kendisi paylaşabilir. Pilot kampüs, beta kapsamı, sürüm ve geliştirmeye başlama kararları ayrı.
 
-## İnsanlarla yapılacak işten önce
+[Beta öncesi kontrol, sentetik vakalar ve ölçüm ayrımı](../testing/BETA_ENTRY_CHECKS.md) form keşfi, cihaz kontrolü ve öğrenci kullanımını ayrı kaydeder. [İlk beta kapsam önerisi](../design/V1_BETA_PROPOSAL.md) açık kararları toplar.
+
+## İlk uygulama davetinden önce
 
 | Sıra | Kontrol | Beklenen kanıt |
 |---|---|---|

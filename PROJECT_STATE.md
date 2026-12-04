@@ -21,6 +21,7 @@
 | Tasarım, risk ve test | Kavramsal taslak, 12 risk, 12 kabul kriteri, 28 sınır durumu. [İlk ekran harcama akışları](docs/design/FIRST_SCREEN_SPENDING_PLANS.md) ve sentetik kontroller hazır. |
 | Ortak inceleme | [R01–R12 sentezi ve kapsam adayları](docs/management/RESEARCH_REVIEW.md) ile [kısa ve uzun dönem ortak defteri](docs/testing/CROSS_PERIOD_BUDGET_REVIEW.md) hazır. Bağımsız inceleyen, saha ve cihaz kanıtı açık. |
 | Kapalı beta ve V1 taslağı | Öğrenci doğrulaması [kapalı betada](docs/management/CLOSED_BETA_PLAN.md). [12 soruluk form](docs/research/CLOSED_BETA_GOOGLE_FORM.md) yayımlandı ve iki yanıt yolu doğrulandı. [Üniversite ve çok dilli ekranlar](docs/design/V1_INTERFACE_AND_LOCALIZATION.md), [gelir modelleri](docs/finance/REVENUE_OPTIONS.md) hazır. [İkinci yöntemle inceleme](docs/management/INDEPENDENT_REVIEW_2026-12-04.md) 1.125 sentetik örnek ve çok olaylı gün bulgusu içerir. Bağımsız insan/kurum ve cihaz incelemesi açık. |
+| Sonraki paket | [V1 ve kapalı beta kapsam önerisi](docs/design/V1_BETA_PROPOSAL.md) ile [beta giriş kontrolleri](docs/testing/BETA_ENTRY_CHECKS.md) hazır. Form keşfi ayrı, ilk uygulama daveti için bağımsız inceleme, cihaz kanıtı, kapsam ve geliştirme onayı açık. |
 | Ürün kodu | Geliştirme kapısı kapalı. |
 
 [R01 raporu](docs/research/R01-product-market.md), [kaynak sicili](docs/evidence/SOURCE_REGISTER.md) ve [oturum devri](docs/management/SESSION_HANDOFF.md) araştırmanın güncel kayıtlarıdır.

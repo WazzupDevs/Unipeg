@@ -29,6 +29,8 @@ Her satır bağımsızdır. Tutarlar sentetik TL. Diğer günlerde ek olay yok. 
 
 Ayrı cihaz turunda aynı sentetik defteri Türkçe, İngilizce ve Almanca okuyup tarihsel olay ve sayısal çıktıyı karşılaştır. Uygulamayı ağ yokken yeniden aç. Yedekleme/geri dönüş politikası seçildiyse yalnız sentetik derlemede yeniden aç, sil ve geri yükle. Sürüm, cihaz, işletim sistemi, sonuç ve kanıt bağlantısı kaydedilir. Yaşanan gerçek mali olaylardan, banka ekranından ve kişisel mali tutardan test girdisi alma.
 
+[İlk cihaz kabul listesi](FIRST_DEVICE_ACCEPTANCE.md) BT01–BT06, çevrimdışı çekirdek, mahremiyet, geri dönüş ve silme için cihazda yapılacak adımları verir.
+
 ## Form ve beta ölçümünü ayır
 
 | Kayıt | Payda | Aktarılacak özet |

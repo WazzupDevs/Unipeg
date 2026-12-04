@@ -19,6 +19,18 @@
 
 [Beta kapsam önerisi](../design/V1_BETA_PROPOSAL.md) ve [ilk davet koşulları](../testing/BETA_ENTRY_CHECKS.md) denetim, bağımsız tekrar, prototip ve öğrenci kullanımını birbirine bağlar.
 
+## Kodlama öncesinde ilk beş karar
+
+| Öncelik | Karar | İlk cihaz kapsamı için kapanış ölçütü |
+|---:|---|---|
+| 1 | **D02 — V1 kapsamı ve imza akışı** | İlk prototipte kişisel karar çekirdeği, temel ekranlar, dahil/dışarıda kalan yetenekler ve ilk test kapsamı onaylı. Kapsam, kampüs ve topluluk boşken aynı görevi tamamlıyor. |
+| 2 | **D04 — Nakit akışı ve belirsiz gelir** | Ana kartın açık/olası açık/başa baş kuralı, aynı gün sırası, dönem varsayımları ve bursun tek sayılması açık. BT01–BT06 beklenenleri kabul kaydına bağlı. |
+| 3 | **D10 — Veri ve hukuk mimarisi** | Yerel defter, işletim sistemi yedeği, dışa aktarma, analitik ve hata kaydı için amaç, veri, alıcı, saklama ve silme sınırı kararlaştırılmış. |
+| 4 | **D07 — Yerel saklama ve hesap** | Hesapsız ilk açılış, kayıt saklama, cihaz kaybı/kurtarma, yedek ve silme davranışı belirlenmiş. Kullanıcının kontrolündeki kopyaların sınırı açık. |
+| 5 | **D12 — Teknik mimari ve servisler** | Çevrimdışı ilk açılış ve çalışma, yerel kayıt ve göç modeli, test edilecek platformlar, eşleşme sırasında yarım yazmaya karşı tutarlılık ve gözlemlenebilirlik belirlenmiş. Rol ve yetki kararları D10, veri davranışı D07 ile uyumlu. |
+
+Bu öncelik sırası mevcut 16 kapı maddesini korur. D14'ün tek para biriminde tarih ve tutarı koruma kuralı D04/D12 ile birlikte sınanır. Otomatik dönüşüm ve çoklu para kapsamı ayrı açık karar olarak izlenir. D01 ve D13 saha/pilot hazırlığında ayrıca izlenir. [Karar kaydı](../decisions/DECISION_REGISTER.md) · [İlk cihaz kabul listesi](../testing/FIRST_DEVICE_ACCEPTANCE.md)
+
 ## Kodlama kapısı
 
 Aşağıdaki koşulların her birini kanıt bağlantısı ve tarihle işaretle.

@@ -24,4 +24,6 @@ Phase 0'da ürün davranışı için taslak ölçütler. Ürün testleri gelişt
 - Ürün ve mimari bağımsız denetimi, senaryo kapsamı ve sahip onayı geliştirme öncesi kapıdadır. [Yol haritası](../management/ROADMAP.md).
 - Her ürün testi girdi, beklenen ve gözlenen sonuç, platform/versiyon, kanıt, durum ve ilgili karar kimliğini tutar. [Sınır durumları](EDGE_CASE_REGISTER.md).
 
+[İlk cihaz kabul listesi](FIRST_DEVICE_ACCEPTANCE.md) altı referans vaka ve mahremiyet/kurtarma sınamalarını uygular.
+
 [Kısa harcama ve dönem planı için ortak defter](CROSS_PERIOD_BUDGET_REVIEW.md) A03, A04, A05 ve A12 araştırma tekrarını sağlar.

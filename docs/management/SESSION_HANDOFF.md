@@ -82,8 +82,12 @@ Proje sahibinin hesabında 12 soruluk [Google Form](../research/CLOSED_BETA_GOOG
 
 [Altı inceleme girdisi](../testing/BETA_REVIEW_TASKS.md) ve [masa başı sonuçları](BETA_CALCULATION_AUDIT.md) kaydedildi. 4. günde kira burstan önceyse mümkün tüm sıralarda 20–100 TL gün içi açık var, kapanış 100 TL. Aynı gün vadeyi gizleyen kısa ufuk riski ve üç belgedeki iki koşul genellemesi düzeltildi. Tasarım, test, karar, durum, değişiklik ve devir kayıtları güncellendi. Ayrı değerlendirici, kapsam kararı ve yetkili cihaz testi açık. Önceki commit `87b8dde`. Yeni commit mesajı `research: check beta payment timing and period boundaries`.
 
+## 5 Aralık — Bağımsız hesap incelemesi ve cihaz kabulü
+
+Proje sahibinin sunduğu rapor `2433b8b` üzerindeki BT01–BT06 ve altı ek örneği ayrı kontrol etti. [Hesap incelemesi kaydı](BETA_CALCULATION_AUDIT.md), [üç dilde beta kuralları](../design/BETA_BALANCE_RULES.md), [ilk cihaz kabul listesi](../testing/FIRST_DEVICE_ACCEPTANCE.md), yol haritası, karar, durum, değişiklik ve devir güncellendi. D02/D04/D10/D07/D12 ilk beş karar. Kararlar araştırma statüsünde, mimari denetim ve gerçek cihaz sonuçları yok. Önceki commit `2433b8b`. Yeni commit mesajı `research: translate independent review into prototype criteria`.
+
 ## Devam promptu
 
 ```text
-Unipeg projesinde research/r01-product-market dalından devam et. AGENTS.md okuma sırasını izle. Bağımsız değerlendiriciyle BETA_REVIEW_TASKS.md girdilerini BETA_CALCULATION_AUDIT.md sonuçlarını görmeden tekrar et. V1_BETA_PROPOSAL.md ve geliştirme kapısına açık kapsam, prototip ve cihaz kararlarını kaydet. Katılımcı dağıtımı proje sahibine ait. Durum, karar, değişiklik ve tek devir kaydını güncelle.
+Unipeg projesinde research/r01-product-market dalından devam et. AGENTS.md okuma sırasını izle. BETA_CALCULATION_AUDIT.md dış hesap incelemesini kaydediyor. BETA_BALANCE_RULES.md ile D02/D04/D10/D07/D12 kararlarını ve mimari incelemeyi sonuçlandır. Yetkili cihaz derlemesi varsa FIRST_DEVICE_ACCEPTANCE.md testlerini sentetik veriyle yürüt ve durum, karar, değişiklik ve tek devir kaydını güncelle. Katılımcı dağıtımı ve ürün geliştirme için mevcut yetkileri koru.
 ```

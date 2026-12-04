@@ -39,6 +39,8 @@ Sonuç ve birincil eylem ekran okuyucunun okuma sırasında önde. Durum metni r
 
 Hiyerarşi ülke → şehir → üniversite → kampüs → yaşam bölgesi. Kimlikler sabit, görünen adlara dilde takma ad ve yerel yazım eklenebilir. Frankfurt adıyla Goethe Universität veya Westend araması aynı aday kampüse ulaşabilmeli. Yeni kampüs seçimi geçmiş harcamayı değiştirmez. Kullanıcı hesabı ve resmî üniversite desteği ayrı konular. Başlangıç kampüsleri araştırma adayları, D13 açık. [Ülke dizini](../data/COUNTRY_RESEARCH_INDEX.md)
 
+[İlk beta bütçe kuralları](BETA_BALANCE_RULES.md), söz konusu risk, sıfır pay, burs eşleştirme ve para birimi için Türkçe, İngilizce ve Almanca metin adaylarını içerir.
+
 ## Dil, para ve takvim
 
 Türkçe, İngilizce ve Almanca tasarım seti. Türkçe pilot adayı, İngilizce ortak alternatif, Almanca Frankfurt senaryosu. İlk betada hangi dillerin dağıtılacağı D13 ve çeviri kontrolüne bağlı.

@@ -1,6 +1,6 @@
 # Proje durumu
 
-- **Tarih (TSİ)** — 2026-12-04
+- **Tarih (TSİ)** — 2026-12-05
 - **Faz** — Phase 0 — Project Foundation. Araştırma ve ürün tasarımı.
 - **Kanonik başlangıç** — GitHub `main`, başlangıçta UniPeg README commit’i `0107cc5`, ardından proje temeli. Orijinal temel commit’i `c3b1112`.
 - **Aktif araştırma dalı** — `research/r01-product-market`.
@@ -22,7 +22,7 @@
 | Ortak inceleme | [R01–R12 sentezi ve kapsam adayları](docs/management/RESEARCH_REVIEW.md) ile [kısa ve uzun dönem ortak defteri](docs/testing/CROSS_PERIOD_BUDGET_REVIEW.md) hazır. Bağımsız inceleyen, saha ve cihaz kanıtı açık. |
 | Kapalı beta ve V1 taslağı | Öğrenci doğrulaması [kapalı betada](docs/management/CLOSED_BETA_PLAN.md). [12 soruluk form](docs/research/CLOSED_BETA_GOOGLE_FORM.md) yayımlandı ve iki yanıt yolu doğrulandı. [Üniversite ve çok dilli ekranlar](docs/design/V1_INTERFACE_AND_LOCALIZATION.md), [gelir modelleri](docs/finance/REVENUE_OPTIONS.md) hazır. [İkinci yöntemle inceleme](docs/management/INDEPENDENT_REVIEW_2026-12-04.md) 1.125 sentetik örnek ve çok olaylı gün bulgusu içerir. Bağımsız insan/kurum ve cihaz incelemesi açık. |
 | Sonraki paket | [V1 ve kapalı beta kapsam önerisi](docs/design/V1_BETA_PROPOSAL.md) ile [beta giriş kontrolleri](docs/testing/BETA_ENTRY_CHECKS.md) hazır. Form keşfi ayrı, ilk uygulama daveti için bağımsız inceleme, cihaz kanıtı, kapsam ve geliştirme onayı açık. |
-| Beta hesap incelemesi | [Bağımsız inceleme girdileri](docs/testing/BETA_REVIEW_TASKS.md) ve [altı vaka sonucu](docs/management/BETA_CALCULATION_AUDIT.md) hazır. Aynı güne denk gelen vade ve kısmi sıra, üç arayüz belgesiyle uzlaştırıldı. Bağımsız onay ve cihaz testi açık. |
+| Beta hesap incelemesi | [Bağımsız inceleme girdileri](docs/testing/BETA_REVIEW_TASKS.md) ve [altı vaka sonucu](docs/management/BETA_CALCULATION_AUDIT.md) hazır. Proje sahibinin ilettiği bağımsız raporda BT01–BT06 ve altı ek örnek sayısal olarak uyumlu. [Ekran kuralları](docs/design/BETA_BALANCE_RULES.md), [beş öncelikli karar](docs/management/ROADMAP.md#kodlama-öncesinde-ilk-beş-karar) ve [cihaz kabul listesi](docs/testing/FIRST_DEVICE_ACCEPTANCE.md) eklendi. Mimari denetim, kapsam onayı ve cihaz kanıtı açık. |
 | Ürün kodu | Geliştirme kapısı kapalı. |
 
 [R01 raporu](docs/research/R01-product-market.md), [kaynak sicili](docs/evidence/SOURCE_REGISTER.md) ve [oturum devri](docs/management/SESSION_HANDOFF.md) araştırmanın güncel kayıtlarıdır.

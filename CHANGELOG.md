@@ -1,5 +1,10 @@
 # Değişiklik kaydı
 
+## 2026-12-05 — Bağımsız inceleme çıktısı ve cihaz kabulü
+
+- Proje sahibinin ilettiği hesap raporu kaydedildi. BT01–BT06 ve altı ek sentetik örneğin sonuçları örtüşüyor.
+- Aynı gün ödeme, burs eşleştirme, sıfır pay, birikim ve para birimi için üç dilde tasarım kuralları, beş öncelikli karar ve cihaz kabul listesi hazırlandı.
+
 ## 2026-12-04 — Beta için aynı gün vade ve dönem kontrolü
 
 - Altı sentetik inceleme görevi ve ayrı sonuç kaydı eklendi. Aynı gün kısmi sıra, beklenen gelir ve kısa/uzun plan sınırları üç tasarım belgesinde tutarlı hale getirildi.

@@ -13,6 +13,8 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 
 ## Açık kararlar
 
+[5 Aralık karar öncelikleri](../management/ROADMAP.md#kodlama-öncesinde-ilk-beş-karar), ilk cihaz kapsamının D02, D04, D10, D07 ve D12 bağımlılıklarını izler. [Beta hesap kuralları](../design/BETA_BALANCE_RULES.md) D04 ve D14 için tasarım önerisidir.
+
 ### D01 — Öncelikli öğrenci segmenti
 
 - **Problem** — Kimin en sık ve en yoğun karar ihtiyacı var?

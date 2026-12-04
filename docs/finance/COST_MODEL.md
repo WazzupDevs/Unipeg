@@ -46,4 +46,4 @@ Aylık sentetik değerler. 60 TL brüt fiyat, %15 kesinti, 0,40 TL/ay aktif kiş
 
 1.000 aktif için ortak gider 700 TL ve ödeyen başına net katkı 47 TL. Bu varsayımlarla başa baş 15 ödeyen. Kesinti %30 olarak stres edildiğinde 50 ödeyenli satırın katkısı 1.200 TL. Vergi, iade, kur, operasyon ve destek emeği dışarıda. Gerçek katkı yeniden hesaplanır. Örnek sabit giderin içinde mağaza üyeliği varsayılmadı. S046 yıllık üyeliği ve koşullu programı, S047 Google Play abonelik kesintisini belgeler.
 
-[R09](../research/R09-monetization.md) · [R11](../research/R11-technical-architecture.md) · [Kaynak sicili](../evidence/SOURCE_REGISTER.md)
+[Gelir kanalları ve işletme hassasiyeti](REVENUE_OPTIONS.md) · [R09](../research/R09-monetization.md) · [R11](../research/R11-technical-architecture.md) · [Kaynak sicili](../evidence/SOURCE_REGISTER.md)

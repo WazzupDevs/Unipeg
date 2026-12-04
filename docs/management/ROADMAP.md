@@ -13,11 +13,15 @@
 
 [R01–R12 sentezi, karar kanıtı ve bağımsız tekrar adımları](RESEARCH_REVIEW.md) hazır. [Kısa ve uzun dönem tutarlılık kartı](../testing/CROSS_PERIOD_BUDGET_REVIEW.md) tekrar hesaplanabilir. Kapı koşulları saha, cihaz, hak ve bağımsız inceleme kanıtıyla işaretlenir.
 
+## Kapalı beta sınırı
+
+4 Aralık 2026 sahip yönüyle ilk kullanım, görüşme ve tekrar kullanım ölçümü [kapalı beta planında](CLOSED_BETA_PLAN.md) yürütülür. Beta öncesinde paketlerin beta kapsamına ait masa başı kanıtı ve açık riskleri incelenir. Gerçek öğrenci sonuçları araştırma raporlarının nihai kapanışı ve genel yayın için gerekli yerde açık kalabilir. Ürün ve mimari incelemesi, ayrı prototip kapsamı, veri güvenliği kontrolü ve açık geliştirme onayı beta planından önce yürür.
+
 ## Kodlama kapısı
 
 Aşağıdaki koşulların her birini kanıt bağlantısı ve tarihle işaretle.
 
-- [ ] R01–R12 tamamlandı ve incelendi.
+- [ ] R01–R12 beta öncesi araştırma kapsamı tamamlandı ve incelendi. Proje sahibinin kapalı betaya aldığı öğrenci doğrulamaları pilot çıkışında kapatılır.
 - [ ] Araştırma çelişkileri çözüldü.
 - [ ] Kritik kararlar proje sahibi tarafından açıkça onaylandı.
 - [ ] Kişisel ekonomik yaşam modeli tanımlandı.

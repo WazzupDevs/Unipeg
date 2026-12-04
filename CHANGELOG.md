@@ -1,5 +1,10 @@
 # Değişiklik kaydı
 
+## 2026-12-04 — Kapalı beta, arayüz ve ürün ekonomisi
+
+- Sahip yönüyle öğrenci görevi ve tekrar kullanım kapalı beta planına alındı. Google Form metni, üç dilde ekran örnekleri, aday kampüsler ve altı gelir yolu kaydedildi.
+- Ayrı hesap yöntemiyle 1.125 sentetik defter denendi. Aynı günde üç belirsiz olay için gün içi risk eklendi. S061–S065 kaydı ve proje devri güncellendi.
+
 ## 2026-12-03 — Kampüs ulaşımının fiyat ve dönem modeli
 
 - S057–S060 ile Sakarya kampüs hattı ve Frankfurt dönem bileti karşılaştırıldı. Çoğaltma koşulu, ödeme vadesi, hizmet kapsamı ve biniş gideri ayrıldı.

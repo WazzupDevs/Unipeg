@@ -2,6 +2,8 @@
 
 **Sürüm** — 2 Aralık 2026. Görüşme akışı ve formlar hazır. Uygulama öncesi proje sahibinin katılımcıya ulaşma onayı, izinli kanallar ve kayıt sorumlusu belirlenir. Bu protokolün kapsamı 18 yaş ve üzeri öğrencilerle keşif. Ürünün yaş politikasını D09 ele alır.
 
+4 Aralık 2026 sahip yönüyle katılımcı görüşmeleri ve ilk görev [kapalı beta](../management/CLOSED_BETA_PLAN.md) çalışmasıdır. [Kısa Google Form metni](CLOSED_BETA_GOOGLE_FORM.md) öz bildirim ve beta öncesi keşif için ayrı kayıt sağlar.
+
 ## Örneklem ve ön eleme
 
 8–12 yetişkin üniversite öğrencisi, her biri 30 dakika. Birden fazla kampüs veya birbirinden bağımsız iki kanal kullanılması hedeflenir. Türkçe ilk görüşme dili adayıdır. Çevrilmiş oturumlar ve ülkeler aynı görev metniyle ayrı kaydedilir. Türkiye’de yürütülecek ilk görüşmeler araştırma lojistiği varsayımıdır. Pilot ülke seçimini D13 ele alır.

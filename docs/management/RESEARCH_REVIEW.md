@@ -46,6 +46,10 @@
 
 İnceleme satırı **hangi iddia / yeniden üretme adımı / beklenen ve gözlenen / etkilediği karar ve kabul ölçütü / bulgu sahibi / tarih / açık veya karşılandı / kanıt bağlantısı** bilgilerini taşır. Bir engel varsa etkisini ve gereken sonraki kanıtı kaydet. Araştırmayı yazan kişinin aritmetik kontrolü bağımsız inceleme imzası sayılmaz. [A01–A12](../testing/ACCEPTANCE_CRITERIA.md) · [Yol haritası](ROADMAP.md)
 
+## 4 Aralık ikinci hesap yöntemi
+
+[İnceleme kaydı](INDEPENDENT_REVIEW_2026-12-04.md), aynı tarihli üç olayda yeni sıra bulgusunu ve 1.125 sentetik defter tekrarını içeriyor. Bağımsız değerlendirme imzası açık. [Kapalı beta](CLOSED_BETA_PLAN.md) öğrenci testi ve tutundurma ölçümünü ayrı izler.
+
 ## Başlatma eşiği
 
 Saha çalışması için izinli erişim, araştırma sorumlusu ve saklama süresi belirlenir. Cihaz ve altyapı testleri için ayrı yetkili çalışma kapsamı tanımlanır. Ürün geliştirme için yol haritası kapısı ve proje sahibinin açık onayı aranır. Bu dosya, dış katılımcı gözlemi, danışman incelemesi veya test edilen uygulama sürümü kaydetmiyor.

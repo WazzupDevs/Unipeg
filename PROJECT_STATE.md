@@ -1,6 +1,6 @@
 # Proje durumu
 
-- **Tarih (TSİ)** — 2026-12-03
+- **Tarih (TSİ)** — 2026-12-04
 - **Faz** — Phase 0 — Project Foundation. Araştırma ve ürün tasarımı.
 - **Kanonik başlangıç** — GitHub `main`, başlangıçta UniPeg README commit’i `0107cc5`, ardından proje temeli. Orijinal temel commit’i `c3b1112`.
 - **Aktif araştırma dalı** — `research/r01-product-market`.
@@ -20,6 +20,7 @@
 | Kararlar | AP01–AP04 Master V1.0 kaynaklı. D01–D15 RESEARCH_REQUIRED. D01/D02/D11/D13 kanıtı kayıtlı. D02/D03/D04 tekrarlanabilir görev sonuçlarıyla güncellendi. D02’de bugün açık vermeden harcanabilecek tutarın ilk sırada gösterilmesi onaylandı. [Karar kaydı](docs/decisions/DECISION_REGISTER.md#d02-ekran-önceliği-onayı) |
 | Tasarım, risk ve test | Kavramsal taslak, 12 risk, 12 kabul kriteri, 28 sınır durumu. [İlk ekran harcama akışları](docs/design/FIRST_SCREEN_SPENDING_PLANS.md) ve sentetik kontroller hazır. |
 | Ortak inceleme | [R01–R12 sentezi ve kapsam adayları](docs/management/RESEARCH_REVIEW.md) ile [kısa ve uzun dönem ortak defteri](docs/testing/CROSS_PERIOD_BUDGET_REVIEW.md) hazır. Bağımsız inceleyen, saha ve cihaz kanıtı açık. |
+| Kapalı beta ve V1 taslağı | Öğrenci doğrulaması [kapalı betada](docs/management/CLOSED_BETA_PLAN.md). [Form metni](docs/research/CLOSED_BETA_GOOGLE_FORM.md), [üniversite ve çok dilli ekranlar](docs/design/V1_INTERFACE_AND_LOCALIZATION.md), [gelir modelleri](docs/finance/REVENUE_OPTIONS.md) hazır. [İkinci yöntemle inceleme](docs/management/INDEPENDENT_REVIEW_2026-12-04.md) 1.125 sentetik örnek ve çok olaylı gün bulgusu içerir. Bağımsız insan/kurum ve cihaz incelemesi açık. |
 | Ürün kodu | Geliştirme kapısı kapalı. |
 
 [R01 raporu](docs/research/R01-product-market.md), [kaynak sicili](docs/evidence/SOURCE_REGISTER.md) ve [oturum devri](docs/management/SESSION_HANDOFF.md) araştırmanın güncel kayıtlarıdır.

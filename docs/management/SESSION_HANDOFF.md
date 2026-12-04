@@ -66,8 +66,12 @@ R01–R12 ilk geçişte IN_PROGRESS. [Bağımsız inceleme dosyası](RESEARCH_RE
 
 [R06 ulaşım kıyası](../research/R06-campus-transit.md), S057–S060, veri standardı, ülke dizini, R06, katalog taslağı, karar/durum/değişiklik kaydı ve devir güncellendi. Sakarya hat kaynağında çoğaltma uyarısı kaydedildi ve tarife tutarı kopyalanmadı. Frankfurt dönem biletinde vade, bileşen, kullanım hakkı ve istisna ayrıldı. Sentetik defterlerde kart yükleme ve dönem katkısı iki kez sayılmadı. Fiilî güncellik, öğrenci hakkı ve yayın izni, daha geniş fiyat kapsamı ve bağımsız inceleme açık. Önceki commit `6218f39`. Yeni commit mesajı `research: compare campus transit payment models`.
 
+## 4 Aralık — Kapalı beta, arayüz, gelir ve inceleme
+
+Proje sahibi öğrenci doğrulamasını kapalı beta kapsamına aldı ve form bağlantısını kendi paylaşmayı belirtti. [Beta planı](CLOSED_BETA_PLAN.md), [form içeriği](../research/CLOSED_BETA_GOOGLE_FORM.md), [arayüz ve diller](../design/V1_INTERFACE_AND_LOCALIZATION.md), [gelir seçenekleri](../finance/REVENUE_OPTIONS.md) ve [ikinci yöntemle inceleme](INDEPENDENT_REVIEW_2026-12-04.md) eklendi. R04 çok olaylı gün notu, tasarım kapsamı, kaynak/karar kaydı, durum, değişiklik kaydı ve devir güncellendi. 1.125 sentetik defter ve temel ekonomi hesapları tekrarlandı. Bağımsız insan/kurum ve cihaz incelemesi, Google hesabında yanıtlayıcı erişimi, pilot ve ürün kararları açık. Önceki commit `3b32233`. Yeni commit mesajı `research: prepare closed beta interface and revenue review`.
+
 ## Devam promptu
 
 ```text
-Unipeg projesinde research/r01-product-market dalından devam et ve AGENTS.md okuma sırasını izle. RESEARCH_REVIEW.md üzerinden D01–D15 ve dönem hesabını incele. R01 görüşme ve hibe modülü ile izinli saha kapsamını ve devam eden belirsizlikleri değerlendir. Katılımcı erişimi, ödeme, ürün kapsamı ve geliştirme için mevcut sahip kapılarına uy. Kanıt, karar, durum, değişiklik kaydı ve tek devam promptunu güncelle.
+Unipeg projesinde research/r01-product-market dalından devam et. AGENTS.md okuma sırasını izle. CLOSED_BETA_PLAN.md ve form metninden beta araştırmasını yönet. INDEPENDENT_REVIEW_2026-12-04.md bulgularını bağımsız değerlendiriciyle ve yetkili cihaz kapsamıyla tekrar et. V1_INTERFACE_AND_LOCALIZATION.md ile REVENUE_OPTIONS.md için açık karar ve pilot kanıtlarını işle. Katılımcı dağıtımı proje sahibine ait. Açık geliştirme ve kapsam kapılarını, kaynak/karar/durum kayıtlarını ve tek devam promptunu koru.
 ```

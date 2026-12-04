@@ -55,6 +55,12 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 - **Tasarım karşılığı** — Eşik bilgilendirici uyarı ve gözden geçirme noktası olarak ele alındı. Asgari plan temel ihtiyaçları korur, esnek gider değişikliklerini ve kalan açığı gösterir. [Harcama planı ve açık uyarısı](../design/FIRST_SCREEN_SPENDING_PLANS.md)
 - **Açık kalanlar** — Hesap ve gösterim ayrıntıları, öneri sıralaması, kullanıcı testi ve V1 kapsamı. R03–R05 ve R07 kontrolünden sonra yeniden değerlendir.
 
+#### Kapalı beta için sahip yönü
+
+- **Kayıt** — Proje sahibi, 2026-12-04. Öğrenci görüşmeleri, ilk ekran ve tekrar kullanım kapalı betada ele alınır. Proje sahibi hazır Google Form yanıt bağlantısını kendisi dağıtabilir.
+- **Tasarım hazırlığı** — Üniversite/kampüs seçimi, çok dilli arayüz ve gelir seçenekleri proje içinde tasarlanır. İkinci yöntemle hesap incelemesi ve bağımsız kontrol açıkları kaydedilir. [Beta planı](../management/CLOSED_BETA_PLAN.md) ve [arayüz taslağı](../design/V1_INTERFACE_AND_LOCALIZATION.md)
+- **Açık kalanlar** — V1 kapsamı, ilk diller, pilot kampüs, fiyatlandırma ve geliştirme kararı. [Gelir seçenekleri](../finance/REVENUE_OPTIONS.md)
+
 ### D03 — İlk kullanım ve minimum model
 
 - **Problem** — İlk sonucu güvenilir hesaplamak için hangi veri gerekli?

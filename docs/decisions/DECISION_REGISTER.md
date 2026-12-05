@@ -83,6 +83,13 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 - **Kapsam** — Yerel ilk plan, kısa veri girişi, Bugün ekranı, aday harcama etkisi ve gerçekleşme kısayolları. Varsayılan TRY ve cihaz tarihi, ilk adımda değiştirilebilir. Bilinmeyen gelir veya ödeme bilgisi hesapta eksik veri olarak görünür.
 - **Yeniden değerlendirme** — 0.2.0 üzerine telefon kurulumu, ilk planın yardımsız tamamlanması, risk tarihinin anlaşılması ve Android/iOS klavye kullanımı doğrulanır. [Test örneği](../../app/README.md#030-ilk-kullanım-ve-günlük-akış)
 
+#### 0.4 plan değişikliği karşılaştırması
+
+- **Onay** — Proje sahibi, 5 Aralık 2026. Önerilen 0.4 günlük plan akışına geçilmesini istedi.
+- **Kapsam** — Sıradaki ödeme, planlı gelir veya giderin tarih/tutar değişikliği, yeni etkinlik, bir esnek giderin ertelenmesi ve açık karşılaştırması.
+- **Prototip varsayımı** — Karşılaştırma iki planın kısa vade bitişini ve değişen tarihlerden sonuncusunu kapsar. Seçili esnek gider ortak hesap bitişinin ertesi gününe taşınır. Kullanıcı onay verdiğinde tarih değişikliği kayıtlı plana uygulanır.
+- **Yeniden değerlendirme** — Öğrenci ilk artan açık, en büyük açık ve ertelenen ödemenin yeni gününü cihazda ayırt edebildiğinde kapsam gözden geçirilir. [0.4.0](../../app/README.md#040-plan-değişikliği-karşılaştırması)
+
 ### D03 — İlk kullanım ve minimum model
 
 - **Problem** — İlk sonucu güvenilir hesaplamak için hangi veri gerekli?

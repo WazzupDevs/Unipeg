@@ -41,6 +41,8 @@ Bu öncelik sırası mevcut 16 kapı maddesini korur. D14'ün tek para biriminde
 
 5 Aralık 2026 onayıyla `prototype/third-build` dalında 0.3.0 ilk plan, harcama karşılaştırması ve gerçekleşme kısayolları derlendi. [Üçüncü sürüm kapsamı ve testler](../../app/README.md#030-ilk-kullanım-ve-günlük-akış)
 
+5 Aralık 2026 onayıyla `prototype/fourth-build` dalında 0.4.0 plan değişikliği karşılaştırması ve esnek gider ertelemesi derlendi. [Dördüncü sürüm kapsamı ve testler](../../app/README.md#040-plan-değişikliği-karşılaştırması)
+
 ## Kodlama kapısı
 
 Aşağıdaki koşulların her birini kanıt bağlantısı ve tarihle işaretle.

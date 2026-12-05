@@ -1,5 +1,11 @@
 # Değişiklik kaydı
 
+## 2026-12-05 — 0.4.0 plan değişikliği karşılaştırması
+
+- Bugün ekranına sıradaki ödeme eklendi. Bir gelir veya giderin tarihini ve tutarını değiştirme, yeni etkinlik ekleme ve esnek gideri erteleme aynı karşılaştırmada denenebiliyor.
+- Mevcut ve değişen plan ortak tarihe kadar hesaplanıyor. İlk artan açık, ödemenin adı, en büyük açık ve erteleme sonrası kalan tutar görünür.
+- 29 otomatik test, mobil önizlemede 0.3.0 kaydını açma ve değişikliği uygulayıp geri açma akışı, imzalı Android APK ve iOS Hermes paketi tamamlandı.
+
 ## 2026-12-05 — 0.3.0 ilk kullanım ve günlük akış
 
 - Başlangıç parası, sonraki gelir ve yaklaşan ödemeler üç adımda giriliyor. Bilinmeyen veri ayrı belirtiliyor.

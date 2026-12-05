@@ -1,6 +1,6 @@
 # UniPeg cihaz prototipi
 
-UniPeg çevrimdışı bir kişisel bütçe defteri açar. 0.3.0, ilk plan ve günlük karar akışını 0.2.0'ın kayıt biçimi üzerinde çalıştırır. 0.1.0'daki 1 Ocak–31 Mart 2027 tarihli sentetik defter **Örnek defteri aç** yolundan denenebilir. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
+UniPeg çevrimdışı bir kişisel bütçe defteri açar. 0.4.0, günlük plan değişikliğini 0.3.0 ve 0.2.0 ile aynı yerel kayıt biçiminde çalıştırır. 0.1.0'daki 1 Ocak–31 Mart 2027 tarihli sentetik defter **Örnek defteri aç** yolundan denenebilir. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
 
 ## Çalıştırma
 
@@ -19,6 +19,17 @@ npm run android:apk
 - iOS kaynakları aynı ekran ve hesap kodunu kullanır. Mac üzerinde `npm run ios` ile yüklenebilir cihaz/simülatör derlemesi denenir.
 
 Android yapılandırmasında ağ ve harici dosya izinleri kaldırılır. 0.1.0 tercihi ve örnek senaryo korunur. 0.2.0 defterleri tek doğrulanmış işlemle ayrı SQLite tablosuna yazılır. Hesaplama ve kayıt çevrimdışı yürür. Gerçek cihaz performansı, işletim sistemi yedeği ve geri yükleme davranışı ayrı [cihaz kabul planında](../docs/testing/FIRST_DEVICE_ACCEPTANCE.md) doğrulanır.
+
+## 0.4.0 plan değişikliği karşılaştırması
+
+1. **Defterler → Burs gecikmesi örneği** ile 6 Ocak'taki bursu 9 Ocak'a taşıyan sentetik karşılaştırmayı aç. Harcama payı 50 TL'den 0 TL'ye iner. İlk açık 7 Ocak'ta 30 TL, en büyük açık 8 Ocak'ta 210 TL'dir. 80 TL etkinlik gideri 10 Ocak'a taşınınca en büyük açık 130 TL'ye iner.
+2. Kişisel defterde **Plan değişikliğini dene** ile planlı bir kalemin tarih veya tutarını değiştir ya da bir etkinlik ekle. İki plan aynı güne kadar hesaplanır. İsteğe bağlı erteleme, esnek gideri ortak vadenin ertesi gününe taşır.
+3. **Değişikliği plana uygula** veya erteleme seçiliyse **Değişikliği ve ertelemeyi uygula** ile defteri güncelle. **Vazgeç** ile önceki kayda geri dön. İşlem tekrarlıysa yalnız seçilen oluşum etkilenir.
+
+- Android release ve lint geçti. 27.761.542 baytlık 0.4.0 ARM64 APK, 0.3.0 ile aynı kimliği ve imzayı kullanır. Sürüm kodu 4. Ağ izinleri, gömülü uygulama, SQLite ve 16 KB paket hizalaması doğrulandı.
+- APK SHA-256 `6e801da6e0d827ace1d057c63df812b8ff97ce9a2fc0f26383bd2094142e62db`.
+- 29 otomatik test ve TypeScript denetimi geçti. Mobil önizlemede 0.3.0 defterini açma, değişikliğin iptali ve uygulanması, tekrar açma, tutar değişikliği ve etkinlik ekleme denendi.
+- iOS Hermes paketi oluşturuldu. Android telefonda güncelleme ve imzalı iOS cihaz paketi bekliyor.
 
 ## 0.3.0 ilk kullanım ve günlük akış
 

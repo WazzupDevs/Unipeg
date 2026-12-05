@@ -1,5 +1,11 @@
 # Değişiklik kaydı
 
+## 2026-12-05 — 0.6.0 kart ve haftalık harcama
+
+- Kart alışverişi var olan veya yeni ekstreye bağlanıyor. Bildirilen kart limiti, kullanılan tutar ve nakit etkisi ayrı tutuluyor.
+- İsteğe bağlı yemek, ulaşım ve sosyal yaşam haftalık hedefleri gerçekleşen harcamaları izliyor.
+- Eski defterlerde yeni alanların ilk kez yazılması da geri alma noktası üretiyor. 45 test, 0.5.0'dan açılan defterle mobil akış ve Android paket doğrulaması tamamlandı.
+
 ## 2026-12-05 — 0.5.0 harcama kararı ve geri alma
 
 - Aynı harcamanın bugün, daha az tutarla bugün ve ileriki tarihteki sonucu ortak vadede karşılaştırılıyor. Bugünkü payı belirleyen bakiye, tarih, ödeme ve gelirler açılabiliyor.

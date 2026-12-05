@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { parseExpense, type Language } from './budget';
-import { parseDay } from './ledger';
+import { parseDay, spendingCategories, type SpendingCategory } from './ledger';
 import { word } from './ledgerText';
 import { t } from './text';
 
@@ -48,6 +48,18 @@ export function Choices<T extends string>({ label, options, value, onChange }: {
       <Action key={id} label={name} selected={id === value} secondary={id !== value} onPress={() => onChange(id)} />
     ))}</View>
   </View>;
+}
+
+export function categoryLabel(language: Language, category: SpendingCategory) {
+  return word(language, { food: 'food', transport: 'transportCategory', social: 'socialCategory' }[category] as 'food' | 'transportCategory' | 'socialCategory');
+}
+
+export function CategoryChoices({ language, value, change }: {
+  language: Language; value: SpendingCategory | undefined; change: (value: SpendingCategory | undefined) => void;
+}) {
+  return <Choices label={word(language, 'spendCategory')}
+    options={[[ 'none', word(language, 'uncategorized') ], ...spendingCategories.map((item) => [item, categoryLabel(language, item)] as const)]}
+    value={value ?? 'none'} onChange={(next) => change(next === 'none' ? undefined : next)} />;
 }
 
 export function Field({ label, value, change, placeholder, type = 'text' }: {

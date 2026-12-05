@@ -1,5 +1,5 @@
 import {
-  currencies, includesOccurrence, kinds, maximumAmount, maximumPlans, maximumRules, parseDay, repeats,
+  currencies, includesOccurrence, kinds, maximumAmount, maximumPlans, maximumRules, occurrenceFor, parseDay, repeats, spendingCategories,
   type Day, type Ledger, type OccurrenceChange, type PlanOverride, type Rule, type Terms,
 } from './ledger.ts';
 
@@ -11,7 +11,8 @@ export function replaceLedger(workspace: Workspace, ledger: Ledger): Workspace {
   const existing = workspace.ledgers.find((item) => item.id === ledger.id);
   if (!existing) return { ...workspace, active: ledger.id, ledgers: [...workspace.ledgers, ledger] };
   const trialChanged = JSON.stringify(existing.trial) !== JSON.stringify(ledger.trial);
-  const financialChanged = (Object.keys(existing) as (keyof Ledger)[]).some((key) =>
+  const keys = new Set([...Object.keys(existing), ...Object.keys(ledger)] as (keyof Ledger)[]);
+  const financialChanged = [...keys].some((key) =>
     key !== 'trial' && !Object.is(existing[key], ledger[key]) && JSON.stringify(existing[key]) !== JSON.stringify(ledger[key]));
   let undo = { ...workspace.undo };
   if (financialChanged) undo = { ...undo, [ledger.id]: { previous: existing, restoreTrial: trialChanged } };
@@ -72,7 +73,8 @@ function integer(value: unknown, min: number, max: number): value is number {
 function terms(value: unknown): value is Terms {
   return record(value) && name(value.name) && kinds.some((item) => item === value.kind) &&
     (value.amount === null || integer(value.amount, 0, maximumAmount)) && typeof value.assumed === 'boolean' &&
-    (value.order === null || integer(value.order, 1, 99));
+    (value.order === null || integer(value.order, 1, 99)) &&
+    (value.category === undefined || ((value.kind === 'essential' || value.kind === 'flexible') && spendingCategories.some((category) => category === value.category)));
 }
 
 function rule(value: unknown, asOf: Day): value is Rule {
@@ -131,6 +133,20 @@ function ledger(value: unknown): value is Ledger {
   if (card !== null && !(record(card) && integer(card.limit, 0, maximumAmount) && integer(card.used, 0, maximumAmount))) return false;
   if (trial !== null && !(record(trial) && day(trial.day) && trial.day >= asOf && integer(trial.amount, 1, maximumAmount) &&
     ((trial.method === 'cash' && trial.due === null) || (trial.method === 'card' && day(trial.due) && trial.due >= trial.day)))) return false;
+  if (value.weeklyTargets !== undefined && (!record(value.weeklyTargets) || Object.entries(value.weeklyTargets).some(([key, amount]) =>
+    !spendingCategories.some((category) => category === key) || !integer(amount, 0, maximumAmount)))) return false;
+  if (value.cardPurchases !== undefined) {
+    if (!Array.isArray(value.cardPurchases)) return false;
+    const purchases = new Set<string>();
+    for (const purchase of value.cardPurchases) {
+      if (!record(purchase) || !id(purchase.id) || purchases.has(purchase.id) || !name(purchase.name) || !day(purchase.date) ||
+          purchase.date < asOf || !integer(purchase.amount, 1, maximumAmount) || typeof purchase.statement !== 'string' ||
+          (purchase.category !== undefined && !spendingCategories.some((category) => category === purchase.category))) return false;
+      const statement = occurrenceFor(value as Ledger, purchase.statement);
+      if (!statement || statement.status === 'skipped' || statement.terms.kind !== 'debt') return false;
+      purchases.add(purchase.id);
+    }
+  }
   return true;
 }
 

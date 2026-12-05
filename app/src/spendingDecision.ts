@@ -1,6 +1,6 @@
 import {
   addDays, analyze, horizon, isCredit, maximumAmount, maximumRules, occurrenceId, occurrences, parseDay, scenarioRisk, yearEnd,
-  type Analysis, type Day, type Ledger, type Rule, type Trial,
+  type Analysis, type Day, type Ledger, type Rule, type SpendingCategory, type Trial,
 } from './ledger.ts';
 import { changeOccurrence } from './ledgerState.ts';
 
@@ -15,13 +15,13 @@ function canAddExpense(ledger: Ledger, id: string, name: string, day: Day, amoun
     parseDay(day) !== null && day >= ledger.asOf && Number.isSafeInteger(amount) && amount > 0 && amount <= maximumAmount;
 }
 
-export function recordCashTrial(ledger: Ledger, current: Day, id: string, name: string, included: boolean): Ledger | null {
+export function recordCashTrial(ledger: Ledger, current: Day, id: string, name: string, included: boolean, category?: SpendingCategory): Ledger | null {
   const trial = ledger.trial;
   if (!trial || trial.method !== 'cash' || trial.day !== current || !canAddExpense(ledger, id, name, current, trial.amount)) return null;
   const item = flexibleExpense(id, name.trim(), current, trial.amount);
   return changeOccurrence({ ...ledger, rules: [...ledger.rules, item], trial: null },
     occurrenceId(id, current), { status: 'posted', date: current,
-      terms: { name: item.name, kind: item.kind, amount: trial.amount, order: null, assumed: false }, included });
+      terms: { name: item.name, kind: item.kind, amount: trial.amount, order: null, assumed: false, ...(category ? { category } : {}) }, included });
 }
 
 export function proposedSpendingDay(ledger: Ledger, current: Day, useExpected: boolean): Day | null {

@@ -120,8 +120,14 @@ Proje sahibi dört harcama özelliğini ve daha sağlam derleme doğrulamasını
 
 38 otomatik test ve TypeScript denetimi geçti. Tarayıcıda önceki deftere yazılmadan açılış, 320 ve 390 CSS piksel, TR/EN/DE, kayıt hatasında yeniden deneme, çift dokunuş, kapatıp açma, geri alma ve etkinliği planlama doğrulandı. Android release ve lint geçti. Paket doğrulayıcı APK imzası, paket kimliği ve sürümü, gömülü çalışma zamanı, ARM64 ve 16 KB hizalamasını doğruladı. 0.4.0 APK'sı sürüm denetiminden geçmedi. iOS Hermes paketi oluştu. Fiziksel kurulum, cihaz erişilebilirliği ve açılış ölçümü, imzalı iOS paketi ve beta onayı açık. Yeni commit mesajı `feat: complete spending decisions with durable undo and build verification`.
 
+## 5 Aralık — 0.6.0 kart ve haftalık harcama
+
+Proje sahibi kalan ürün işlerinde ve testte ilerlemeyi istedi. `prototype/sixth-build` tabanı `1170fff`. Kart alışverişini yeni veya mevcut ekstreye bağlama, kullanılan limitte ayrı eşleme ve isteğe bağlı haftalık yemek/ulaşım/sosyal yaşam hedefleri eklendi. Geri alma karşılaştırması yeni eklenen isteğe bağlı alanları da kapsıyor. [Kapsam ve tekrar adımları](../../app/README.md#060-kart-ve-haftalık-harcama)
+
+45 otomatik test ve TypeScript denetimi geçti. 0.5.0 defteri mobil önizlemede aynı kayıtla açıldı. Ekstreye dahil 80 TL eklenmedi, dahil olmayan 80 TL ile 150 TL ekstre 230 TL oldu. Haftalık 100 TL yemek hedefinde 20 TL kaldı. 0.5 karar akışı geriye dönük tekrarlandı. Aynı SQL ile ayrı SQLite dosyasında kesilen işlem önceki kaydı korudu ve tamamlanan işlem yeniden açıldı. Android ARM64 sürüm 6 APK aynı imzayla paket denetiminden geçti. Android 9 x86_64 emülatörde 0.5.0 çevrimdışı temiz kuruldu ve Android aktivitesi açıldı, sistem arayüzü yanıt vermeyince ilk yükseltme denemesi tamamlanmadı. iOS Hermes paketi oluştu. Fiziksel kurulum, ekran okuyucu, açılış ölçümü, işletim sistemi yedeği ve iOS cihaz paketi açık. Yeni commit mesajı `feat: finish card statement reconciliation and weekly spending`.
+
 ## Devam promptu
 
 ```text
-Unipeg projesinde prototype/fifth-build dalından devam et. AGENTS.md okuma sırasını izle. 0.5.0 APK'yı gerçek Android telefonda temiz kurulumla ve 0.4.0 üzerine güncellemeyle doğrula. app/README.md ve FIRST_DEVICE_ACCEPTANCE.md üzerinden ilk plan, seçenekler, harcama kaydı, geri alma, ekran okuyucu, klavye, açılış ve mahremiyet kanıtını kaydet. iOS için Mac/Xcode ve cihaz doğrulaması ayrı. Üretim, canlı kişisel veri, mağaza yayını ve öğrenci dağıtımı ayrı yetki gerektirir. Durum, karar ve tek oturum devir kaydını güncelle.
+Unipeg projesinde prototype/sixth-build dalından devam et. AGENTS.md okuma sırasını izle. 0.6.0 APK'yı fiziksel Android'de temiz kurulumla ve 0.5.0 üzerine güncellemeyle doğrula. FIRST_DEVICE_ACCEPTANCE.md üzerinden kart, haftalık pay, geri alma, klavye, erişilebilirlik, açılış ve mahremiyet kanıtını kaydet. iOS için Mac/Xcode ve cihaz doğrulaması ayrı. Üretim, canlı kişisel veri, mağaza yayını ve öğrenci dağıtımı ayrı yetki gerektirir. Durum, karar ve oturum devir kaydını güncelle.
 ```

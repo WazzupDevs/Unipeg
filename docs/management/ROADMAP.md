@@ -45,6 +45,8 @@ Bu öncelik sırası mevcut 16 kapı maddesini korur. D14'ün tek para biriminde
 
 5 Aralık 2026 onayıyla `prototype/fifth-build` dalında 0.5.0 harcama kararı ve geri alma derlendi. Tekrarlanabilir tarayıcı akışı ve imza/sürüm denetimi hazır. [Beşinci sürüm kapsamı ve testler](../../app/README.md#050-harcama-kararı-ve-geri-alma)
 
+5 Aralık 2026 yönüyle `prototype/sixth-build` dalında 0.6.0 kart/ekstre eşlemesi, kategori hedefleri ve güncelleme kontrolleri hazırlandı. [Altıncı sürüm kapsamı ve testler](../../app/README.md#060-kart-ve-haftalık-harcama)
+
 ## Kodlama kapısı
 
 Aşağıdaki koşulların her birini kanıt bağlantısı ve tarihle işaretle.

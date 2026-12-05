@@ -11,13 +11,14 @@ import { LedgerSettings, OccurrenceForm, PostedForm, RuleForm, TrialForm, TrialR
 import { LedgerSetup } from './ledgerSetup';
 import { PlanComparison, PlanComparisonExample } from './PlanComparison';
 import { RecordCashExpense, RoomExplanation, SpendingOptions } from './SpendingDecision';
+import { CardHistory, RecordCardExpense, WeeklySpending, WeeklyTargets } from './CardAndWeekly';
 import { availablePlanEntries } from './planComparison';
 import { ledgerMoney, word } from './ledgerText';
 import { date, t } from './text';
 
 type LanguageProps = { language: Language };
 type Panel = 'today' | 'plan' | 'settings';
-type Editor = { type: 'settings' | 'rule' | 'trial' | 'compare' | 'alternatives' | 'explain' | 'record' } | { type: 'occurrence'; item: Occurrence } |
+type Editor = { type: 'settings' | 'rule' | 'trial' | 'compare' | 'alternatives' | 'explain' | 'record' | 'recordCard' | 'weekly' } | { type: 'occurrence'; item: Occurrence } |
   { type: 'choosePosted'; credit: boolean } | { type: 'posted'; credit: boolean; item: Occurrence | null };
 
 export function LedgerPicker({ workspace, language, current, busy, onOpen, onCreate, scrollTop }: LanguageProps & {
@@ -195,11 +196,13 @@ export function LedgerScreen({ ledger, tab, current, language, busy, onSave, can
     firstGap ? w('possible') : t(language, 'safe');
   const openEditor = (next: Editor) => { setNotice(null); setEditor(next); };
   const onToday = tab === 'today';
-  const canRecord = ledger.trial?.method === 'cash' && ledger.trial.day === current;
+  const canRecord = ledger.trial?.day === current;
+  const recordType = ledger.trial?.method === 'card' ? 'recordCard' : 'record';
+  const recordLabel = w(recordType === 'recordCard' ? 'recordCard' : 'logTrial');
   const form = { ledger, language, current, busy, cancel: () => setEditor(null), save: (value: Ledger) => {
     void onSave(value).then((ok) => {
       if (!ok) return;
-      if (editor?.type === 'record') setNotice('expenseRecorded');
+      if (editor?.type === 'record' || editor?.type === 'recordCard') setNotice('expenseRecorded');
       if (editor?.type === 'alternatives') setNotice('alternativeSaved');
       setEditor(null);
     });
@@ -212,6 +215,8 @@ export function LedgerScreen({ ledger, tab, current, language, busy, onSave, can
   if (editor?.type === 'compare') return <PlanComparison {...form} useExpected={useExpected} close={form.cancel} />;
   if (editor?.type === 'alternatives') return <SpendingOptions {...form} useExpected={useExpected} />;
   if (editor?.type === 'record') return <RecordCashExpense {...form} />;
+  if (editor?.type === 'recordCard') return <RecordCardExpense {...form} />;
+  if (editor?.type === 'weekly') return <WeeklyTargets {...form} />;
   if (editor?.type === 'explain' && result) return <RoomExplanation ledger={ledger} language={language} useExpected={useExpected}
     result={result} close={form.cancel} />;
   if (editor?.type === 'posted') return <PostedForm {...form} item={editor.item} credit={editor.credit}
@@ -232,6 +237,7 @@ export function LedgerScreen({ ledger, tab, current, language, busy, onSave, can
     {tab === 'settings'
       ? <>
         <Action label={w('details')} disabled={busy} onPress={() => openEditor({ type: 'settings' })} />
+        <Action label={w('weeklyAdd')} disabled={busy} onPress={() => openEditor({ type: 'weekly' })} secondary />
         <Action label={w('switch')} disabled={busy} onPress={onSwitch} secondary />
         {ledger.rules.filter((rule) => rule.stopFrom !== null).map((rule) => (
           <View key={rule.id} style={formStyles.case}>
@@ -278,7 +284,7 @@ export function LedgerScreen({ ledger, tab, current, language, busy, onSave, can
               <Text style={[formStyles.hint, onToday && formStyles.heroDetail]}>{result.expected > 0 ? w('projected') : w('projections')}</Text>
               {onToday
                 ? <View style={formStyles.wrap}>
-                  {canRecord && <Action label={w('logTrial')} secondary disabled={busy} onPress={() => openEditor({ type: 'record' })} />}
+                  {canRecord && <Action label={recordLabel} secondary disabled={busy} onPress={() => openEditor({ type: recordType })} />}
                   <Action label={t(language, ledger.trial ? 'editExpense' : 'tryExpense')} secondary onPress={() => openEditor({ type: 'trial' })} />
                   <Action label={w('explainRoom')} secondary onPress={() => openEditor({ type: 'explain' })} />
                 </View>
@@ -306,8 +312,8 @@ export function LedgerScreen({ ledger, tab, current, language, busy, onSave, can
             </View>
             {ledger.trial && <View style={formStyles.case}>
               <Text style={formStyles.title}>{w('trialSaved')} · {show(ledger.trial.amount)}</Text>
-              {!onToday && canRecord && <Action label={w('logTrial')} disabled={busy}
-                onPress={() => openEditor({ type: 'record' })} />}
+              {!onToday && canRecord && <Action label={recordLabel} disabled={busy}
+                onPress={() => openEditor({ type: recordType })} />}
               {comparison
                 ? <>
                   {ledger.trial.method === 'card' && ledger.trial.due && <Text style={formStyles.hint}>{w('due')} · {date(language, ledger.trial.due, 'full')}</Text>}
@@ -324,6 +330,9 @@ export function LedgerScreen({ ledger, tab, current, language, busy, onSave, can
             {reservePlan && <SavingsEvidence current={current} result={reservePlan} language={language} ledger={ledger} />}
             {tab === 'today' && ledger.savings && ledger.savings.until < current && <Text style={formStyles.warning}>{w('savingsExpired')}</Text>}
             {tab === 'plan' && <MonthlyEvidence result={result} language={language} ledger={ledger} />}
+            {(tab === 'plan' || (onToday && ledger.weeklyTargets && Object.keys(ledger.weeklyTargets).length > 0)) &&
+              <WeeklySpending ledger={ledger} current={current} language={language} edit={() => openEditor({ type: 'weekly' })} />}
+            {tab === 'plan' && <CardHistory ledger={ledger} language={language} />}
             <TransactionList result={result} end={end} ledger={ledger} language={language} edit={(item) => openEditor({ type: 'occurrence', item })} />
           </>
           : <>

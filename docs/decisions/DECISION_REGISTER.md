@@ -97,6 +97,13 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 - **Prototip tercihi** — Beklenen ilk gelir varsa sonraki gün tarih önerisi yapılır. Daha düşük tutarın başlangıç önerisi yarısıdır. Kullanıcı iki girdiyi de değiştirebilir. Kartla yapılan alışverişin gerçekleşme ve ekstre eşlemesi kapsamı ayrıca değerlendirilir. Geri alma seçilen defterin tek son finansal değişikliğine uygulanır.
 - **Yeniden değerlendirme** — Fiziksel cihazda kaydetme, geri alma, yükseltme ve açıklamanın anlaşılması doğrulanır. [0.5.0](../../app/README.md#050-harcama-kararı-ve-geri-alma)
 
+#### 0.6 kart ve haftalık harcama
+
+- **Sahip yönü** — 5 Aralık 2026. Kalan ürün işlerinde ilerle ve sürümü test ederek sağlamlaştır.
+- **Seçilen prototip kapsamı** — Kart denemesini gerçekleşen alışverişe çevir, tutarı kullanıcının onayıyla planlı ekstreye bağla, haftalık yemek/ulaşım/sosyal yaşam hedeflerini isteğe bağlı göster.
+- **Hesap kuralı** — Kart alışverişi nakit bakiyeye anında düşmez. Kullanıcı ekstre ve kullanılan limitte tutar dahil mi ayrı belirtir. Haftalık hedef, pazartesiden pazara gerçekleşen kategori harcamalarını toplar. Ekstre ödemesi aynı alışverişi haftalık harcamaya yeniden eklemez.
+- **Yeniden değerlendirme** — Cihaz ve saha kanıtıyla ekstre eşlemesi, kısmi ödeme ve hedef metinleri gözden geçirilir. [0.6.0](../../app/README.md#060-kart-ve-haftalık-harcama)
+
 ### D03 — İlk kullanım ve minimum model
 
 - **Problem** — İlk sonucu güvenilir hesaplamak için hangi veri gerekli?

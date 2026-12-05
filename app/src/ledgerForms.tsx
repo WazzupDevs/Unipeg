@@ -3,15 +3,16 @@ import { Text, View } from 'react-native';
 import { type Language } from './budget';
 import {
   analyze, horizon, isCredit, kinds, occurrenceId, remainingCard, repeats, scenarioRisk, yearEnd,
-  type Day, type Kind, type Ledger, type Occurrence, type Repeat, type Rule, type Terms, type Trial,
+  type Day, type Kind, type Ledger, type Occurrence, type Repeat, type Rule, type SpendingCategory, type Terms, type Trial,
 } from './ledger';
+import { linkedStatement } from './cardAndWeekly';
 import { changeOccurrence, previousPlan } from './ledgerState';
-import { Action, Choices, Field, FormActions, amountInput, formStyles, optionalDate, optionalMoney } from './ledgerControls';
+import { Action, CategoryChoices, Choices, Field, FormActions, amountInput, formStyles, optionalDate, optionalMoney } from './ledgerControls';
 import { ledgerMoney, word } from './ledgerText';
 import { date, t } from './text';
 
 type Props = { language: Language; current: Day; busy: boolean; save: (ledger: Ledger) => void; cancel: () => void };
-type Values = { name: string; kind: Kind; amount: string; order: string; assumed: boolean };
+type Values = { name: string; kind: Kind; amount: string; order: string; assumed: boolean; category?: SpendingCategory };
 
 export function makeId() {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
@@ -19,24 +20,28 @@ export function makeId() {
 
 function fields(terms: Terms | undefined, language: Language): Values {
   return { name: terms?.name ?? '', kind: terms?.kind ?? 'income', amount: amountInput(terms?.amount, language),
-    order: terms?.order ? String(terms.order) : '', assumed: terms?.assumed ?? true };
+    order: terms?.order ? String(terms.order) : '', assumed: terms?.assumed ?? true, category: terms?.category };
 }
 
 function readTerms(values: Values): Terms | null {
   const amount = optionalMoney(values.amount);
   const order = values.order === '' ? null : /^[1-9]\d?$/.test(values.order) ? Number(values.order) : undefined;
   if (!values.name.trim() || amount === undefined || order === undefined) return null;
-  return { name: values.name.trim(), kind: values.kind, amount, order, assumed: isCredit(values.kind) && values.assumed };
+  const category = values.kind === 'essential' || values.kind === 'flexible' ? values.category : undefined;
+  return { name: values.name.trim(), kind: values.kind, amount, order, assumed: isCredit(values.kind) && values.assumed,
+    ...(category ? { category } : {}) };
 }
 
-function TermFields({ language, values, change, actual = false }: {
-  language: Language; values: Values; change: (value: Values) => void; actual?: boolean;
+function TermFields({ language, values, change, actual = false, lockedKind = false }: {
+  language: Language; values: Values; change: (value: Values) => void; actual?: boolean; lockedKind?: boolean;
 }) {
   const w = (key: Parameters<typeof word>[1]) => word(language, key);
   return <>
     <Field label={w('name')} value={values.name} change={(name) => change({ ...values, name })} />
-    <Choices label={w('kind')} options={kinds.map((kind) => [kind, w(kind)] as const)} value={values.kind}
-      onChange={(kind) => change({ ...values, kind })} />
+    {!lockedKind && <Choices label={w('kind')} options={kinds.map((kind) => [kind, w(kind)] as const)} value={values.kind}
+      onChange={(kind) => change({ ...values, kind })} />}
+    {(values.kind === 'essential' || values.kind === 'flexible') && <CategoryChoices language={language}
+      value={values.category} change={(category) => change({ ...values, category })} />}
     <Field label={actual ? w('actualAmount') : w('optionalAmount')} type="money" value={values.amount} change={(amount) => change({ ...values, amount })} />
     {!actual && <>
       <Field label={w('optionalOrder')} type="number" value={values.order} change={(order) => change({ ...values, order })} />
@@ -120,12 +125,16 @@ export function OccurrenceForm({ ledger, item, language, current, busy, save, ca
   const previous = previousPlan(record);
   const original = item.original;
   const series = ledger.rules.find((rule) => rule.id === item.ruleId);
+  const linked = linkedStatement(ledger, item.id);
+  const protectedSeries = ledger.cardPurchases?.some((purchase) => purchase.statement.startsWith(item.ruleId + '@'));
   const w = (key: Parameters<typeof word>[1]) => word(language, key);
   const timestamp = optionalDate(when);
   const terms = readTerms(values);
-  const valid = terms && timestamp !== undefined && (status === 'planned' ||
+  const partial = linked && item.status === 'planned' && status === 'posted' && terms?.amount != null &&
+    terms.amount < (item.terms.amount ?? 0);
+  const valid = terms && timestamp !== undefined && !partial && (!linked || terms.amount !== null) && (status === 'planned' ||
     (timestamp && timestamp <= current && included !== null && terms.amount !== null));
-  const canEditSeries = series && series.repeat !== 'once' && original && item.status === 'planned' &&
+  const canEditSeries = series && !protectedSeries && series.repeat !== 'once' && original && item.status === 'planned' &&
     status === 'planned' && timestamp === item.date && terms;
   return <View style={formStyles.case}>
     <Text accessibilityRole="header" style={formStyles.heading}>{w('edit')}</Text>
@@ -137,7 +146,9 @@ export function OccurrenceForm({ ledger, item, language, current, busy, save, ca
       </>
       : <>
         <Choices label={w('status')} options={[[ 'planned', w('planned') ], [ 'posted', w('posted') ]]} value={status} onChange={setStatus} />
-        <TermFields language={language} values={values} change={setValues} actual={status === 'posted'} />
+        <TermFields language={language} values={values} change={setValues} actual={status === 'posted'} lockedKind={linked} />
+        {linked && <Text style={formStyles.hint}>{w('linkedCardStatement')}</Text>}
+        {partial && <Text style={formStyles.warning}>{w('cardPartial')}</Text>}
         <Field label={status === 'posted' ? w('date') : w('optionalDate')} value={when} change={setWhen} type="date" placeholder={w('dateHint')} />
         {status === 'posted' && <Choices label={w('included')} options={[[ 'yes', w('includedYes') ], [ 'no', w('includedNo') ]]}
           value={included} onChange={setIncluded} />}
@@ -153,13 +164,13 @@ export function OccurrenceForm({ ledger, item, language, current, busy, save, ca
         }} />
         {item.status === 'posted'
           ? <Action label={w('restore')} disabled={busy} secondary onPress={() => save(changeOccurrence(ledger, item.id, previous))} />
-          : <Action label={w('skip')} disabled={busy} secondary onPress={() => save(changeOccurrence(ledger, item.id, { status: 'skipped', previous }))} />}
+          : !linked && <Action label={w('skip')} disabled={busy} secondary onPress={() => save(changeOccurrence(ledger, item.id, { status: 'skipped', previous }))} />}
         {canEditSeries && <Action label={w('changeSeries')} disabled={busy} secondary onPress={() => {
           const amendments = [...series.amendments.filter((item) => item.from < original), { from: original, terms }];
           const updated = changeOccurrence(ledger, item.id, item.date === original ? undefined : { status: 'planned', date: item.date, terms });
           save({ ...updated, rules: ledger.rules.map((rule) => rule.id === series.id ? { ...series, amendments } : rule) });
         }} />}
-        {series && series.repeat !== 'once' && original && item.status === 'planned' &&
+        {series && !protectedSeries && series.repeat !== 'once' && original && item.status === 'planned' &&
           <Action label={w('stopSeries')} disabled={busy} secondary onPress={() => save({ ...ledger,
             rules: ledger.rules.map((rule) => rule.id === series.id ? { ...series, stopFrom: original } : rule),
           })} />}
@@ -174,19 +185,23 @@ export function PostedForm({ ledger, item, credit, language, current, busy, save
   const [value, setValue] = useState(() => amountInput(item?.terms.amount, language));
   const [timestamp, setTimestamp] = useState<string>(current);
   const [included, setIncluded] = useState<'yes' | 'no' | null>(null);
+  const [category, setCategory] = useState(item?.terms.category);
   const w = (key: Parameters<typeof word>[1]) => word(language, key);
   const amount = optionalMoney(value), postedDate = optionalDate(timestamp);
-  const valid = Boolean((item || name.trim()) && amount != null && postedDate && postedDate <= current && included !== null);
+  const partial = item && linkedStatement(ledger, item.id) && amount != null && amount < (item.terms.amount ?? 0);
+  const valid = Boolean((item || name.trim()) && amount != null && postedDate && postedDate <= current && included !== null && !partial);
   return <View style={formStyles.case}>
     <Text accessibilityRole="header" style={formStyles.heading}>{w(credit ? 'logIncome' : 'logPayment')}</Text>
     {item ? <Text style={formStyles.title}>{item.terms.name}</Text> : <Field label={w('name')} value={name} change={setName} />}
     <Field label={w('actualAmount')} type="money" value={value} change={setValue} />
+    {!credit && item?.terms.kind !== 'debt' && <CategoryChoices language={language} value={category} change={setCategory} />}
+    {partial && <Text style={formStyles.warning}>{w('cardPartial')}</Text>}
     <Field label={w('actualDate')} type="date" value={timestamp} change={setTimestamp} placeholder={w('dateHint')} />
     <Choices label={w('included')} options={[[ 'yes', w('includedYes') ], [ 'no', w('includedNo') ]]} value={included} onChange={setIncluded} />
     <FormActions language={language} busy={busy} invalid={!valid} saveLabel={w('confirmActual')} cancel={cancel} save={() => {
       if (!valid || amount == null || !postedDate) return;
       const terms = { name: item?.terms.name ?? name.trim(), amount, kind: item?.terms.kind ?? (credit ? 'income' : 'essential'),
-        assumed: false, order: item?.terms.order ?? null } as const;
+        assumed: false, order: item?.terms.order ?? null, ...(!credit && item?.terms.kind !== 'debt' && category ? { category } : {}) } as const;
       const original = postedDate < ledger.asOf ? null : postedDate;
       const rule: Rule = { ...terms, id: makeId(), date: original, repeat: 'once', until: null, stopFrom: null, amendments: [] };
       const key = item?.id ?? occurrenceId(rule.id, original);

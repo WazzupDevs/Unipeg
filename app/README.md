@@ -1,6 +1,6 @@
 # UniPeg cihaz prototipi
 
-UniPeg çevrimdışı bir kişisel bütçe defteri açar. 0.5.0, günlük harcama kararını önceki defterlerle uyumlu yerel kayıt biçiminde çalıştırır. 0.1.0'daki 1 Ocak–31 Mart 2027 tarihli sentetik defter **Örnek defteri aç** yolundan denenebilir. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
+UniPeg çevrimdışı bir kişisel bütçe defteri açar. 0.6.0, kart/ekstre eşlemesi ve haftalık hedefleri önceki defterlerle uyumlu yerel kayıt biçiminde çalıştırır. 0.1.0'daki 1 Ocak–31 Mart 2027 tarihli sentetik defter **Örnek defteri aç** yolundan denenebilir. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
 
 ## Çalıştırma
 
@@ -20,6 +20,17 @@ npm run android:verify
 - iOS kaynakları aynı ekran ve hesap kodunu kullanır. Mac üzerinde `npm run ios` ile yüklenebilir cihaz/simülatör derlemesi denenir.
 
 Android yapılandırmasında ağ ve harici dosya izinleri kaldırılır. 0.1.0 tercihi ve örnek senaryo korunur. 0.2.0 defterleri tek doğrulanmış işlemle ayrı SQLite tablosuna yazılır. Hesaplama ve kayıt çevrimdışı yürür. Gerçek cihaz performansı, işletim sistemi yedeği ve geri yükleme davranışı ayrı [cihaz kabul planında](../docs/testing/FIRST_DEVICE_ACCEPTANCE.md) doğrulanır.
+
+## 0.6.0 kart ve haftalık harcama
+
+1. 300 TL nakit açılış, 8 Ocak'ta 150 TL kart ekstresi ve haftalık 100 TL yemek hedefi gir. 4 Ocak'ta 80 TL kart harcamasını 8 Ocak ekstre vadesiyle dene.
+2. **Kartla harcadım, kaydet** üzerinden yemeği seç ve tutar ekstreye dahilse belirt. Nakit 300 TL, ekstre 150 TL ve haftalık kalan 20 TL olur. Geri alıp **Tutarı bu ekstreye ekle** seçilirse ekstre 230 TL olur. Kullanılan limit, kullanıcı tutarın daha önce dahil olup olmadığını seçtiğinde güncellenir.
+3. **Plan → Kart alışverişleri** altında alışveriş ve bağlı ekstre görünür. Ekstre vadesi gerçekleştiğinde nakit etkisi ödeme kaydı üzerinden işlenir. Kısmi ödeme yolunda ödenen tutar ayrı kaydedilir ve kalan ekstre kullanıcı tarafından güncellenir.
+4. **Haftalık pay belirle** ile isteğe bağlı hedefleri ayarla. Pazartesi–pazar aralığında gerçekleşen kategorili nakit ve kart alışverişleri toplanır. Satın alma ve ekstre ödemesi haftalık payda bir kez görünür.
+
+- 45 otomatik test ve TypeScript denetimi geçti. [Kart ve haftalık pay tarayıcı testi](scripts/verify-card-weekly.py), 0.5.0 defterinin açılmasını, dahil edilmiş ekstreyi, eklenen tutarı ve geri almayı doğruladı. İlk kez eklenen alanların geri alma kaydına alınması için karşı örnek eklendi.
+- Android release ve lint geçti. Aynı test imzasını kullanan 0.6.0 ARM64 APK 27.798.282 bayt. Sürüm kodu 6. SHA-256 `5d1bf9dd667c88b97a363fd6325f93254437e1fc47d324e39347fbfdb6f04571`.
+- iOS Hermes paketi oluşturuldu. Android fiziksel kurulum ve açılış ölçümü, iOS cihaz paketi ve işletim sistemi yedeği doğrulaması bekliyor.
 
 ## 0.5.0 harcama kararı ve geri alma
 

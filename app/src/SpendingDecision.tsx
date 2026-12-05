@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Text, View } from 'react-native';
 import type { Language } from './budget';
-import { maximumRules, yearEnd, type Analysis, type Day, type Ledger } from './ledger';
-import { Action, Choices, Field, amountInput, formStyles, optionalDate, optionalMoney } from './ledgerControls';
+import { maximumRules, yearEnd, type Analysis, type Day, type Ledger, type SpendingCategory } from './ledger';
+import { Action, CategoryChoices, Choices, Field, amountInput, formStyles, optionalDate, optionalMoney } from './ledgerControls';
 import { makeId } from './ledgerForms';
 import { ledgerMoney, word } from './ledgerText';
 import { compareSpending, explainSpendingRoom, proposedSpendingDay, recordCashTrial, scheduleAlternative } from './spendingDecision';
@@ -13,6 +13,7 @@ type Props = { ledger: Ledger; current: Day; language: Language; busy: boolean; 
 export function RecordCashExpense({ ledger, current, language, busy, save, cancel }: Props) {
   const [id] = useState(makeId);
   const [name, setName] = useState('');
+  const [category, setCategory] = useState<SpendingCategory>();
   const [included, setIncluded] = useState<'yes' | 'no' | null>(null);
   const trial = ledger.trial;
   const w = (key: Parameters<typeof word>[1]) => word(language, key);
@@ -24,6 +25,7 @@ export function RecordCashExpense({ ledger, current, language, busy, save, cance
         <Text style={formStyles.amount}>{ledgerMoney(language, trial.amount, ledger.currency)}</Text>
         <Text style={formStyles.detail}>{date(language, current, 'full')} · {w('cash')}</Text>
         <Field label={w('expenseName')} value={name} change={setName} placeholder={w('everydayExpense')} />
+        <CategoryChoices language={language} value={category} change={setCategory} />
         <Choices label={w('included')} options={[[ 'yes', w('includedYes') ], [ 'no', w('includedNo') ]]}
           value={included} onChange={setIncluded} />
       </>
@@ -32,7 +34,7 @@ export function RecordCashExpense({ ledger, current, language, busy, save, cance
     <View style={formStyles.wrap}>
       <Action label={w('confirmActual')} disabled={!ready || busy} onPress={() => {
         if (!ready) return;
-        const next = recordCashTrial(ledger, current, id, name.trim() || w('everydayExpense'), included === 'yes');
+        const next = recordCashTrial(ledger, current, id, name.trim() || w('everydayExpense'), included === 'yes', category);
         if (next) save(next);
       }} />
       <Action label={t(language, 'cancel')} disabled={busy} secondary onPress={cancel} />

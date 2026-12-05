@@ -8,6 +8,8 @@ export const currencies = ['TRY', 'EUR', 'USD'] as const;
 export const kinds = ['income', 'essential', 'flexible', 'debt', 'refund'] as const;
 export const repeats = ['once', 'weekly', 'monthly', 'annual'] as const;
 export const periods = ['short', 'month', 'term', 'year'] as const;
+export const spendingCategories = ['food', 'transport', 'social'] as const;
+export type SpendingCategory = typeof spendingCategories[number];
 export const maximumAmount = 99_999_999;
 export const maximumRules = 200;
 export const maximumPlans = 12;
@@ -19,6 +21,7 @@ export type Terms = {
   amount: number | null;
   assumed: boolean;
   order: number | null;
+  category?: SpendingCategory;
 };
 
 export type Amendment = { from: Day; terms: Terms };
@@ -48,6 +51,7 @@ export type Occurrence = {
 };
 export type Savings = { amount: number; until: Day };
 export type Card = { limit: number; used: number };
+export type CardPurchase = { id: string; name: string; date: Day; amount: number; statement: string; category?: SpendingCategory };
 export type Trial = { amount: number; method: 'cash' | 'card'; due: Day | null; day: Day };
 export type Ledger = {
   id: string;
@@ -62,6 +66,8 @@ export type Ledger = {
   savings: Savings | null;
   riskLimit: number | null;
   card: Card | null;
+  cardPurchases?: CardPurchase[];
+  weeklyTargets?: Partial<Record<SpendingCategory, number>>;
   trial: Trial | null;
 };
 
@@ -150,8 +156,8 @@ function termsAt(rule: Rule, original: Day | null): Terms {
       terms = item.terms;
     }
   }
-  const { name, kind, amount, assumed, order } = terms;
-  return { name, kind, amount, assumed, order };
+  const { name, kind, amount, assumed, order, category } = terms;
+  return { name, kind, amount, assumed, order, ...(category ? { category } : {}) };
 }
 
 function resolve(rule: Rule, original: Day | null, change: OccurrenceChange | undefined): Occurrence {
@@ -163,6 +169,17 @@ function resolve(rule: Rule, original: Day | null, change: OccurrenceChange | un
     return { ...meta, date: change.date, terms: change.terms, status: 'planned', included: false };
   }
   return { ...meta, date: original, terms: termsAt(rule, original), status: change?.status ?? 'planned', included: false };
+}
+
+export function occurrenceFor(ledger: Ledger, key: string): Occurrence | null {
+  const [ruleId, slot, extra] = key.split('@');
+  const rule = ledger.rules.find((item) => item.id === ruleId);
+  if (!rule || !slot || extra !== undefined) return null;
+  const original = slot === 'unscheduled' ? null : parseDay(slot);
+  if ((!original && slot !== 'unscheduled') || !includesOccurrence(rule, original)) return null;
+  const change = ledger.changes[key];
+  if (original && rule.stopFrom && original >= rule.stopFrom && change?.status !== 'posted') return null;
+  return resolve(rule, original, change);
 }
 
 export function occurrences(ledger: Ledger, end: Day): Occurrence[] {

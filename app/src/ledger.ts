@@ -362,6 +362,22 @@ export function dailyRoom(result: Analysis) {
   }).reverse();
 }
 
+export function scenarioRisk(baseline: Analysis, scenario: Analysis) {
+  const beforeByDay = new Map(baseline.days.map((day) => [day.day, Math.max(0, -day.worst)]));
+  const worsened = scenario.days.filter((day) => {
+    const before = beforeByDay.get(day.day);
+    return before !== undefined && -day.worst > before;
+  });
+  const affected = worsened[0];
+  if (!affected) return null;
+  const { day, worst } = affected;
+  const affectedDays = new Set(worsened.map((item) => item.day));
+  const debits = scenario.entries.filter((item) => item.date && affectedDays.has(item.date) &&
+    item.status === 'planned' && !isCredit(item.terms.kind) && item.terms.amount !== null && item.terms.amount > 0);
+  const paymentDay = debits[0]?.date ?? null;
+  return { day, before: beforeByDay.get(day)!, after: -worst, paymentDay, payments: debits.filter((item) => item.date === paymentDay) };
+}
+
 export function monthlyGaps(result: Analysis) {
   const months = new Map<string, { month: string; peak: number; closing: number; extra: number }>();
   let moneyNeededSoFar = 0;

@@ -1,6 +1,6 @@
 # UniPeg cihaz prototipi
 
-0.2.0, çevrimdışı bir kişisel bütçe defteri açar. 0.1.0'daki 1 Ocak–31 Mart 2027 tarihli sentetik defter **Örnek defteri aç** yolundan denenebilir. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
+UniPeg çevrimdışı bir kişisel bütçe defteri açar. 0.3.0, ilk plan ve günlük karar akışını 0.2.0'ın kayıt biçimi üzerinde çalıştırır. 0.1.0'daki 1 Ocak–31 Mart 2027 tarihli sentetik defter **Örnek defteri aç** yolundan denenebilir. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
 
 ## Çalıştırma
 
@@ -19,6 +19,17 @@ npm run android:apk
 - iOS kaynakları aynı ekran ve hesap kodunu kullanır. Mac üzerinde `npm run ios` ile yüklenebilir cihaz/simülatör derlemesi denenir.
 
 Android yapılandırmasında ağ ve harici dosya izinleri kaldırılır. 0.1.0 tercihi ve örnek senaryo korunur. 0.2.0 defterleri tek doğrulanmış işlemle ayrı SQLite tablosuna yazılır. Hesaplama ve kayıt çevrimdışı yürür. Gerçek cihaz performansı, işletim sistemi yedeği ve geri yükleme davranışı ayrı [cihaz kabul planında](../docs/testing/FIRST_DEVICE_ACCEPTANCE.md) doğrulanır.
+
+## 0.3.0 ilk kullanım ve günlük akış
+
+1. **Bir bütçe planı oluştur** ile önce başlangıç parasını, sonra gelecek geliri ve yaklaşan ödemeleri gir. Her adımda bilinmeyen bilgi işaretlenebilir. İlk adımda defter adı, başlangıç tarihi ve para birimi seçilebilir.
+2. Sentetik örnekte 1 Ocak 2027'de 140 TL başlangıç, 3 Ocak'ta **100 TL kira** ve 4 Ocak'ta **300 TL burs** ile Bugün ekranı **40 TL** pay gösterir. **80 TL** harcama denendiğinde 3 Ocak'taki kira için **40 TL** açık görünür. Önceki açık 0 TL'dir.
+3. Bugün ekranından **Burs / gelir geldi** veya **Ödemeyi yaptım** adımını aç. Uygun planlı kaydı seç ya da gerçekleşen yeni işlem ekle. Tarih, tutar ve açılış bakiyesine daha önce işlenip işlenmediğini onayla.
+
+- Android release ve lint geçti. 27.745.570 baytlık 0.3.0 ARM64 paket, 0.2.0 ile aynı uygulama kimliği/test imzasına ve sürüm kodu 3'e sahip. Gömülü uygulama, SQLite, ağ izinleri ve 16 KB paket hizalaması doğrulandı.
+- APK SHA-256 `04eeeeabad61849144ddcdfd550a55e78f2bf365f02a92a56edba0998941d799`.
+- TypeScript ve 24 test geçti. 360 CSS pikselde yukarıdaki akış, 320 CSS pikselde önceki sürümün aynı yerel kaydını yeniden açma yolu doğrulandı. İlk kullanım, eksik veri, senaryo, gerçekleşme ve kayıt tekrar açılışı denendi.
+- iOS Hermes paketi oluşturuldu. İmzalı iOS cihaz paketi ve gerçek telefonda APK güncellemesi henüz doğrulanmadı.
 
 ## 0.2.0 yerel bütçe çekirdeği
 

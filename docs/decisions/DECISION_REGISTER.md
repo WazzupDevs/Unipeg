@@ -77,6 +77,12 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 - **Prototip varsayımları** — Repodaki beta önerileri bu dalda test edilir. D03/D04/D05/D07/D10/D12/D14'ün üretim kararları araştırma statüsünde. Banka, erişim, öğrenci dağıtımı, cihaz testi ve kurtarma bağımsız kapsam ve kanıt gerektirir.
 - **Yeniden değerlendirme** — Cihaz denemesinde vade sırası, gerçekleşme eşlemesi veya birikim payı yanlış anlaşılırsa önce doğruluk ve kayıt güveni gözden geçirilir.
 
+#### 0.3 ilk kullanım ve günlük akış
+
+- **Onay** — Proje sahibi, 5 Aralık 2026. Önerilen 0.3 ilk kullanım ve günlük harcama akışının uygulanmasını istedi.
+- **Kapsam** — Yerel ilk plan, kısa veri girişi, Bugün ekranı, aday harcama etkisi ve gerçekleşme kısayolları. Varsayılan TRY ve cihaz tarihi, ilk adımda değiştirilebilir. Bilinmeyen gelir veya ödeme bilgisi hesapta eksik veri olarak görünür.
+- **Yeniden değerlendirme** — 0.2.0 üzerine telefon kurulumu, ilk planın yardımsız tamamlanması, risk tarihinin anlaşılması ve Android/iOS klavye kullanımı doğrulanır. [Test örneği](../../app/README.md#030-ilk-kullanım-ve-günlük-akış)
+
 ### D03 — İlk kullanım ve minimum model
 
 - **Problem** — İlk sonucu güvenilir hesaplamak için hangi veri gerekli?

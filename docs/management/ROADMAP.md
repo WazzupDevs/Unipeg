@@ -39,6 +39,8 @@ Bu öncelik sırası mevcut 16 kapı maddesini korur. D14'ün tek para biriminde
 
 5 Aralık 2026 ikinci sahip onayıyla `prototype/second-build` dalında 0.2.0 yerel bütçe çekirdeği, sentetik cihaz doğrulaması için derlendi. [İkinci sürüm kapsamı ve testler](../../app/README.md#020-yerel-bütçe-çekirdeği)
 
+5 Aralık 2026 onayıyla `prototype/third-build` dalında 0.3.0 ilk plan, harcama karşılaştırması ve gerçekleşme kısayolları derlendi. [Üçüncü sürüm kapsamı ve testler](../../app/README.md#030-ilk-kullanım-ve-günlük-akış)
+
 ## Kodlama kapısı
 
 Aşağıdaki koşulların her birini kanıt bağlantısı ve tarihle işaretle.

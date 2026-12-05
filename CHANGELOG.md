@@ -1,5 +1,11 @@
 # Değişiklik kaydı
 
+## 2026-12-05 — 0.3.0 ilk kullanım ve günlük akış
+
+- Başlangıç parası, sonraki gelir ve yaklaşan ödemeler üç adımda giriliyor. Bilinmeyen veri ayrı belirtiliyor.
+- Harcama denemesi önceki ve sonraki açığı, tarihi ve o günkü ödeme adlarını gösteriyor. Bugün ekranından gelen gelir ve tamamlanmış ödeme kaydedilebiliyor.
+- 24 otomatik test, 0.2.0 yerel kaydını açan mobil tarayıcı kontrolü, Android ARM64 APK ve iOS Hermes paketi tamamlandı.
+
 ## 2026-12-05 — 0.2.0 yerel bütçe çekirdeği
 
 - Kişisel defter, başlangıç bakiyesi, tekil ve düzenli gelir/gider, gerçekleşme kaydı ve işlem sırası eklendi.

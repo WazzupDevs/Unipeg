@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   analyze, dailyRoom, dayBounds, horizon, localDay, monthlyGaps, newLedger, occurrenceId, occurrences,
-  parseDay, remainingCard, yearEnd, type Day, type Ledger, type OccurrenceChange, type Rule,
+  parseDay, remainingCard, scenarioRisk, yearEnd, type Day, type Ledger, type OccurrenceChange, type Rule,
 } from './ledger.ts';
 import { changeOccurrence, previousPlan, replaceLedger, restoreWorkspace } from './ledgerState.ts';
 
@@ -233,6 +233,33 @@ test('monthly gaps do not count the same cumulative shortage again', () => {
   assert.deepEqual(monthlyGaps(analyze(base, first, '2027-03-31')).map(({ peak, extra }) => [peak, extra]), [
     [5000, 5000], [5000, 0], [7000, 2000],
   ]);
+});
+
+test('an 80 TL trial identifies the payment on the newly affected date without editing the baseline', () => {
+  const ledger = plan(140, [event('rent', third, 100, 'essential'), event('grant', fourth, 300, 'income')]);
+  const baseline = analyze(ledger, first, last);
+  const result = analyze(ledger, first, last, { trial: { amount: 8000, method: 'cash', day: first, due: null } });
+  const risk = scenarioRisk(baseline, result);
+  assert.equal(baseline.safe, 4000);
+  assert.equal(risk?.day, third);
+  assert.equal(risk?.before, 0);
+  assert.equal(risk?.after, 4000);
+  assert.deepEqual(risk?.payments.map((item) => item.terms.name), ['rent']);
+  assert.equal(ledger.trial, null);
+});
+
+test('trial risk distinguishes an existing cash shortage from later named bills and an unchanged card horizon', () => {
+  const ledger = plan(-10, [event('utilities', third, 30, 'essential')]);
+  const baseline = analyze(ledger, first, last);
+  const provisional = analyze(ledger, first, last, { trial: { amount: 8000, method: 'cash', day: first, due: null } });
+  const risk = scenarioRisk(baseline, provisional);
+  assert.equal(risk?.day, first);
+  assert.equal(risk?.before, 1000);
+  assert.equal(risk?.after, 9000);
+  assert.equal(risk?.paymentDay, third);
+  assert.deepEqual(risk?.payments.map((item) => item.terms.name), ['utilities']);
+  const outOfRange = { amount: 8000, method: 'card', day: first, due: '2027-02-01' } as const;
+  assert.equal(scenarioRisk(baseline, analyze(ledger, first, last, { trial: outOfRange })), null);
 });
 
 test('empty workspace, atomic replacement and invalid saved data', () => {

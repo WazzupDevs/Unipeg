@@ -3,7 +3,7 @@
 - **Tarih (TSİ)** — 2026-12-05
 - **Faz** — Phase 0 — Project Foundation. Araştırma, ürün tasarımı ve yetkili yerel cihaz prototipleri.
 - **Kanonik başlangıç** — GitHub `main`, başlangıçta UniPeg README commit’i `0107cc5`, ardından proje temeli. Orijinal temel commit’i `c3b1112`.
-- **Aktif prototip dalı** — `prototype/second-build`. 0.1.0 prototip tabanı `ee9547d`, araştırma tabanı `research/r01-product-market` / `27e9271`.
+- **Aktif prototip dalı** — `prototype/third-build`. 0.2.0 tabanı `7489965`, araştırma tabanı `research/r01-product-market` / `27e9271`.
 - **GitHub** — [WazzupDevs/Unipeg](https://github.com/WazzupDevs/Unipeg), public. Proje sahibi bu hedefi ve mevcut README geçmişine eklemeyi yetkilendirdi. `main` temel belgeleri, `research/r01-product-market` araştırma ve oturum kayıtlarını taşır. UniPeg depo adıdır. D15 marka kararı açıktır.
 
 | Alan | Durum |
@@ -27,5 +27,6 @@
 | Cihaz prototipi | [Android ve iOS ortak kaynakları](app/README.md) açıldı. Örnek defter, harcama senaryosu, ay/dönem görünümü ve SQLite üzerinde senaryo kaydı. Üretim, gerçek veri ve öğrenci daveti onayı açık. |
 | İlk prototip doğrulaması | Android 0.1.0 ARM64 APK derlendi ve test imzası doğrulandı. APK'da Hermes, SQLite ve ağ izni kontrol edildi. Beş otomatik test, TypeScript ve mobil web akışı geçti. iOS Hermes paketi oluşturuldu. Fiziksel cihaz açılışı, hız ve iOS cihaz derlemesi açık. |
 | İkinci build | [0.2.0 çevrimdışı bütçe çekirdeği](app/README.md#020-yerel-bütçe-çekirdeği) hazır. Elle veri girişi, gerçekleşen kayıt eşleme, düzenli gelir ve ödemeler, dar/uzun vadeler, birikim, kart, esnek gider ve ayrı para birimleri çalışır. 22 test ve mobil önizleme geçti. Aynı imzayla Android ARM64 APK derlendi. Fiziksel güncelleme ve iOS cihaz derlemesi açık. |
+| Üçüncü build | [0.3.0 ilk kullanım ve günlük akış](app/README.md#030-ilk-kullanım-ve-günlük-akış) hazır. 24 test, üç adımlı giriş, 80 TL denemesi, gerçekleşme eşleme ve 0.2.0 kaydının mobil önizlemede yeniden açılması geçti. Android APK imzası ve iOS kod paketi doğrulandı. Yerel telefon kurulumu, hız ve iOS cihaz derlemesi açık. |
 
 [R01 raporu](docs/research/R01-product-market.md), [kaynak sicili](docs/evidence/SOURCE_REGISTER.md) ve [oturum devri](docs/management/SESSION_HANDOFF.md) araştırmanın güncel kayıtlarıdır.

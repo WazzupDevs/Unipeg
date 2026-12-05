@@ -2,8 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { Text, View } from 'react-native';
 import { type Language } from './budget';
 import {
-  analyze, currencies, horizon, isCredit, kinds, newLedger, remainingCard, repeats, yearEnd,
-  type Currency, type Day, type Kind, type Ledger, type Occurrence, type Repeat, type Terms, type Trial,
+  analyze, horizon, isCredit, kinds, occurrenceId, remainingCard, repeats, scenarioRisk, yearEnd,
+  type Day, type Kind, type Ledger, type Occurrence, type Repeat, type Rule, type Terms, type Trial,
 } from './ledger';
 import { changeOccurrence, previousPlan } from './ledgerState';
 import { Action, Choices, Field, FormActions, amountInput, formStyles, optionalDate, optionalMoney } from './ledgerControls';
@@ -45,27 +45,6 @@ function TermFields({ language, values, change, actual = false }: {
         value={values.assumed ? 'yes' : 'no'} onChange={(value) => change({ ...values, assumed: value === 'yes' })} />}
     </>}
   </>;
-}
-
-export function NewLedgerForm({ language, current, busy, save, cancel }: Props) {
-  const [name, setName] = useState('');
-  const [currency, setCurrency] = useState<Currency>('TRY');
-  const [when, setWhen] = useState<string>(current);
-  const [balance, setBalance] = useState('');
-  const asOf = optionalDate(when);
-  const opening = optionalMoney(balance, true);
-  return <View style={formStyles.case}>
-    <Text accessibilityRole="header" style={formStyles.heading}>{word(language, 'start')}</Text>
-    <Field label={word(language, 'title')} value={name} change={setName} />
-    <Choices label={t(language, 'currency')} options={currencies.map((item) => [item, item] as const)} value={currency} onChange={setCurrency} />
-    <Field label={word(language, 'anchor')} type="date" value={when} change={setWhen} placeholder={word(language, 'dateHint')} />
-    <Field label={word(language, 'opening')} value={balance} change={setBalance} />
-    <Text style={formStyles.hint}>{word(language, 'signedHint')}</Text>
-    <FormActions language={language} busy={busy} invalid={!name.trim() || !asOf || opening === undefined}
-      saveLabel={word(language, 'create')} cancel={cancel} save={() => {
-        if (asOf && opening !== undefined) save({ ...newLedger(makeId(), name.trim(), currency, asOf), opening });
-      }} />
-  </View>;
 }
 
 export function LedgerSettings({ ledger, language, current, busy, save, cancel }: Props & { ledger: Ledger }) {
@@ -188,6 +167,57 @@ export function OccurrenceForm({ ledger, item, language, current, busy, save, ca
   </View>;
 }
 
+export function PostedForm({ ledger, item, credit, language, current, busy, save, cancel }: Props & {
+  ledger: Ledger; item: Occurrence | null; credit: boolean;
+}) {
+  const [name, setName] = useState(item?.terms.name ?? '');
+  const [value, setValue] = useState(() => amountInput(item?.terms.amount, language));
+  const [timestamp, setTimestamp] = useState<string>(current);
+  const [included, setIncluded] = useState<'yes' | 'no' | null>(null);
+  const w = (key: Parameters<typeof word>[1]) => word(language, key);
+  const amount = optionalMoney(value), postedDate = optionalDate(timestamp);
+  const valid = Boolean((item || name.trim()) && amount != null && postedDate && postedDate <= current && included !== null);
+  return <View style={formStyles.case}>
+    <Text accessibilityRole="header" style={formStyles.heading}>{w(credit ? 'logIncome' : 'logPayment')}</Text>
+    {item ? <Text style={formStyles.title}>{item.terms.name}</Text> : <Field label={w('name')} value={name} change={setName} />}
+    <Field label={w('actualAmount')} type="money" value={value} change={setValue} />
+    <Field label={w('actualDate')} type="date" value={timestamp} change={setTimestamp} placeholder={w('dateHint')} />
+    <Choices label={w('included')} options={[[ 'yes', w('includedYes') ], [ 'no', w('includedNo') ]]} value={included} onChange={setIncluded} />
+    <FormActions language={language} busy={busy} invalid={!valid} saveLabel={w('confirmActual')} cancel={cancel} save={() => {
+      if (!valid || amount == null || !postedDate) return;
+      const terms = { name: item?.terms.name ?? name.trim(), amount, kind: item?.terms.kind ?? (credit ? 'income' : 'essential'),
+        assumed: false, order: item?.terms.order ?? null } as const;
+      const original = postedDate < ledger.asOf ? null : postedDate;
+      const rule: Rule = { ...terms, id: makeId(), date: original, repeat: 'once', until: null, stopFrom: null, amendments: [] };
+      const key = item?.id ?? occurrenceId(rule.id, original);
+      const base = item ? ledger : { ...ledger, rules: [...ledger.rules, rule] };
+      save(changeOccurrence(base, key, { status: 'posted', date: postedDate, terms, included: included === 'yes',
+        previous: previousPlan(ledger.changes[key]) }));
+    }} />
+  </View>;
+}
+
+export function TrialRisk({ ledger, baseline, result, language }: {
+  ledger: Ledger; baseline: ReturnType<typeof analyze>; result: ReturnType<typeof analyze>; language: Language;
+}) {
+  const risk = scenarioRisk(baseline, result);
+  const incomplete = result.available === null || result.missing.length > 0;
+  const w = (key: Parameters<typeof word>[1]) => word(language, key);
+  const show = (amount: number) => ledgerMoney(language, amount, ledger.currency);
+  if (!risk) return <Text style={formStyles.hint}>{w(incomplete ? 'missingTitle' : 'noNewGap')}</Text>;
+  return <View style={formStyles.riskCase} accessibilityLiveRegion="polite">
+    <Text style={formStyles.title}>{date(language, risk.day, 'full')} · {w('afterTrial')} {show(risk.after)}</Text>
+    <Text style={formStyles.detail}>{w('beforeTrial')} · {show(risk.before)}</Text>
+    {risk.paymentDay && <Text style={formStyles.detail}>
+      {w('paymentsAtRisk')} · {date(language, risk.paymentDay)} · {risk.payments.map((item) => item.terms.name).join(', ')}
+    </Text>}
+    {!risk.payments.length && <Text style={formStyles.hint}>
+      {w(ledger.trial?.method === 'card' && ledger.trial.due === risk.day ? 'scenarioDue' : 'provisional')}
+    </Text>}
+    {incomplete && <Text style={formStyles.warning}>{w('missingTitle')}</Text>}
+  </View>;
+}
+
 export function TrialForm({ ledger, language, current, busy, save, cancel, useExpected }: Props & { ledger: Ledger; useExpected: boolean }) {
   const [amount, setAmount] = useState(() => amountInput(ledger.trial?.amount, language));
   const [method, setMethod] = useState<Trial['method']>(ledger.trial?.method ?? 'cash');
@@ -203,6 +233,7 @@ export function TrialForm({ ledger, language, current, busy, save, cancel, useEx
     [ledger, current, end, useExpected, trial?.amount, trial?.method, trial?.due]);
   const year = useMemo(() => trial ? analyze(ledger, current, yearEnd(current), { trial, useExpected }) : null,
     [ledger, current, useExpected, trial?.amount, trial?.method, trial?.due]);
+  const baseline = useMemo(() => analyze(ledger, current, yearEnd(current), { trial: null, useExpected }), [ledger, current, useExpected]);
   const show = (amount: number | null) => ledgerMoney(language, amount, ledger.currency);
   const warning = year?.largest && ledger.riskLimit !== null && year.largest.amount >= ledger.riskLimit;
   return <View style={formStyles.case}>
@@ -222,6 +253,7 @@ export function TrialForm({ ledger, language, current, busy, save, cancel, useEx
         ? `${w('possible')} · ${date(language, impact.firstPossible.day)} · ${show(impact.firstPossible.amount)}`
         : `${t(language, 'preview')} · ${show(impact.safe)}`} · {date(language, end)}
     </Text>}
+    {year && <TrialRisk ledger={{ ...ledger, trial }} baseline={baseline} result={year} language={language} />}
     {year?.largest && <Text style={formStyles.warning}>
       {w('peak')} · {date(language, year.largest.day, 'full')} · {show(year.largest.amount)}
       {warning ? ` · ${w('riskExceeded')}` : ''}

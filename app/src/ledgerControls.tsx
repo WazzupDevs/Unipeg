@@ -8,6 +8,11 @@ import { t } from './text';
 export const formStyles = StyleSheet.create({
   block: { gap: 10 },
   case: { gap: 10, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E4E7DD', padding: 16, borderRadius: 14 },
+  riskCase: { gap: 8, backgroundColor: '#FAEBE3', padding: 14, borderRadius: 12 },
+  hero: { backgroundColor: '#183C2D', borderColor: '#183C2D', padding: 20 },
+  heroTitle: { color: '#FFFFFF', maxWidth: 310 },
+  heroAmount: { color: '#E0EDB9', fontSize: 43 },
+  heroDetail: { color: '#E1EADD' },
   heading: { color: '#18251E', fontSize: 28, fontWeight: '700' },
   title: { color: '#18251E', fontSize: 17, fontWeight: '700' },
   detail: { color: '#18251E', fontSize: 15 },

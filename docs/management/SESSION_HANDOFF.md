@@ -102,8 +102,14 @@ Proje sahibi ikinci build'i hesap mantığı önceliğiyle yetkilendirdi. `proto
 
 22 test ve TypeScript denetimi geçti. Aynı gün sıra hesabı 350 küçük sentetik defter için her geçerli dizilimle karşılaştırıldı. Mobil tarayıcıda elle veri girişi, farklı işlem sırası, gelir hariç karşılaştırma, yeniden yükleme, birikim, kart, dönem, gerçekleşen kayıt, eksik tarih, Almanca, ayrı EUR defteri ve örnek defter açıldı. İmzalı Android release APK ve iOS Hermes paketi oluştu. Fiziksel cihazda güncelleme, açılış hızı, iOS cihaz imzası, bağımsız denetim ve üretim kararları açık. Yeni commit mesajı `feat: build the offline personal budget engine`.
 
+## 5 Aralık — 0.3.0 ilk kullanım ve günlük akış
+
+Proje sahibi 0.3.0 prototipini onayladı. `prototype/third-build` tabanı `7489965`. İlk plan üç adım, Bugün ekranında karşılaştırmalı harcama denemesi, planlı veya yeni gerçekleşen işlemi hızlı kaydetme ve asgari planda esnek gider adları eklendi. Model ve saklama biçimi 0.2.0 ile aynı kaldığı için kayıt taşımak gerekmedi. [Kapsam ve tekrar adımları](../../app/README.md#030-ilk-kullanım-ve-günlük-akış)
+
+24 otomatik test ve TypeScript denetimi geçti. Mobil önizleme 360 CSS pikselde 80 TL denemesi ve gerçekleşen işlemleri, 320 CSS pikselde 0.2.0 önizlemesinde kaydedilen defterin veri değişmeden açılmasını doğruladı. Android release ve lint geçti. Aynı test imzası, ARM64, sürüm kodu 3 ve gömülü uygulama paketi doğrulandı. iOS Hermes paketi oluştu. Fiziksel kurulum ve güncelleme, erişilebilirlik, açılış hızı ve iOS cihaz derlemesi açık. Yeni commit mesajı `feat: guide first budget setup and daily decisions`.
+
 ## Devam promptu
 
 ```text
-Unipeg projesinde prototype/second-build dalından devam et. AGENTS.md okuma sırasını izle. app/README.md içindeki 0.2.0 akışını gerçek Android telefonda temiz kurulum ve 0.1.0 üzerine güncellemeyle çalıştır, BT ve mahremiyet kanıtını FIRST_DEVICE_ACCEPTANCE.md ile ilişkilendir. Bulunan işlev hatalarını önceliklendir ve cihaz arayüzü iyileştirmesini ayrı ele al. iOS için Mac/Xcode ve cihaz doğrulaması ayrı. Üretim, canlı kişisel veri, mağaza yayını ve öğrenci dağıtımı ayrı yetki gerektirir. Durum, karar ve tek oturum devir kaydını güncelle.
+Unipeg projesinde prototype/third-build dalından devam et. AGENTS.md okuma sırasını izle. app/README.md içindeki 0.3.0 akışını gerçek Android telefonda temiz kurulum ve 0.2.0 üzerine güncellemeyle çalıştır. İlk plan, aday harcama etkisi, gerçekleşen kayıt, klavye ve mahremiyet kontrollerini FIRST_DEVICE_ACCEPTANCE.md ile ilişkilendir. iOS için Mac/Xcode ve cihaz doğrulaması ayrı. Üretim, canlı kişisel veri, mağaza yayını ve öğrenci dağıtımı ayrı yetki gerektirir. Durum, karar ve tek oturum devir kaydını güncelle.
 ```

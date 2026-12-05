@@ -349,6 +349,7 @@ export default function App() {
   const [expenseOpen, setExpenseOpen] = useState(false);
   const saveLock = useRef(false);
   const scroll = useRef<ScrollView>(null);
+  const scrollTop = useCallback(() => { scroll.current?.scrollTo({ y: 0, animated: false }); }, []);
   const language = prefs?.language ?? initial.language;
   const activeLedger = workspace?.ledgers.find((ledger) => ledger.id === workspace.active);
   const demo = workspace?.active === 'demo';
@@ -361,7 +362,7 @@ export default function App() {
     } catch { setLoadError(true); }
   }, []);
   useEffect(() => { void load(); }, [load]);
-  useEffect(() => { scroll.current?.scrollTo({ y: 0, animated: false }); }, [tab, workspace?.active]);
+  useEffect(scrollTop, [tab, workspace?.active, scrollTop]);
   useEffect(() => {
     const refreshDay = () => setCalendarDay(localDay());
     const subscription = AppState.addEventListener('change', (state) => { if (state === 'active') refreshDay(); });
@@ -431,12 +432,12 @@ export default function App() {
                 </> : <>
                   {activeLedger
                     ? <LedgerScreen key={`${activeLedger.id}-${tab}`} ledger={activeLedger} tab={tab}
-                      current={forecastDay(activeLedger, calendarDay)} language={language} busy={saving}
+                      current={forecastDay(activeLedger, calendarDay)} language={language} busy={saving} scrollTop={scrollTop}
                       onSave={(value) => saveWorkspace(replaceLedger(workspace, value))}
                       onSwitch={() => { void saveWorkspace({ ...workspace, active: null }); }}
                       onDelete={() => { void saveWorkspace({ ...workspace, active: null,
                         ledgers: workspace.ledgers.filter((ledger) => ledger.id !== activeLedger.id) }); }} />
-                    : <LedgerPicker workspace={workspace} language={language} current={calendarDay} busy={saving}
+                    : <LedgerPicker workspace={workspace} language={language} current={calendarDay} busy={saving} scrollTop={scrollTop}
                       onOpen={(active) => { void saveWorkspace({ ...workspace, active }).then((ok) => { if (ok) setTab('today'); }); }}
                       onCreate={(value) => saveWorkspace(replaceLedger(workspace, value)).then((ok) => {
                         if (ok) setTab('today');

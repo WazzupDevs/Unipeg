@@ -46,16 +46,16 @@ const optionLabels = { today: 'spendToday', reduced: 'spendLess', later: 'spendL
 
 export function SpendingOptions({ ledger, current, language, busy, useExpected, save, cancel }: Props & { useExpected: boolean }) {
   const [id] = useState(makeId);
-  const [main, setMain] = useState(() => amountInput(ledger.trial?.method === 'cash' ? ledger.trial.amount : null, language));
+  const [main, setMain] = useState(() => amountInput(ledger.trial?.method === 'cash' ? ledger.trial.amount : null, language, ledger.currency));
   const [lower, setLower] = useState<string | null>(null);
   const [when, setWhen] = useState<string>(() => proposedSpendingDay(ledger, current, useExpected) ?? '');
   const [name, setName] = useState('');
   const [planning, setPlanning] = useState(false);
   const w = (key: Parameters<typeof word>[1]) => word(language, key);
   const show = (amount: number) => ledgerMoney(language, amount, ledger.currency);
-  const amount = optionalMoney(main), day = optionalDate(when);
-  const lowerDefault = amount ? amountInput(Math.floor(amount / 2), language) : '';
-  const smaller = optionalMoney(lower ?? lowerDefault);
+  const amount = optionalMoney(main, false, ledger.currency), day = optionalDate(when);
+  const lowerDefault = amount ? amountInput(Math.floor(amount / 2), language, ledger.currency) : '';
+  const smaller = optionalMoney(lower ?? lowerDefault, false, ledger.currency);
   const comparison = useMemo(() => amount != null && smaller != null && day
     ? compareSpending(ledger, current, amount, smaller, day, useExpected) : null,
   [amount, smaller, day, current, ledger, useExpected]);

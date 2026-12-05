@@ -37,7 +37,7 @@ export function PlanComparison({ ledger, current, language, busy, useExpected, b
   const [mode, setMode] = useState<PlanEdit['kind']>(baseEdit?.kind ?? 'existing');
   const [active, setActive] = useState(baseEdit?.kind === 'existing' ? baseEdit.id : null);
   const [draftDate, setDraftDate] = useState<string>(baseEdit?.date ?? current);
-  const [draftAmount, setDraftAmount] = useState(() => amountInput(baseEdit?.amount, language));
+  const [draftAmount, setDraftAmount] = useState(() => amountInput(baseEdit?.amount, language, ledger.currency));
   const [name, setName] = useState('');
   const [freshId] = useState(makeId);
   const [deferred, setDeferred] = useState<string | null>(baseDeferral ?? null);
@@ -46,7 +46,7 @@ export function PlanComparison({ ledger, current, language, busy, useExpected, b
   const selected = mode === 'existing' ? entries.find((item) => item.id === active) : null;
   const w = (key: Parameters<typeof word>[1]) => word(language, key);
   const show = (value: number | null) => ledgerMoney(language, value, ledger.currency);
-  const when = optionalDate(draftDate), amount = optionalMoney(draftAmount);
+  const when = optionalDate(draftDate), amount = optionalMoney(draftAmount, false, ledger.currency);
   const maxDate = yearEnd(current);
   const validDate = when && when >= current && when <= maxDate;
   const result = useMemo(() => {
@@ -63,7 +63,7 @@ export function PlanComparison({ ledger, current, language, busy, useExpected, b
   function choose(entry: Occurrence) {
     setActive(entry.id);
     setDraftDate(entry.date ?? current);
-    setDraftAmount(amountInput(entry.terms.amount, language));
+    setDraftAmount(amountInput(entry.terms.amount, language, ledger.currency));
     setDeferred(null);
   }
 
@@ -102,7 +102,7 @@ export function PlanComparison({ ledger, current, language, busy, useExpected, b
         <Field label={mode === 'event' ? t(language, 'field') : w('optionalAmount')} value={draftAmount} change={setDraftAmount} type="money" />
         <Field label={w('plannedDate')} value={draftDate} change={setDraftDate} type="date" placeholder={w('dateHint')} />
         {!validDate && <Text style={formStyles.warning}>{w('changeDateHint')}</Text>}
-        {amount === undefined && <Text style={formStyles.warning}>{t(language, 'invalid')}</Text>}
+        {amount === undefined && <Text style={formStyles.warning}>{word(language, 'moneyInvalid')}</Text>}
         {mode === 'event' && ledger.rules.length >= maximumRules && <Text style={formStyles.warning}>{w('eventLimit')}</Text>}
       </>}
     </View>

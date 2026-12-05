@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { parseExpense, type Language } from './budget';
-import { parseDay, spendingCategories, type SpendingCategory } from './ledger';
+import type { Language } from './budget';
+import { currencyLabel, moneyInput, parseMoney, type Currency } from './money';
+import { currencies, parseDay, spendingCategories, type SpendingCategory } from './ledger';
 import { word } from './ledgerText';
 import { t } from './text';
 
@@ -90,15 +91,34 @@ export function optionalDate(input: string) {
   return input.trim() === '' ? null : parseDay(input.trim()) ?? undefined;
 }
 
-export function optionalMoney(input: string, allowNegative = false) {
-  const text = input.trim();
-  if (!text) return null;
-  const negative = allowNegative && text.startsWith('-');
-  const value = parseExpense(negative ? text.slice(1) : text);
-  return value === null || text === '-' ? undefined : negative && value !== 0 ? -value : value;
+export function optionalMoney(input: string, allowNegative = false, currency: Currency = 'TRY') {
+  return parseMoney(input, currency, allowNegative);
 }
 
-export function amountInput(amount: number | null | undefined, language: Language) {
-  if (amount === null || amount === undefined) return '';
-  return String(amount / 100).replace('.', language === 'en' ? '.' : ',');
+export function amountInput(amount: number | null | undefined, language: Language, currency: Currency = 'TRY') {
+  return moneyInput(amount, language, currency);
+}
+
+export function CurrencyChoice({ language, value, change }: { language: Language; value: Currency; change: (next: Currency) => void }) {
+  const [expanded, setExpanded] = useState(false);
+  const [query, setQuery] = useState('');
+  const quick: Currency[] = ['TRY', 'EUR', 'USD'];
+  if (!quick.includes(value)) quick.push(value);
+  const filter = query.trim().toLowerCase();
+  const options = currencies.map((currency) => [currency, currencyLabel(language, currency)] as const)
+    .filter(([_, label]) => label.toLowerCase().includes(filter));
+  return <View style={formStyles.block}>
+    <Choices label={t(language, 'currency')} options={quick.map((currency) => [currency, currency] as const)} value={value} onChange={change} />
+    <View style={formStyles.wrap}>
+      <Action label={word(language, 'moreCurrencies')} selected={expanded} secondary onPress={() => setExpanded(!expanded)} />
+    </View>
+    {expanded && <>
+      <Field label={word(language, 'currencySearch')} value={query} change={setQuery} />
+      {options.length === 0 && <Text style={formStyles.hint}>{word(language, 'currencyEmpty')}</Text>}
+      <View style={formStyles.wrap}>{options.map(([currency, label]) =>
+        <Action key={currency} label={label} secondary={currency !== value} selected={currency === value} onPress={() => {
+          change(currency); setExpanded(false); setQuery('');
+        }} />)}</View>
+    </>}
+  </View>;
 }

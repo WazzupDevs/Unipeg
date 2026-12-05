@@ -2,13 +2,13 @@
   "expo": {
     "name": "UniPeg",
     "slug": "unipeg-device",
-    "version": "0.7.0",
+    "version": "0.8.0",
     "orientation": "default",
     "userInterfaceStyle": "light",
     "backgroundColor": "#F7F7F0",
     "android": {
       "package": "dev.wazzup.unipeg.prototype",
-      "versionCode": 7,
+      "versionCode": 8,
       "allowBackup": false,
       "blockedPermissions": [
         "android.permission.INTERNET",
@@ -25,7 +25,7 @@
     },
     "ios": {
       "bundleIdentifier": "dev.wazzup.unipeg.prototype",
-      "buildNumber": "7",
+      "buildNumber": "8",
       "supportsTablet": true
     },
     "web": {

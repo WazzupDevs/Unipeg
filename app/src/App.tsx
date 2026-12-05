@@ -9,6 +9,8 @@ import {
   forecast, initial, monthEnd, opening, parseExpense, scenarioEntries, shortEnd, termEnd, today,
   type Entry, type Language, type Preferences,
 } from './budget';
+import { agendaWord } from './agendaText';
+import { TodayAgenda, VisitAgenda } from './VisitAgenda';
 import { CampusDiscover } from './CampusDiscover';
 import { emptyCampus } from './campus';
 import { campusWord } from './campusText';
@@ -354,6 +356,11 @@ export default function App() {
   const [saveError, setSaveError] = useState(false);
   const [saving, setSaving] = useState(false);
   const [tab, setTab] = useState<Tab>('today');
+  const [agenda, setAgenda] = useState<{ id?: string } | null>(null);
+  const openAgenda = (id?: string) => { setAgenda({ id }); setTab('plan'); };
+  const [discoverTarget, setDiscoverTarget] = useState<string | undefined>();
+  const switchTab = (next: Tab) => { setAgenda(null); setDiscoverTarget(undefined); setTab(next); };
+  const revisit = (placeId: string) => { setAgenda(null); setDiscoverTarget(placeId); setTab('discover'); };
   const [expenseOpen, setExpenseOpen] = useState(false);
   const saveLock = useRef(false);
   const scroll = useRef<ScrollView>(null);
@@ -361,6 +368,8 @@ export default function App() {
   const language = prefs?.language ?? initial.language;
   const activeLedger = workspace?.ledgers.find((ledger) => ledger.id === workspace.active);
   const demo = workspace?.active === 'demo';
+  const activeDay = activeLedger ? forecastDay(activeLedger, calendarDay) : calendarDay;
+  const hasUndo = Boolean(activeLedger && workspace?.undo && Object.hasOwn(workspace.undo, activeLedger.id));
   const load = useCallback(async () => {
     setLoadError(false);
     try {
@@ -370,7 +379,7 @@ export default function App() {
     } catch { setLoadError(true); }
   }, []);
   useEffect(() => { void load(); }, [load]);
-  useEffect(scrollTop, [tab, workspace?.active, scrollTop]);
+  useEffect(scrollTop, [tab, agenda, workspace?.active, scrollTop]);
   useEffect(() => {
     const refreshDay = () => setCalendarDay(localDay());
     const subscription = AppState.addEventListener('change', (state) => { if (state === 'active') refreshDay(); });
@@ -428,12 +437,12 @@ export default function App() {
             <>
               <ScrollView ref={scroll} showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContents} keyboardShouldPersistTaps="handled">
                 {saveError && !expenseOpen && <Text accessibilityLiveRegion="polite" style={styles.danger}>{t(language, 'saveError')}</Text>}
-                {tab === 'discover' ? <CampusDiscover state={workspace.campus ?? emptyCampus} ledger={activeLedger}
+                {tab === 'discover' ? <CampusDiscover key={discoverTarget ?? 'list'} initialPlace={discoverTarget} state={workspace.campus ?? emptyCampus} ledger={activeLedger}
                   language={language} calendarDay={calendarDay} scrollTop={scrollTop} busy={saving}
                   save={(campus) => saveWorkspace({ ...workspace, campus })}
-                  apply={async (next) => {
+                  apply={async (next, visitId) => {
                     const ok = await saveWorkspace(replaceLedger(workspace, next));
-                    if (ok) setTab('plan');
+                    if (ok) openAgenda(visitId);
                     return ok;
                   }}
                   openLedger={() => setTab('today')} /> : demo ? <>
@@ -446,11 +455,18 @@ export default function App() {
                   {tab === 'settings' && <SettingsScreen prefs={prefs} save={save} disabled={saving}
                     exitDemo={() => { void saveWorkspace({ ...workspace, active: null }); }} />}
                 </> : <>
-                  {activeLedger
+                  {activeLedger && tab === 'plan' && agenda ? <VisitAgenda key={`${activeLedger.id}-${agenda.id ?? 'list'}`}
+                    ledger={activeLedger} current={activeDay} language={language} busy={saving} initialId={agenda.id} scrollTop={scrollTop}
+                    save={(next) => saveWorkspace(replaceLedger(workspace, next))}
+                    undo={hasUndo ? () => saveWorkspace(undoLedger(workspace, activeLedger.id)) : undefined}
+                    backToBudget={() => setAgenda(null)} discover={() => switchTab('discover')} revisit={revisit} /> : activeLedger
                     ? <LedgerScreen key={`${activeLedger.id}-${tab}`} ledger={activeLedger} tab={tab}
-                      current={forecastDay(activeLedger, calendarDay)} language={language} busy={saving} scrollTop={scrollTop}
+                      current={activeDay} language={language} busy={saving} scrollTop={scrollTop}
+                      openAgenda={openAgenda}
+                      daily={tab === 'today' && <TodayAgenda ledger={activeLedger} current={activeDay} language={language}
+                        openAgenda={openAgenda} discover={() => switchTab('discover')} />}
                       onSave={(value) => saveWorkspace(replaceLedger(workspace, value))}
-                      canUndo={Boolean(workspace.undo && Object.hasOwn(workspace.undo, activeLedger.id))}
+                      canUndo={hasUndo}
                       onUndo={() => saveWorkspace(undoLedger(workspace, activeLedger.id))}
                       onSwitch={() => { void saveWorkspace({ ...workspace, active: null }); }}
                       onDelete={() => { void saveWorkspace(removeLedger(workspace, activeLedger.id)); }} />
@@ -460,10 +476,13 @@ export default function App() {
                         if (ok) setTab('today');
                         return ok;
                       })} />}
+                  {!activeLedger && tab === 'today' && <View style={styles.entryList}>
+                    <Action label={agendaWord(language, 'firstStart')} secondary onPress={() => switchTab('discover')} />
+                  </View>}
                   {tab === 'settings' && <LanguageSettings prefs={prefs} save={save} disabled={saving} />}
                 </>}
               </ScrollView>
-              <TabBar tab={tab} language={language} setTab={setTab} />
+              <TabBar tab={tab} language={language} setTab={switchTab} />
               {demo && expenseOpen && <ExpenseSheet prefs={prefs} entries={entries} save={save} saving={saving} saveError={saveError}
                 close={() => setExpenseOpen(false)} />}
             </>

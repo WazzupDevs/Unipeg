@@ -1,5 +1,5 @@
 import {
-  currencies, includesOccurrence, kinds, maximumAmount, maximumPlans, maximumRules, occurrenceFor, parseDay, repeats, spendingCategories,
+  currencies, includesOccurrence, kinds, maximumAmount, maximumPlans, maximumRules, occurrenceFor, parseDay, repeats, spendingCategories, validVisitPlan,
   type Day, type Ledger, type OccurrenceChange, type PlanOverride, type Rule, type Terms,
 } from './ledger.ts';
 
@@ -86,6 +86,8 @@ function rule(value: unknown, asOf: Day): value is Rule {
       !(value.until === null || (day(value.date) && day(value.until) && value.until >= value.date)) ||
       !Array.isArray(value.amendments) || !terms(value)) return false;
   const candidate = value as Rule;
+  if (candidate.visit !== undefined && (candidate.repeat !== 'once' || !candidate.date || candidate.kind !== 'flexible' ||
+      !validVisitPlan(candidate.visit, candidate.amount) || candidate.visit.day < asOf)) return false;
   if (candidate.stopFrom !== null && (!day(candidate.stopFrom) || candidate.repeat === 'once' ||
     !includesOccurrence(candidate, candidate.stopFrom))) return false;
   let previous = '';
@@ -128,6 +130,12 @@ function ledger(value: unknown): value is Ledger {
     const [ruleId, slot, extra] = key.split('@');
     const parent = rules.get(ruleId);
     if (!parent || !slot || extra !== undefined || !validChange(change)) return false;
+    if (parent.visit && record(change)) {
+      const planned = change.status === 'planned' ? change : change.previous;
+      if (planned !== undefined && !(record(planned) && day(planned.date) &&
+            record(planned.terms) && planned.terms.kind === 'flexible' && planned.terms.amount !== null)) return false;
+      if (change.status === 'posted' && !(record(change.terms) && change.terms.kind === 'flexible')) return false;
+    }
     if (slot === 'unscheduled' ? !includesOccurrence(parent, null) : !day(slot) || !includesOccurrence(parent, slot)) return false;
   }
   const { savings, card, trial } = value;
@@ -140,12 +148,20 @@ function ledger(value: unknown): value is Ledger {
   if (value.cardPurchases !== undefined) {
     if (!Array.isArray(value.cardPurchases)) return false;
     const purchases = new Set<string>();
+    const paidVisits = new Set<string>();
     for (const purchase of value.cardPurchases) {
       if (!record(purchase) || !id(purchase.id) || purchases.has(purchase.id) || !name(purchase.name) || !day(purchase.date) ||
           purchase.date < asOf || !integer(purchase.amount, 1, maximumAmount) || typeof purchase.statement !== 'string' ||
           (purchase.category !== undefined && !spendingCategories.some((category) => category === purchase.category))) return false;
       const statement = occurrenceFor(value as Ledger, purchase.statement);
       if (!statement || statement.status === 'skipped' || statement.terms.kind !== 'debt') return false;
+      if (purchase.visitRuleId !== undefined) {
+        if (!id(purchase.visitRuleId) || paidVisits.has(purchase.visitRuleId)) return false;
+        const agendaRule = rules.get(purchase.visitRuleId);
+        if (!agendaRule?.visit || !agendaRule.date ||
+            occurrenceFor(value as Ledger, `${agendaRule.id}@${agendaRule.date}`)?.status !== 'skipped') return false;
+        paidVisits.add(purchase.visitRuleId);
+      }
       purchases.add(purchase.id);
     }
   }

@@ -3,7 +3,7 @@ import { Text, View } from 'react-native';
 import { type Language } from './budget';
 import {
   analyze, horizon, isCredit, kinds, occurrenceId, remainingCard, repeats, scenarioRisk, yearEnd,
-  type Day, type Kind, type Ledger, type Occurrence, type Repeat, type Rule, type SpendingCategory, type Terms, type Trial,
+  type Currency, type Day, type Kind, type Ledger, type Occurrence, type Repeat, type Rule, type SpendingCategory, type Terms, type Trial,
 } from './ledger';
 import { linkedStatement } from './cardAndWeekly';
 import { changeOccurrence, previousPlan } from './ledgerState';
@@ -18,13 +18,13 @@ export function makeId() {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 }
 
-function fields(terms: Terms | undefined, language: Language): Values {
-  return { name: terms?.name ?? '', kind: terms?.kind ?? 'income', amount: amountInput(terms?.amount, language),
+function fields(terms: Terms | undefined, language: Language, currency: Currency): Values {
+  return { name: terms?.name ?? '', kind: terms?.kind ?? 'income', amount: amountInput(terms?.amount, language, currency),
     order: terms?.order ? String(terms.order) : '', assumed: terms?.assumed ?? true, category: terms?.category };
 }
 
-function readTerms(values: Values): Terms | null {
-  const amount = optionalMoney(values.amount);
+function readTerms(values: Values, currency: Currency): Terms | null {
+  const amount = optionalMoney(values.amount, false, currency);
   const order = values.order === '' ? null : /^[1-9]\d?$/.test(values.order) ? Number(values.order) : undefined;
   if (!values.name.trim() || amount === undefined || order === undefined) return null;
   const category = values.kind === 'essential' || values.kind === 'flexible' ? values.category : undefined;
@@ -54,14 +54,14 @@ function TermFields({ language, values, change, actual = false, lockedKind = fal
 
 export function LedgerSettings({ ledger, language, current, busy, save, cancel }: Props & { ledger: Ledger }) {
   const [values, setValues] = useState({
-    name: ledger.name, opening: amountInput(ledger.opening, language), shortEnd: ledger.shortEnd ?? '',
-    termEnd: ledger.termEnd ?? '', savings: amountInput(ledger.savings?.amount, language), goalEnd: ledger.savings?.until ?? '',
-    risk: amountInput(ledger.riskLimit, language), limit: amountInput(ledger.card?.limit, language), used: amountInput(ledger.card?.used, language),
+    name: ledger.name, opening: amountInput(ledger.opening, language, ledger.currency), shortEnd: ledger.shortEnd ?? '',
+    termEnd: ledger.termEnd ?? '', savings: amountInput(ledger.savings?.amount, language, ledger.currency), goalEnd: ledger.savings?.until ?? '',
+    risk: amountInput(ledger.riskLimit, language, ledger.currency), limit: amountInput(ledger.card?.limit, language, ledger.currency), used: amountInput(ledger.card?.used, language, ledger.currency),
   });
   const w = (key: Parameters<typeof word>[1]) => word(language, key);
-  const opening = optionalMoney(values.opening, true), shortEnd = optionalDate(values.shortEnd), termEnd = optionalDate(values.termEnd);
-  const goal = optionalMoney(values.savings), goalEnd = optionalDate(values.goalEnd), riskLimit = optionalMoney(values.risk);
-  const limit = optionalMoney(values.limit), used = optionalMoney(values.used);
+  const opening = optionalMoney(values.opening, true, ledger.currency), shortEnd = optionalDate(values.shortEnd), termEnd = optionalDate(values.termEnd);
+  const goal = optionalMoney(values.savings, false, ledger.currency), goalEnd = optionalDate(values.goalEnd), riskLimit = optionalMoney(values.risk, false, ledger.currency);
+  const limit = optionalMoney(values.limit, false, ledger.currency), used = optionalMoney(values.used, false, ledger.currency);
   const validHorizon = (end: Day | null | undefined) => end === null || (end !== undefined && end >= ledger.asOf && end <= yearEnd(current));
   const valid = values.name.trim() && opening !== undefined && shortEnd !== undefined && termEnd !== undefined &&
     validHorizon(shortEnd) && validHorizon(termEnd) && riskLimit !== undefined && goal !== undefined &&
@@ -95,13 +95,13 @@ export function LedgerSettings({ ledger, language, current, busy, save, cancel }
 }
 
 export function RuleForm({ ledger, language, current, busy, save, cancel }: Props & { ledger: Ledger }) {
-  const [values, setValues] = useState(() => fields(undefined, language));
+  const [values, setValues] = useState(() => fields(undefined, language, ledger.currency));
   const [when, setWhen] = useState<string>(current);
   const [repeat, setRepeat] = useState<Repeat>('once');
   const [until, setUntil] = useState('');
   const first = optionalDate(when);
   const last = repeat === 'once' ? null : optionalDate(until);
-  const terms = readTerms(values);
+  const terms = readTerms(values, ledger.currency);
   const valid = terms && first !== undefined && (first === null ? repeat === 'once' : first >= ledger.asOf) &&
     last !== undefined && (!last || (first !== null && last >= first));
   return <View style={formStyles.case}>
@@ -117,7 +117,7 @@ export function RuleForm({ ledger, language, current, busy, save, cancel }: Prop
 }
 
 export function OccurrenceForm({ ledger, item, language, current, busy, save, cancel }: Props & { ledger: Ledger; item: Occurrence }) {
-  const [values, setValues] = useState(() => fields(item.terms, language));
+  const [values, setValues] = useState(() => fields(item.terms, language, ledger.currency));
   const [when, setWhen] = useState<string>(item.date ?? '');
   const [status, setStatus] = useState<'planned' | 'posted'>(item.status === 'posted' ? 'posted' : 'planned');
   const [included, setIncluded] = useState<'yes' | 'no' | null>(item.status === 'posted' ? item.included ? 'yes' : 'no' : null);
@@ -126,13 +126,14 @@ export function OccurrenceForm({ ledger, item, language, current, busy, save, ca
   const original = item.original;
   const series = ledger.rules.find((rule) => rule.id === item.ruleId);
   const linked = linkedStatement(ledger, item.id);
+  const cardVisit = ledger.cardPurchases?.some((purchase) => purchase.visitRuleId === item.ruleId);
   const protectedSeries = ledger.cardPurchases?.some((purchase) => purchase.statement.startsWith(item.ruleId + '@'));
   const w = (key: Parameters<typeof word>[1]) => word(language, key);
   const timestamp = optionalDate(when);
-  const terms = readTerms(values);
+  const terms = readTerms(values, ledger.currency);
   const partial = linked && item.status === 'planned' && status === 'posted' && terms?.amount != null &&
     terms.amount < (item.terms.amount ?? 0);
-  const valid = terms && timestamp !== undefined && !partial && (!linked || terms.amount !== null) && (status === 'planned' ||
+  const valid = terms && timestamp !== undefined && !partial && ((!linked && !item.visit) || terms.amount !== null) && (!item.visit || Boolean(timestamp)) && (status === 'planned' ||
     (timestamp && timestamp <= current && included !== null && terms.amount !== null));
   const canEditSeries = series && !protectedSeries && series.repeat !== 'once' && original && item.status === 'planned' &&
     status === 'planned' && timestamp === item.date && terms;
@@ -141,12 +142,12 @@ export function OccurrenceForm({ ledger, item, language, current, busy, save, ca
     {item.status === 'skipped'
       ? <>
         <Text style={formStyles.detail}>{item.terms.name} · {w('skipped')}</Text>
-        <Action label={w('restore')} disabled={busy} onPress={() => save(changeOccurrence(ledger, item.id, previous))} />
+        {!cardVisit && <Action label={w('restore')} disabled={busy} onPress={() => save(changeOccurrence(ledger, item.id, previous))} />}
         <Action label={t(language, 'cancel')} disabled={busy} onPress={cancel} secondary />
       </>
       : <>
         <Choices label={w('status')} options={[[ 'planned', w('planned') ], [ 'posted', w('posted') ]]} value={status} onChange={setStatus} />
-        <TermFields language={language} values={values} change={setValues} actual={status === 'posted'} lockedKind={linked} />
+        <TermFields language={language} values={values} change={setValues} actual={status === 'posted'} lockedKind={linked || Boolean(item.visit)} />
         {linked && <Text style={formStyles.hint}>{w('linkedCardStatement')}</Text>}
         {partial && <Text style={formStyles.warning}>{w('cardPartial')}</Text>}
         <Field label={status === 'posted' ? w('date') : w('optionalDate')} value={when} change={setWhen} type="date" placeholder={w('dateHint')} />
@@ -182,12 +183,12 @@ export function PostedForm({ ledger, item, credit, language, current, busy, save
   ledger: Ledger; item: Occurrence | null; credit: boolean;
 }) {
   const [name, setName] = useState(item?.terms.name ?? '');
-  const [value, setValue] = useState(() => amountInput(item?.terms.amount, language));
+  const [value, setValue] = useState(() => amountInput(item?.terms.amount, language, ledger.currency));
   const [timestamp, setTimestamp] = useState<string>(current);
   const [included, setIncluded] = useState<'yes' | 'no' | null>(null);
   const [category, setCategory] = useState(item?.terms.category);
   const w = (key: Parameters<typeof word>[1]) => word(language, key);
-  const amount = optionalMoney(value), postedDate = optionalDate(timestamp);
+  const amount = optionalMoney(value, false, ledger.currency), postedDate = optionalDate(timestamp);
   const partial = item && linkedStatement(ledger, item.id) && amount != null && amount < (item.terms.amount ?? 0);
   const valid = Boolean((item || name.trim()) && amount != null && postedDate && postedDate <= current && included !== null && !partial);
   return <View style={formStyles.case}>
@@ -234,11 +235,11 @@ export function TrialRisk({ ledger, baseline, result, language }: {
 }
 
 export function TrialForm({ ledger, language, current, busy, save, cancel, useExpected }: Props & { ledger: Ledger; useExpected: boolean }) {
-  const [amount, setAmount] = useState(() => amountInput(ledger.trial?.amount, language));
+  const [amount, setAmount] = useState(() => amountInput(ledger.trial?.amount, language, ledger.currency));
   const [method, setMethod] = useState<Trial['method']>(ledger.trial?.method ?? 'cash');
   const [due, setDue] = useState(ledger.trial?.due && ledger.trial.due >= current ? ledger.trial.due : '');
   const w = (key: Parameters<typeof word>[1]) => word(language, key);
-  const value = optionalMoney(amount);
+  const value = optionalMoney(amount, false, ledger.currency);
   const validDue = method === 'cash' ? null : optionalDate(due);
   const trial: Trial | null = value && (method === 'cash' || (validDue && validDue >= current && validDue <= yearEnd(current)))
     ? { amount: value, day: current, method, due: validDue ?? null } : null;

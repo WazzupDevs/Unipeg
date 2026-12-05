@@ -1,5 +1,11 @@
 # Değişiklik kaydı
 
+## 2026-12-05 — 0.8.0 bütünleşik günlük kullanım
+
+- Bugün’de yedi günlük etkinlikler, Keşfet’te harcama payına uygun giriş filtresi ve Plan’da Takvim. Ziyaret günü ile ödeme günü ayrı.
+- Ziyaret için nakit/kart kaydı, ücretsiz plan, iptal ve yeniden açma, katılım işareti, geçmişten tekrar plan ve yer/tarih ile davet önizlemesi.
+- 52 para birimi için arama ve yerel tamsayı ölçeği. 0.7 defterleri korunur.
+
 ## 2026-12-05 — 0.7.0 kampüs ve Keşfet
 
 - Kampüs seçimi, kişisel üniversite ve kampüs kaydı, ad/kategori araması, ücretsiz giriş filtresi, kişisel yer ve tarihli etkinlik, favoriler.

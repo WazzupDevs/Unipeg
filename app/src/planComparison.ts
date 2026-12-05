@@ -1,12 +1,12 @@
 import {
-  addDays, analyze, horizon, maximumAmount, maximumRules, newLedger, occurrenceId, occurrences, parseDay, scenarioRisk, yearEnd,
-  type Analysis, type Day, type Ledger, type Occurrence, type Rule, type SpendingCategory,
+  addDays, analyze, horizon, maximumAmount, maximumRules, newLedger, occurrenceId, occurrences, parseDay, scenarioRisk, validVisitPlan, yearEnd,
+  type Analysis, type Day, type Ledger, type Occurrence, type Rule, type SpendingCategory, type VisitPlan,
 } from './ledger.ts';
 import { changeOccurrence } from './ledgerState.ts';
 
 export type PlanEdit =
   | { kind: 'existing'; id: string; date: Day; amount: number | null }
-  | { kind: 'event'; id: string; name: string; date: Day; amount: number; category?: SpendingCategory };
+  | { kind: 'event'; id: string; name: string; date: Day; amount: number; category?: SpendingCategory; visit?: VisitPlan };
 
 function plannedRule(id: string, name: string, date: Day, amount: number, kind: Rule['kind']): Rule {
   return { id, name, date, amount, kind, assumed: kind === 'income', order: null,
@@ -15,7 +15,7 @@ function plannedRule(id: string, name: string, date: Day, amount: number, kind: 
 
 export function availablePlanEntries(ledger: Ledger, current: Day): Occurrence[] {
   const limit = yearEnd(current);
-  return occurrences(ledger, limit).filter((item) => item.status === 'planned' && (!item.date || item.date <= limit));
+  return occurrences(ledger, limit).filter((item) => item.status === 'planned' && !item.visit?.canceledOn && (!item.date || item.date <= limit));
 }
 
 export function availableSpending(result: Analysis): number | null {
@@ -32,7 +32,7 @@ export function comparePlan(ledger: Ledger, current: Day, edit: PlanEdit, deferr
   let item: Occurrence | undefined;
   if (edit.kind === 'existing') {
     item = availablePlanEntries(ledger, current).find((entry) => entry.id === edit.id);
-    if (!item || (item.date === edit.date && item.terms.amount === edit.amount)) return null;
+    if (!item || (item.visit && edit.amount === null) || (item.date === edit.date && item.terms.amount === edit.amount)) return null;
     changed = changeOccurrence(ledger, edit.id, {
       status: 'planned',
       date: edit.date,
@@ -40,10 +40,13 @@ export function comparePlan(ledger: Ledger, current: Day, edit: PlanEdit, deferr
     });
   } else {
     const name = edit.name.trim();
-    if (!name || name.length > 80 || edit.amount <= 0 || ledger.rules.length >= maximumRules ||
+    const visit = edit.visit;
+    if (!name || name.length > 80 || (!visit && edit.amount === 0) || ledger.rules.length >= maximumRules ||
+        (visit && (!validVisitPlan(visit, edit.amount) || visit.day < current || visit.day > upper)) ||
       !/^[a-zA-Z0-9_-]{1,50}$/.test(edit.id) || ledger.rules.some((rule) => rule.id === edit.id)) return null;
     const rule = plannedRule(edit.id, name, edit.date, edit.amount, 'flexible');
     if (edit.category) rule.category = edit.category;
+    if (visit) rule.visit = visit;
     changed = { ...ledger, rules: [...ledger.rules, rule] };
   }
 
@@ -56,7 +59,7 @@ export function comparePlan(ledger: Ledger, current: Day, edit: PlanEdit, deferr
   const after = analyze(changed, current, through, options);
   const deferredDate = parseDay(addDays(through, 1));
   const editedId = edit.kind === 'event' ? occurrenceId(edit.id, edit.date) : edit.id;
-  const eligible = deferredDate ? after.entries.filter((entry) => entry.status === 'planned' && entry.terms.kind === 'flexible' &&
+  const eligible = deferredDate ? after.entries.filter((entry) => entry.status === 'planned' && !entry.visit?.canceledOn && entry.terms.kind === 'flexible' &&
     entry.id !== editedId && entry.date && entry.date >= current && entry.date <= through && (entry.terms.amount ?? 0) > 0) : [];
   const selected = eligible.find((entry) => entry.id === deferredId) ?? null;
   const deferredPlan = selected && deferredDate ? changeOccurrence(changed, selected.id, {

@@ -1,8 +1,12 @@
 import type { Currency } from './ledger';
 import type { Language } from './budget';
-import { figure } from './text';
+import { moneyNumber } from './money';
 
 const copy = {
+  moreCurrencies: ['Diğer para birimleri', 'More currencies', 'Weitere Währungen'],
+  currencySearch: ['Para birimi adı veya kodu', 'Currency name or code', 'Name oder Code der Währung'],
+  moneyInvalid: ['Bu para birimine uygun bir tutar gir.', 'Enter an amount valid for this currency.', 'Gib einen für diese Währung gültigen Betrag ein.'],
+  currencyEmpty: ['Bu aramaya uyan para birimi yok.', 'No currencies match your search.', 'Keine passenden Währungen gefunden.'],
   start: ['Bir bütçe planı oluştur', 'Create a budget plan', 'Budgetplan erstellen'],
   next: ['Devam', 'Continue', 'Weiter'],
   previous: ['Geri', 'Back', 'Zurück'],
@@ -229,5 +233,5 @@ export function word(language: Language, key: keyof typeof copy): string {
 export function ledgerMoney(language: Language, amount: number | null, currency: Currency): string {
   if (amount === null) return word(language, 'unknown');
   const unit = currency === 'TRY' && language === 'tr' ? 'TL' : currency;
-  return `${figure(language, amount)} ${unit}`;
+  return `${moneyNumber(language, amount, currency)} ${unit}`;
 }

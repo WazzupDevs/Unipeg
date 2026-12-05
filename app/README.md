@@ -1,6 +1,6 @@
 # UniPeg cihaz prototipi
 
-UniPeg çevrimdışı bir kişisel bütçe defteri açar. 0.7.0, kişisel bütçeyi kampüs çevresindeki yer ve etkinlik planlarına bağlar. 0.1.0'daki 1 Ocak–31 Mart 2027 tarihli sentetik defter **Örnek defteri aç** yolundan denenebilir. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
+UniPeg çevrimdışı bir kişisel bütçe defteri açar. 0.8.0, Bugün, Keşfet, Takvim ve bütçe defterini tek yerel kullanım akışında birleştirir. 0.1.0'daki 1 Ocak–31 Mart 2027 tarihli sentetik defter **Örnek defteri aç** yolundan denenebilir. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
 
 ## Çalıştırma
 
@@ -20,6 +20,15 @@ npm run android:verify
 - iOS kaynakları aynı ekran ve hesap kodunu kullanır. Mac üzerinde `npm run ios` ile yüklenebilir cihaz/simülatör derlemesi denenir.
 
 Android yapılandırmasında ağ ve harici dosya izinleri kaldırılır. 0.1.0 tercihi ve örnek senaryo korunur. 0.2.0 defterleri tek doğrulanmış işlemle ayrı SQLite tablosuna yazılır. Hesaplama ve kayıt çevrimdışı yürür. Gerçek cihaz performansı, işletim sistemi yedeği ve geri yükleme davranışı ayrı [cihaz kabul planında](../docs/testing/FIRST_DEVICE_ACCEPTANCE.md) doğrulanır.
+
+## 0.8.0 Bugün, Keşfet, Takvim ve defter akışı
+
+1. Bugün’deki önümüzdeki yedi gün görünümünden Takvim’e geç veya Keşfet’te yer bul. Ücretsiz veya ücretli ziyaretin günü, gerekiyorsa ödeme gününden ayrı seçilir.
+2. Takvimde yer ve tarih bilgisiyle önizlemeli davet hazırla. Kartla veya nakitle ödeme yaptığında var olan planı eşle. Kart kaydı planlı nakit kalemini aynı işlemle kapatır. Geri alma iki değişikliği birlikte geri çevirir.
+3. Ziyaret günü katılımı ayrıca işaretle. İptal edilmiş veya tamamlanmış ziyareti Geçmiş’te bul. Tamamlanmış yeri yeniden bütçende dene.
+4. Defter ayarında yaygın para birimlerini seç veya ad/kodla 52 birim arasından ara. Eski defterler aynı para biriminde açılır ve 0/2/3 basamaklı tutarlar tamsayıyla hesaplanır.
+
+[Ürün tasarımı](../docs/design/PRODUCT_EXPERIENCE.md) günlük akışın, kampüs verisinin ve ileri aşamaların sınırlarını içerir. 59 otomatik test, TypeScript, 0.7 defter ve favori geçişi, plan döngüsü ve eski kart akışı geçti. Android ARM64 paket denetimi ve iOS Hermes paketleme tamamlandı. Uçtan uca senaryo için `python scripts/verify-campus.py <0.7-web> <0.8-web> --lifecycle`.
 
 ## 0.7.0 kampüs ve Keşfet
 

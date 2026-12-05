@@ -5,9 +5,10 @@ import {
   campusLocation, directoryCampuses, directoryPlaces, matchesSearch, maxPersonalCampuses, maxPersonalPlaces, placeKinds, visitTotal,
   type Campus, type CampusState, type PersonalPlace, type Place, type PlaceKind,
 } from './campus';
+import { agendaWord } from './agendaText';
 import { campusWord } from './campusText';
-import { currencies, forecastDay, maximumRules, yearEnd, type Currency, type Day, type Ledger } from './ledger';
-import { Action, Choices, Field, FormActions, amountInput, formStyles, optionalDate, optionalMoney } from './ledgerControls';
+import { analyze, forecastDay, horizon, maximumRules, yearEnd, type Currency, type Day, type Ledger } from './ledger';
+import { Action, Choices, CurrencyChoice, Field, FormActions, amountInput, formStyles, optionalDate, optionalMoney } from './ledgerControls';
 import { makeId } from './ledgerForms';
 import { ledgerMoney, word } from './ledgerText';
 import { availableSpending, comparePlan } from './planComparison';
@@ -15,7 +16,7 @@ import { date, t } from './text';
 
 type Props = { language: Language; busy: boolean };
 type Panel = { kind: 'campus' } | { kind: 'edit'; place?: PersonalPlace } | { kind: 'visit'; place: Place };
-type Filter = 'allPlaces' | 'free' | PlaceKind;
+type Filter = 'allPlaces' | 'free' | 'withinRoom' | PlaceKind;
 
 function CampusPicker({ state, language, busy, onPick, close }: Props & {
   state: CampusState; onPick: (campus: Campus | null) => Promise<boolean>; close: () => void;
@@ -67,12 +68,12 @@ function PlaceEditor({ language, busy, existing, campusId, current, defaultCurre
   const [area, setArea] = useState(existing?.area ?? '');
   const [kind, setKind] = useState<PlaceKind>(existing?.kind ?? 'cafe');
   const [day, setDay] = useState<string>(existing?.day ?? '');
-  const [price, setPrice] = useState(() => amountInput(existing?.price, language));
+  const [price, setPrice] = useState(() => amountInput(existing?.price, language, existing?.currency ?? defaultCurrency));
   const [currency, setCurrency] = useState(existing?.currency ?? defaultCurrency);
   const [condition, setCondition] = useState(existing?.condition ?? '');
   const [deleting, setDeleting] = useState(false);
   const w = (key: Parameters<typeof campusWord>[1]) => campusWord(language, key);
-  const value = optionalMoney(price);
+  const value = optionalMoney(price, false, currency);
   const when = kind === 'event' ? optionalDate(day) : null;
   const observedOn = value == null ? null :
     existing && existing.price === value && existing.currency === currency && existing.condition === condition.trim()
@@ -83,7 +84,7 @@ function PlaceEditor({ language, busy, existing, campusId, current, defaultCurre
     <Choices label={w('category')} options={placeKinds.map((item) => [item, w(item)] as const)} value={kind} onChange={setKind} />
     <Field label={w('area')} value={area} change={setArea} />
     {kind === 'event' && <Field label={w('day')} value={day} change={setDay} type="date" placeholder={word(language, 'dateHint')} />}
-    <Choices label={t(language, 'currency')} options={currencies.map((item) => [item, item] as const)} value={currency} onChange={(next) => {
+    <CurrencyChoice language={language} value={currency} change={(next) => {
       if (next !== currency) { setCurrency(next); setPrice(''); }
     }} />
     <Field label={w('price')} value={price} change={setPrice} type="money" />
@@ -104,31 +105,38 @@ function PlaceEditor({ language, busy, existing, campusId, current, defaultCurre
 
 function PlaceVisit({ place, similar, language, busy, ledger, current, openLedger, apply, onVisit, close }: Props & {
   place: Place; similar: Place[]; ledger: Ledger | undefined; current: Day; openLedger: () => void;
-  apply: (next: Ledger) => Promise<boolean>; onVisit: (place: Place) => void; close: () => void;
+  apply: (next: Ledger, visitId: string) => Promise<boolean>; onVisit: (place: Place) => void; close: () => void;
 }) {
   const currency = ledger?.currency ?? place.currency;
   const different = currency !== place.currency && place.price !== null;
   const [id] = useState(makeId);
-  const [price, setPrice] = useState(() => amountInput(different ? null : place.price, language));
+  const [price, setPrice] = useState(() => amountInput(different ? null : place.price, language, currency));
   const [transport, setTransport] = useState('');
   const [extras, setExtras] = useState('');
-  const [day, setDay] = useState<string>(place.day && place.day >= current ? place.day : current);
+  const [visitDay, setVisitDay] = useState<string>(place.day && place.day >= current ? place.day : current);
+  const [paymentDay, setPaymentDay] = useState<string | undefined>();
   const [expected, setExpected] = useState(true);
   const w = (key: Parameters<typeof campusWord>[1]) => campusWord(language, key);
   const show = (amount: number | null) => ledgerMoney(language, amount, currency);
-  const costs = [optionalMoney(price), optionalMoney(transport), optionalMoney(extras)] as const;
+  const costs = [optionalMoney(price, false, currency), optionalMoney(transport, false, currency), optionalMoney(extras, false, currency)] as const;
   const total = visitTotal(...costs);
-  const when = optionalDate(day);
-  const validWhen = when && when >= current && when <= yearEnd(current);
+  const outingDay = optionalDate(visitDay);
+  const when = optionalDate(total === 0 ? visitDay : paymentDay ?? visitDay);
+  const upper = yearEnd(current);
+  const validWhen = when && when >= current && when <= upper;
+  const validOuting = outingDay && outingDay >= current && outingDay <= upper;
   const alternatives = similar.map((item) => ({
     item,
-    estimate: item.currency === currency && (!item.day || item.day === (place.day ?? when))
+    estimate: item.currency === currency && (!item.day || item.day === outingDay)
       ? visitTotal(item.price, costs[1], costs[2]) : null,
   })).sort((left, right) =>
     (left.estimate ?? Number.MAX_SAFE_INTEGER) - (right.estimate ?? Number.MAX_SAFE_INTEGER)).slice(0, 3);
-  const result = useMemo(() => ledger && total && validWhen && when ? comparePlan(ledger, current,
-    { kind: 'event', id, name: place.title, date: when, amount: total, category: visitCategory(place.kind) }, null, expected) : null,
-  [ledger, total, validWhen, when, current, id, place.title, place.kind, expected]);
+  const [entryFee, fare, extra] = costs;
+  const result = useMemo(() => ledger && total !== null && validWhen && validOuting && when && outingDay ? comparePlan(ledger, current,
+    { kind: 'event', id, name: place.title, date: when, amount: total, category: visitCategory(place.kind),
+      visit: { placeId: place.id, day: outingDay, area: place.area, entry: entryFee ?? 0, transport: fare ?? 0, extras: extra ?? 0 } },
+    null, expected) : null,
+  [ledger, total, validWhen, validOuting, when, outingDay, current, id, place, entryFee, fare, extra, expected]);
 
   return <>
     <View style={formStyles.case}>
@@ -140,15 +148,16 @@ function PlaceVisit({ place, similar, language, busy, ledger, current, openLedge
       <Field label={`${w('visitPrice')} · ${currency}`} value={price} change={setPrice} type="money" />
       <Field label={w('visitTransport')} value={transport} change={setTransport} type="money" />
       <Field label={w('visitExtras')} value={extras} change={setExtras} type="money" />
-      {ledger && <Field label={w('visitDay')} value={day} change={setDay} type="date" placeholder={word(language, 'dateHint')} />}
-      {ledger && !validWhen && <Text style={formStyles.warning}>{w('dateRange')}</Text>}
+      {ledger && <Field label={agendaWord(language, 'planDay')} value={visitDay} change={setVisitDay} type="date" placeholder={word(language, 'dateHint')} />}
+      {ledger && total !== 0 && <Field label={w('visitDay')} value={paymentDay ?? visitDay} change={setPaymentDay} type="date" placeholder={word(language, 'dateHint')} />}
+      {ledger && (!validWhen || !validOuting) && <Text style={formStyles.warning}>{w('dateRange')}</Text>}
       {ledger && ledger.rules.length >= maximumRules && <Text style={formStyles.warning}>{word(language, 'eventLimit')}</Text>}
     </View>
     <View style={[formStyles.case, formStyles.hero]} accessibilityLiveRegion="polite">
       <Text style={[formStyles.title, formStyles.heroTitle]}>{w('total')}</Text>
       <Text style={[formStyles.amount, formStyles.heroAmount]}>{show(total)}</Text>
       {total === null && <Text style={[formStyles.hint, formStyles.heroDetail]}>
-        {costs[0] === null ? w('totalHint') : t(language, 'invalid')}
+        {costs[0] === null ? w('totalHint') : word(language, 'moneyInvalid')}
       </Text>}
       {total === 0 && <Text style={[formStyles.hint, formStyles.heroDetail]}>{w('unchanged')}</Text>}
     </View>
@@ -156,7 +165,10 @@ function PlaceVisit({ place, similar, language, busy, ledger, current, openLedge
       <Text style={formStyles.hint}>{w('needLedger')}</Text>
       <Action label={w('openLedger')} onPress={openLedger} secondary />
     </View>}
-    {result && <View style={formStyles.case}>
+    {result && total === 0 && <View style={formStyles.wrap}>
+      <Action label={agendaWord(language, 'freeSave')} disabled={busy} onPress={() => { void apply(result.ledger, id); }} />
+    </View>}
+    {result && total !== 0 && <View style={formStyles.case}>
       <Text style={formStyles.hint}>{word(language, 'compareWindow')} · {date(language, result.through, 'full')}</Text>
       <Text style={formStyles.title}>{word(language, 'todayRoom')} · {show(availableSpending(result.before))} → {show(availableSpending(result.after))}</Text>
       <Text style={formStyles.hint}>{word(language, result.before.expected > 0 || result.after.expected > 0 ? 'projected' : 'projections')}</Text>
@@ -171,7 +183,7 @@ function PlaceVisit({ place, similar, language, busy, ledger, current, openLedge
         {word(language, 'peak')} · {date(language, result.after.largest.day)} · {show(result.after.largest.amount)}
       </Text>}
       <Text style={formStyles.hint}>{w('addAsPlanned')}</Text>
-      <Action label={w('addToPlan')} disabled={busy} onPress={() => { void apply(result.ledger); }} />
+      <Action label={w('addToPlan')} disabled={busy} onPress={() => { void apply(result.ledger, id); }} />
     </View>}
     {alternatives.length > 0 && <View style={formStyles.case}>
       <Text style={formStyles.title}>{w('otherPlaces')}</Text>
@@ -190,11 +202,14 @@ function visitCategory(kind: PlaceKind) {
   return kind === 'dining' || kind === 'cafe' || kind === 'market' ? 'food' : 'social';
 }
 
-export function CampusDiscover({ state, language, busy, ledger, calendarDay, scrollTop, save, apply, openLedger }: Props & {
-  state: CampusState; ledger: Ledger | undefined; calendarDay: Day; scrollTop: () => void;
-  save: (next: CampusState) => Promise<boolean>; apply: (next: Ledger) => Promise<boolean>; openLedger: () => void;
+export function CampusDiscover({ state, language, busy, ledger, calendarDay, scrollTop, save, apply, openLedger, initialPlace }: Props & {
+  state: CampusState; ledger: Ledger | undefined; calendarDay: Day; scrollTop: () => void; initialPlace?: string;
+  save: (next: CampusState) => Promise<boolean>; apply: (next: Ledger, visitId: string) => Promise<boolean>; openLedger: () => void;
 }) {
-  const [panel, setPanel] = useState<Panel | null>(null);
+  const [panel, setPanel] = useState<Panel | null>(() => {
+    const place = [...directoryPlaces, ...state.places].find((item) => item.id === initialPlace);
+    return place ? { kind: 'visit', place } : null;
+  });
   const [favorites, setFavorites] = useState(false);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('allPlaces');
@@ -204,10 +219,23 @@ export function CampusDiscover({ state, language, busy, ledger, calendarDay, scr
   const allCampuses = [...directoryCampuses, ...state.campuses];
   const campus = allCampuses.find((item) => item.id === state.selected);
   const places: Place[] = [...directoryPlaces, ...state.places];
+  const room = useMemo(() => {
+    if (!ledger) return null;
+    const current = forecastDay(ledger, calendarDay);
+    const end = horizon(ledger, current, 'short');
+    return end ? availableSpending(analyze(ledger, current, end, { trial: null, useExpected: false })) : null;
+  }, [ledger, calendarDay]);
+  const filters: Filter[] = ['allPlaces', ...placeKinds, 'free'];
+  if (room !== null) filters.push('withinRoom');
+  const activeFilter = filters.includes(filter) ? filter : 'allPlaces';
   const relevant = places.filter((item) => favorites ? state.favorites.includes(item.id) :
     item.campusId === (campus?.id ?? null) && (!item.day || item.day >= calendarDay));
-  const visible = relevant.filter((item) => matchesSearch(query, item.title, item.area, w(item.kind)) &&
-    (filter === 'allPlaces' || (filter === 'free' ? item.price === 0 : filter === item.kind)))
+  const visible = relevant.filter((item) => {
+    if (!matchesSearch(query, item.title, item.area, w(item.kind))) return false;
+    if (activeFilter === 'free') return item.price === 0;
+    if (activeFilter === 'withinRoom') return item.currency === ledger?.currency && item.price !== null && room !== null && item.price <= room;
+    return activeFilter === 'allPlaces' || activeFilter === item.kind;
+  })
     .sort((left, right) => (left.day ?? '9999').localeCompare(right.day ?? '9999'));
   const full = state.places.length >= maxPersonalPlaces;
   const changePanel = (next: Panel | null) => { setPanel(next); setLinkError(false); scrollTop(); };
@@ -259,8 +287,9 @@ export function CampusDiscover({ state, language, busy, ledger, calendarDay, scr
         <Action label={w('favorites')} selected={favorites} secondary={!favorites} onPress={() => { setFavorites(true); setLimit(12); }} />
       </View>
       <Field label={w('findPlace')} value={query} change={(next) => { setQuery(next); setLimit(12); }} />
-      <Choices label={w('category')} options={(['allPlaces', ...placeKinds, 'free'] as const).map((item) => [item, w(item)] as const)}
-        value={filter} onChange={(next) => { setFilter(next); setLimit(12); }} />
+      <Choices label={w('category')} options={filters.map((item) => [item, w(item)] as const)}
+        value={activeFilter} onChange={(next) => { setFilter(next); setLimit(12); }} />
+      {activeFilter === 'withinRoom' && <Text style={formStyles.hint}>{w('roomHint')}</Text>}
       <View style={formStyles.wrap}>
         <Action label={w('addPlace')} disabled={busy || full} secondary onPress={() => changePanel({ kind: 'edit' })} />
       </View>

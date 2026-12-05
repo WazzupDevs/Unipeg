@@ -132,8 +132,14 @@ Proje sahibi yeni ürün işlerini, üniversiteleri ve çevresindeki mekânları
 
 Yedi kaynak bağlantısı S035 ve S072–S077'ye dayalı. Fiyat, seans, saat ve indirim doğrulaması kapsam dışı. Bilinmeyen dış fiyatın yerine öğrenci kendi tutarını girer. 50 otomatik test, TypeScript ve 0.6.0 defteriyle mobil önizleme geçti. Ziyaret toplamında 180 + 60 + 120 = 360 TL doğrulandı, karşılaştırma ve kaydetme farklı adımlar. Android ARM64 APK’nın sürümü ve 0.6.0 ile ortak imzası doğrulandı. Açık ürün işleri kapsamı genişletecek fiyat/süre doğrulaması, etkinlik ve fırsat planı, ek dil ve para birimi. Yeni commit mesajı `feat: connect campus discovery with the spending plan`.
 
+## 5 Aralık — 0.8.0 bütünleşik ürün
+
+Proje sahibi tek tek özellik yerine günlük kullanımın uçtan uca kurulmasını istedi. `prototype/integrated-app` tabanı `e4f73a7`. Bugün, Keşfet, Takvim ve bütçe birbirine bağlandı. Kayıtlı ziyaret ödeme ve katılımı ayrı izliyor. Kart işlemi planlı nakdi aynı kayıtta kapatır, gerçek nakit ödeme var olan kalemi işler. Ücretsiz plan, iptal/yeniden açma, tarihin değiştirilmesi, davet önizleme ve geçmişten tekrar plan var. 52 para biriminin alt birimi S078 ile kontrol edildi. 59 otomatik test, TypeScript, 0.7 defter ve yer kayıtlarıyla bütünleşik mobil akış, eski kart akışı, Android ARM64 paket denetimi ve iOS Hermes paketleme geçti. [Ürün tasarımı](../design/PRODUCT_EXPERIENCE.md) ve [çalıştırma](../../app/README.md#080-bugün-keşfet-takvim-ve-defter-akışı).
+
+Açık işler canlı katalog ve etkinlik dağıtımı, takipli öğrenci fiyatı/indirim, şifreli cihaz aktarımı, cihazda doğrulama ve iOS imzası. Yeni commit mesajı `feat: unify campus plans, payments and the student calendar`.
+
 ## Devam promptu
 
 ```text
-Unipeg projesinde prototype/seventh-build dalından devam et. AGENTS.md okuma sırasını izle. 0.7 Keşfet akışını temel al. Kampüs, kafe, eğlence, izinli öğrenci fiyatı ve süreli etkinlik kapsamasını kaynak siciliyle genişlet. Kişisel defter ve kampüs kataloğu ayrımını koru. Yeni ülke ve dil adımlarını örnek kampüsler ve boş katalog senaryolarıyla değerlendir. Canlı veri, servis, öğrenci dağıtımı ve ticari işlem ayrı kararlar. Durum, karar ve oturum devir kaydını güncelle.
+Unipeg projesinde prototype/integrated-app dalından devam et. AGENTS.md okuma sırasını izle. PRODUCT_EXPERIENCE.md ve 0.8 günlük kullanım döngüsünü kullan. Kampüs verisi ve süreli öğrenci fırsatının izin, tazelik, geri çekme ve fiyat girişi koşullarını bütünleşik akışta doğrula. Kişisel defteri çevrimdışı tut, canlı veri ve cihazlar arası aktarım kararlarını açık kaydet. Durum, karar ve oturum devir kaydını güncelle.
 ```

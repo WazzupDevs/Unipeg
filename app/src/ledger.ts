@@ -1,16 +1,16 @@
-export type Currency = 'TRY' | 'EUR' | 'USD';
+import { type Currency, maximumAmount } from './money.ts';
+
+export { currencies, maximumAmount, type Currency } from './money.ts';
 export type Day = `${number}-${number}-${number}`;
 export type Kind = 'income' | 'essential' | 'flexible' | 'debt' | 'refund';
 export type Repeat = 'once' | 'weekly' | 'monthly' | 'annual';
 export type Period = 'short' | 'month' | 'term' | 'year';
 
-export const currencies = ['TRY', 'EUR', 'USD'] as const;
 export const kinds = ['income', 'essential', 'flexible', 'debt', 'refund'] as const;
 export const repeats = ['once', 'weekly', 'monthly', 'annual'] as const;
 export const periods = ['short', 'month', 'term', 'year'] as const;
 export const spendingCategories = ['food', 'transport', 'social'] as const;
 export type SpendingCategory = typeof spendingCategories[number];
-export const maximumAmount = 99_999_999;
 export const maximumRules = 200;
 export const maximumPlans = 12;
 const millisecondsPerDay = 86_400_000;
@@ -24,6 +24,20 @@ export type Terms = {
   category?: SpendingCategory;
 };
 
+export type VisitPlan = { placeId: string; area: string; day: Day; entry: number; transport: number; extras: number; attendedOn?: Day; canceledOn?: Day };
+
+export function validVisitPlan(candidate: unknown, amount: number | null): candidate is VisitPlan {
+  if (typeof candidate !== 'object' || !candidate || Array.isArray(candidate)) return false;
+  const visit = candidate as Partial<VisitPlan>;
+  const costs = [visit.entry, visit.transport, visit.extras];
+  return typeof visit.placeId === 'string' && /^[a-zA-Z0-9_-]{1,50}$/.test(visit.placeId) &&
+    typeof visit.area === 'string' && visit.area.length <= 80 && typeof visit.day === 'string' && parseDay(visit.day) !== null &&
+    (visit.attendedOn === undefined || (typeof visit.attendedOn === 'string' && parseDay(visit.attendedOn) !== null && visit.attendedOn >= visit.day)) &&
+    (visit.canceledOn === undefined || (visit.attendedOn === undefined && typeof visit.canceledOn === 'string' && parseDay(visit.canceledOn) !== null)) &&
+    costs.every((cost) => typeof cost === 'number' && Number.isSafeInteger(cost) && cost >= 0 && cost <= maximumAmount) &&
+    costs.reduce<number>((sum, cost) => sum + (cost ?? 0), 0) === amount;
+}
+
 export type Amendment = { from: Day; terms: Terms };
 export type Rule = Terms & {
   id: string;
@@ -32,6 +46,7 @@ export type Rule = Terms & {
   until: Day | null;
   stopFrom: Day | null;
   amendments: Amendment[];
+  visit?: VisitPlan;
 };
 
 export type PlanOverride = { status: 'planned'; date: Day | null; terms: Terms };
@@ -48,10 +63,11 @@ export type Occurrence = {
   terms: Terms;
   status: OccurrenceChange['status'];
   included: boolean;
+  visit?: VisitPlan;
 };
 export type Savings = { amount: number; until: Day };
 export type Card = { limit: number; used: number };
-export type CardPurchase = { id: string; name: string; date: Day; amount: number; statement: string; category?: SpendingCategory };
+export type CardPurchase = { id: string; name: string; date: Day; amount: number; statement: string; category?: SpendingCategory; visitRuleId?: string };
 export type Trial = { amount: number; method: 'cash' | 'card'; due: Day | null; day: Day };
 export type Ledger = {
   id: string;
@@ -161,7 +177,7 @@ function termsAt(rule: Rule, original: Day | null): Terms {
 }
 
 function resolve(rule: Rule, original: Day | null, change: OccurrenceChange | undefined): Occurrence {
-  const meta = { id: occurrenceId(rule.id, original), ruleId: rule.id, original };
+  const meta = { id: occurrenceId(rule.id, original), ruleId: rule.id, original, ...(rule.visit ? { visit: rule.visit } : {}) };
   if (change?.status === 'posted') {
     return { ...meta, date: change.date, terms: change.terms, status: 'posted', included: change.included };
   }
@@ -321,6 +337,7 @@ export function analyze(ledger: Ledger, current: Day, end: Day, options: Options
       }
       continue;
     }
+    if (entry.visit && (terms.amount === 0 || entry.visit.canceledOn)) continue;
     if (options.keepFlexible === false && terms.kind === 'flexible') continue;
     if (options.useExpected === false && terms.assumed && isCredit(terms.kind)) continue;
     const reason = !date ? 'date' : date < current ? 'overdue' : terms.amount === null ? 'amount' : null;

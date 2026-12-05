@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Text, View } from 'react-native';
 import type { Language } from './budget';
+import { agendaWord } from './agendaText';
 import {
   analyze, dailyRoom, horizon, isCredit, maximumPlans, maximumRules, monthlyGaps, occurrences, periods, remainingCard, yearEnd,
   type Analysis, type Day, type Ledger, type Occurrence, type Period,
@@ -69,7 +70,9 @@ function TransactionList({ result, end, language, ledger, edit }: LanguageProps 
   result: Analysis; end: Day; ledger: Ledger; edit: (item: Occurrence) => void;
 }) {
   const [shown, setShown] = useState(30);
-  const entries = result.entries.filter((item) => !item.date || item.date <= end);
+  const cardVisits = new Set(ledger.cardPurchases?.map((item) => item.visitRuleId).filter(Boolean));
+  const entries = result.entries.filter((item) => (!item.date || item.date <= end) &&
+    (!item.visit || (item.terms.amount !== 0 && !cardVisits.has(item.ruleId))));
   return <View style={formStyles.block}>
     <Text accessibilityRole="header" style={formStyles.title}>{t(language, 'entries')}</Text>
     {entries.length === 0 && <Text style={formStyles.hint}>{word(language, 'budgetEmpty')}</Text>}
@@ -77,7 +80,8 @@ function TransactionList({ result, end, language, ledger, edit }: LanguageProps 
       const { amount, kind } = item.terms;
       const amountLabel = amount === null ? word(language, 'unknown') :
         `${isCredit(kind) ? '+' : '−'}${ledgerMoney(language, amount, ledger.currency)}`;
-      const tag = item.status === 'planned' && item.terms.assumed ? word(language, 'assumption') : word(language, item.status);
+      const status = item.visit?.canceledOn && item.status === 'planned' ? 'skipped' : item.status;
+      const tag = status === 'planned' && item.terms.assumed ? word(language, 'assumption') : word(language, status);
       const label = `${item.terms.name} · ${amountLabel}\n${item.date ? date(language, item.date, 'full') : word(language, 'missingDate')} · ${tag}`;
       return <Action key={item.id} label={label} onPress={() => edit(item)} secondary />;
     })}
@@ -118,7 +122,7 @@ function SavingsEvidence({ ledger, result, current, language }: LanguageProps & 
 function MinimumPlan({ result, minimum, ledger, language }: LanguageProps & { result: Analysis; minimum: Analysis; ledger: Ledger }) {
   if (!result.firstPossible || result.available === null) return null;
   const start = result.days[0]?.day, end = result.days.at(-1)?.day;
-  const flexible = result.entries.filter((item) => item.status === 'planned' && item.terms.kind === 'flexible' &&
+  const flexible = result.entries.filter((item) => item.status === 'planned' && !item.visit?.canceledOn && item.terms.kind === 'flexible' &&
     start && end && item.date && item.date >= start && item.date <= end && item.terms.amount);
   return <View style={formStyles.case}>
     <Text accessibilityRole="header" style={formStyles.title}>{word(language, 'minPlan')}</Text>
@@ -139,7 +143,7 @@ function PickPosted({ ledger, current, language, credit, onPick, cancel }: Langu
   ledger: Ledger; current: Day; credit: boolean; onPick: (item: Occurrence | null) => void; cancel: () => void;
 }) {
   const [shown, setShown] = useState(10);
-  const entries = useMemo(() => occurrences(ledger, yearEnd(current)).filter((item) => item.status === 'planned' &&
+  const entries = useMemo(() => occurrences(ledger, yearEnd(current)).filter((item) => item.status === 'planned' && !item.visit?.canceledOn &&
     isCredit(item.terms.kind) === credit && (!item.date || item.date <= yearEnd(current))), [ledger, current, credit]);
   return <View style={formStyles.case}>
     <Text accessibilityRole="header" style={formStyles.heading}>{word(language, 'chooseActual')}</Text>
@@ -154,10 +158,10 @@ function PickPosted({ ledger, current, language, credit, onPick, cancel }: Langu
   </View>;
 }
 
-export function LedgerScreen({ ledger, tab, current, language, busy, onSave, canUndo, onUndo, onSwitch, onDelete, scrollTop }: LanguageProps & {
+export function LedgerScreen({ ledger, tab, current, language, busy, onSave, canUndo, onUndo, onSwitch, onDelete, scrollTop, daily, openAgenda }: LanguageProps & {
   ledger: Ledger; tab: Panel; current: Day; busy: boolean;
   onSave: (value: Ledger) => Promise<boolean>; onSwitch: () => void; onDelete: () => void; scrollTop: () => void;
-  canUndo: boolean; onUndo: () => Promise<boolean>;
+  canUndo: boolean; onUndo: () => Promise<boolean>; daily?: React.ReactNode; openAgenda?: (id?: string) => void;
 }) {
   const [editor, setEditor] = useState<Editor | null>(null);
   const [period, setPeriod] = useState<Period>('month');
@@ -167,7 +171,7 @@ export function LedgerScreen({ ledger, tab, current, language, busy, onSave, can
   useEffect(scrollTop, [editor, scrollTop]);
   const selectedPeriod = tab === 'today' ? 'short' : period;
   const nextPayment = useMemo(() => tab === 'today' && !editor ? availablePlanEntries(ledger, current)
-    .find((entry) => entry.date && entry.date >= current && !isCredit(entry.terms.kind)) : null, [tab, editor, ledger, current]);
+    .find((entry) => entry.date && entry.date >= current && !isCredit(entry.terms.kind) && entry.terms.amount !== 0) : null, [tab, editor, ledger, current]);
   const end = useMemo(() => horizon(ledger, current, selectedPeriod), [ledger, current, selectedPeriod]);
   const result = useMemo(() => end ? analyze(ledger, current, end, { useExpected, trial: null }) : null, [ledger, current, end, useExpected]);
   const minimum = useMemo(() => result?.firstPossible && end
@@ -226,6 +230,7 @@ export function LedgerScreen({ ledger, tab, current, language, busy, onSave, can
   return <View style={formStyles.block}>
     <Text accessibilityRole="header" style={formStyles.heading}>{t(language, tab)}</Text>
     <Text style={formStyles.hint}>{ledger.name} · {ledger.currency} · {date(language, current, 'full')}</Text>
+    {tab === 'plan' && openAgenda && <View style={formStyles.wrap}><Action label={agendaWord(language, 'agenda')} onPress={() => openAgenda()} secondary /></View>}
     {notice && <Text accessibilityLiveRegion="polite" style={formStyles.detail}>{w(notice)}</Text>}
     {canUndo && <View style={formStyles.wrap}>
       <Action label={w('undoChange')} disabled={busy} secondary onPress={() => {
@@ -290,6 +295,7 @@ export function LedgerScreen({ ledger, tab, current, language, busy, onSave, can
                 </View>
                 : <GapDetails result={result} ledger={ledger} language={language} />}
             </View>
+            {onToday && daily}
             <View style={formStyles.wrap}>
               <Action label={w('compareOptions')} onPress={() => openEditor({ type: 'alternatives' })} />
               <Action label={w('compareChange')} secondary onPress={() => openEditor({ type: 'compare' })} />
@@ -333,7 +339,10 @@ export function LedgerScreen({ ledger, tab, current, language, busy, onSave, can
             {(tab === 'plan' || (onToday && ledger.weeklyTargets && Object.keys(ledger.weeklyTargets).length > 0)) &&
               <WeeklySpending ledger={ledger} current={current} language={language} edit={() => openEditor({ type: 'weekly' })} />}
             {tab === 'plan' && <CardHistory ledger={ledger} language={language} />}
-            <TransactionList result={result} end={end} ledger={ledger} language={language} edit={(item) => openEditor({ type: 'occurrence', item })} />
+            <TransactionList result={result} end={end} ledger={ledger} language={language} edit={(item) => {
+              if (item.visit && openAgenda) openAgenda(item.ruleId);
+              else openEditor({ type: 'occurrence', item });
+            }} />
           </>
           : <>
             <Text style={formStyles.hint}>{w('termNote')}</Text>

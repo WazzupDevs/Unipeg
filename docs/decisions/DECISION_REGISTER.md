@@ -296,6 +296,12 @@ D14 takvim araştırma girdisi olarak ay sonu, günü sonradan belirleme ve tek 
 - **Yetkili prototip** — Keşfet sekmesi, kişisel kampüs ve yer kaydı, favoriler, yedi birincil kaynak bağlantısı, tarihli ziyaret planı ve toplam tutarın mevcut defterde değerlendirilmesi. Katalog bağlantılarında yalnız mekân kimliği/kategorisi ve kaynak yönlendirmesi var. Dış fiyat ve erişim koşulları uygulama verisi olarak aktarılmıyor.
 - **Bağımlılıklar** — D02, D06, D08, D10, D13 ve D14. Canlı veya topluluk kataloğu, konum servisi, gerçek kampüs iş birliği, sponsorlu dağıtım ve ek para birimleri sonraki kapsam kararları.
 
+### 0.8 bütünleşik ürün
+
+- **Kayıt** — Proje sahibi, 2026-12-05. Ayrı özellikler yerine dünya öğrencisinin düzenli kullanabileceği bütünleşik tasarım ve uygulama geliştirmesine devam edilmesini istedi.
+- **Yetkili prototip** — Bugün, Plan/Takvim, Keşfet ve ayarlar. Ücret ve ziyaret tarihinin ayrılması, ücretsiz plan, nakit/kart eşleme, iptal/katılım, yer ve tarihle yerel davet önizlemesi, 52 para birimi. [Ürün tasarımı](../design/PRODUCT_EXPERIENCE.md)
+- **Sınırlar ve ilişkiler** — D02, D04, D06–D10, D12 ve D14. Canlı veri dağıtımı, hesap, senkronizasyon, ortak plan servisi, pilot ve ticari işlem kendi önkoşullarıyla izlenir.
+
 ## Durum sözlüğü
 
 | Durum | Gerekçe |

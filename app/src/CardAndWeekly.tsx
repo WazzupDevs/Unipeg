@@ -8,12 +8,13 @@ import { makeId } from './ledgerForms';
 import { ledgerMoney, word } from './ledgerText';
 import { date, t } from './text';
 
-export function RecordCardExpense({ ledger, current, language, busy, save, cancel }: {
+export function RecordCardExpense({ ledger, current, language, busy, save, cancel, defaultName, defaultCategory, purchaseId }: {
   ledger: Ledger; current: Day; language: Language; busy: boolean; save: (value: Ledger) => void; cancel: () => void;
+  defaultName?: string; defaultCategory?: SpendingCategory; purchaseId?: string;
 }) {
-  const [id] = useState(makeId);
-  const [name, setName] = useState('');
-  const [category, setCategory] = useState<SpendingCategory>();
+  const [id] = useState(() => purchaseId ?? makeId());
+  const [name, setName] = useState(defaultName ?? '');
+  const [category, setCategory] = useState(defaultCategory);
   const [selected, setSelected] = useState<string | null>(null);
   const [included, setIncluded] = useState<'yes' | 'no' | null>(null);
   const [inUsed, setInUsed] = useState<'yes' | 'no' | null>(null);
@@ -75,11 +76,11 @@ export function WeeklyTargets({ ledger, language, busy, save, cancel }: {
   ledger: Ledger; language: Language; busy: boolean; save: (value: Ledger) => void; cancel: () => void;
 }) {
   const [targets, setTargets] = useState(() => ({
-    food: amountInput(ledger.weeklyTargets?.food, language),
-    transport: amountInput(ledger.weeklyTargets?.transport, language),
-    social: amountInput(ledger.weeklyTargets?.social, language),
+    food: amountInput(ledger.weeklyTargets?.food, language, ledger.currency),
+    transport: amountInput(ledger.weeklyTargets?.transport, language, ledger.currency),
+    social: amountInput(ledger.weeklyTargets?.social, language, ledger.currency),
   }));
-  const amounts = spendingCategories.map((category) => [category, optionalMoney(targets[category])] as const);
+  const amounts = spendingCategories.map((category) => [category, optionalMoney(targets[category], false, ledger.currency)] as const);
   const invalid = amounts.some(([, amount]) => amount === undefined);
   return <View style={formStyles.case}>
     <Text accessibilityRole="header" style={formStyles.heading}>{word(language, 'weeklyTargets')}</Text>

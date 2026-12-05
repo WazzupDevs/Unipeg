@@ -19,6 +19,8 @@ const copy = {
   favorites: ['Favoriler', 'Favorites', 'Favoriten'],
   findPlace: ['Mekân veya etkinlik ara', 'Search places or events', 'Orte oder Veranstaltungen suchen'],
   allPlaces: ['Tümü', 'All', 'Alle'],
+  withinRoom: ['Giriş bedeli payıma uyuyor', 'Entry cost fits my budget', 'Eintritt passt ins Budget'],
+  roomHint: ['Bu filtre yalnız bilinen giriş bedeline bakar. Yol ve diğer masrafları planı açınca ekleyebilirsin.', 'This uses the known entry cost. Add transport and extras when you open the plan.', 'Der Filter nutzt den bekannten Eintritt. Fahrt und Extras kannst du im Plan ergänzen.'],
   free: ['Ücretsiz giriş', 'Free entry', 'Freier Eintritt'],
   dining: ['Yemek', 'Food', 'Essen'],
   cafe: ['Kafe', 'Cafés', 'Cafés'],

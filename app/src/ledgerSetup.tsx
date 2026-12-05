@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 import type { Language } from './budget';
-import { currencies, maximumRules, newLedger, type Currency, type Day, type Ledger, type Rule } from './ledger';
-import { Action, Choices, Field, formStyles, optionalDate, optionalMoney } from './ledgerControls';
+import { maximumRules, newLedger, type Currency, type Day, type Ledger, type Rule } from './ledger';
+import { Action, Choices, CurrencyChoice, Field, formStyles, optionalDate, optionalMoney } from './ledgerControls';
 import { makeId } from './ledgerForms';
 import { word } from './ledgerText';
 import { t } from './text';
@@ -15,8 +15,8 @@ function blank(): Draft {
   return { id: makeId(), name: '', amount: '', day: '' };
 }
 
-function setupRule(draft: Draft, asOf: Day, fallback: string, kind: 'income' | 'essential'): Rule | null {
-  const date = optionalDate(draft.day), amount = optionalMoney(draft.amount);
+function setupRule(draft: Draft, asOf: Day, fallback: string, kind: 'income' | 'essential', currency: Currency): Rule | null {
+  const date = optionalDate(draft.day), amount = optionalMoney(draft.amount, false, currency);
   if (date === undefined || amount === undefined || (date !== null && date < asOf)) return null;
   return { name: draft.name.trim() || fallback, id: draft.id, date, amount, kind, assumed: kind === 'income',
     order: null, repeat: 'once', until: null, stopFrom: null, amendments: [] };
@@ -50,12 +50,12 @@ export function LedgerSetup({ language, current, busy, save, cancel, scrollTop }
   const [bills, setBills] = useState(() => [blank()]);
   const w = (key: Parameters<typeof word>[1]) => word(language, key);
   const start = optionalDate(begin);
-  const opening = unknownBalance ? null : optionalMoney(balance, true);
+  const opening = unknownBalance ? null : optionalMoney(balance, true, currency);
   const incomeRule = start && incomeIntent !== 'none' && incomeIntent !== null
-    ? setupRule(incomeIntent === 'add' ? income : { ...income, name: '', amount: '', day: '' }, start, w('nextIncome'), 'income') : null;
+    ? setupRule(incomeIntent === 'add' ? income : { ...income, name: '', amount: '', day: '' }, start, w('nextIncome'), 'income', currency) : null;
   const billRules = !start || billIntent === 'none' || billIntent === null ? []
-    : billIntent === 'add' ? bills.map((item) => setupRule(item, start, w('nextBill'), 'essential'))
-    : [setupRule({ ...bills[0], name: '', amount: '', day: '' }, start, w('nextBill'), 'essential')];
+    : billIntent === 'add' ? bills.map((item) => setupRule(item, start, w('nextBill'), 'essential', currency))
+    : [setupRule({ ...bills[0], name: '', amount: '', day: '' }, start, w('nextBill'), 'essential', currency)];
   const canContinue = [Boolean(start) && opening !== undefined && (opening !== null || unknownBalance),
     Boolean(incomeIntent && (incomeIntent === 'none' || incomeRule)), Boolean(billIntent && billRules.every(Boolean))] as const;
 
@@ -75,10 +75,12 @@ export function LedgerSetup({ language, current, busy, save, cancel, scrollTop }
       </View>
       {settings && <>
         <Field label={w('title')} value={name} change={setName} placeholder={w('personal')} />
-        <Choices label={t(language, 'currency')} options={currencies.map((item) => [item, item] as const)} value={currency} onChange={setCurrency} />
+        <CurrencyChoice language={language} value={currency} change={(next) => {
+          if (next !== currency) { setCurrency(next); setBalance(''); setIncome({ ...income, amount: '' }); setBills(bills.map((bill) => ({ ...bill, amount: '' }))); }
+        }} />
         <Field label={w('anchor')} type="date" value={begin} change={setBegin} placeholder={w('dateHint')} />
       </>}
-      {!unknownBalance && opening === undefined && <Text style={formStyles.warning}>{t(language, 'invalid')}</Text>}
+      {!unknownBalance && opening === undefined && <Text style={formStyles.warning}>{word(language, 'moneyInvalid')}</Text>}
     </>}
     {step === 1 && <>
       <Choices label={w('setupYourIncome')} options={[[ 'add', w('addIncome') ], [ 'none', w('noIncome') ], [ 'unknown', w('notSure') ]]}

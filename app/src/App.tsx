@@ -11,8 +11,10 @@ import {
 } from './budget';
 import { agendaWord } from './agendaText';
 import { TodayAgenda, VisitAgenda } from './VisitAgenda';
+import { CampusWeekPreview } from './CampusWeekPreview';
+import { weekEvents } from './campusWeek';
 import { CampusDiscover } from './CampusDiscover';
-import { emptyCampus } from './campus';
+import { directoryPlaces, emptyCampus } from './campus';
 import { campusWord } from './campusText';
 import { readPreferences, readWorkspace, writePreferences, writeWorkspace } from './storage';
 import { forecastDay, localDay } from './ledger';
@@ -359,8 +361,10 @@ export default function App() {
   const [agenda, setAgenda] = useState<{ id?: string } | null>(null);
   const openAgenda = (id?: string) => { setAgenda({ id }); setTab('plan'); };
   const [discoverTarget, setDiscoverTarget] = useState<string | undefined>();
-  const switchTab = (next: Tab) => { setAgenda(null); setDiscoverTarget(undefined); setTab(next); };
-  const revisit = (placeId: string) => { setAgenda(null); setDiscoverTarget(placeId); setTab('discover'); };
+  const [discoverWeek, setDiscoverWeek] = useState(false);
+  const switchTab = (next: Tab) => { setAgenda(null); setDiscoverTarget(undefined); setDiscoverWeek(false); setTab(next); };
+  const revisit = (placeId: string) => { setAgenda(null); setDiscoverWeek(false); setDiscoverTarget(placeId); setTab('discover'); };
+  const openCampusWeek = () => { setAgenda(null); setDiscoverTarget(undefined); setDiscoverWeek(true); setTab('discover'); };
   const [expenseOpen, setExpenseOpen] = useState(false);
   const saveLock = useRef(false);
   const scroll = useRef<ScrollView>(null);
@@ -369,6 +373,9 @@ export default function App() {
   const activeLedger = workspace?.ledgers.find((ledger) => ledger.id === workspace.active);
   const demo = workspace?.active === 'demo';
   const activeDay = activeLedger ? forecastDay(activeLedger, calendarDay) : calendarDay;
+  const campusState = workspace?.campus;
+  const weeklyCount = useMemo(() => campusState?.selected
+    ? weekEvents([...directoryPlaces, ...campusState.places], campusState.selected, calendarDay).length : 0, [campusState, calendarDay]);
   const hasUndo = Boolean(activeLedger && workspace?.undo && Object.hasOwn(workspace.undo, activeLedger.id));
   const load = useCallback(async () => {
     setLoadError(false);
@@ -437,7 +444,8 @@ export default function App() {
             <>
               <ScrollView ref={scroll} showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContents} keyboardShouldPersistTaps="handled">
                 {saveError && !expenseOpen && <Text accessibilityLiveRegion="polite" style={styles.danger}>{t(language, 'saveError')}</Text>}
-                {tab === 'discover' ? <CampusDiscover key={discoverTarget ?? 'list'} initialPlace={discoverTarget} state={workspace.campus ?? emptyCampus} ledger={activeLedger}
+                {tab === 'discover' ? <CampusDiscover key={discoverTarget ?? (discoverWeek ? 'week' : 'list')} initialPlace={discoverTarget}
+                  initialWeek={discoverWeek} state={campusState ?? emptyCampus} ledger={activeLedger}
                   language={language} calendarDay={calendarDay} scrollTop={scrollTop} busy={saving}
                   save={(campus) => saveWorkspace({ ...workspace, campus })}
                   apply={async (next, visitId) => {
@@ -463,8 +471,11 @@ export default function App() {
                     ? <LedgerScreen key={`${activeLedger.id}-${tab}`} ledger={activeLedger} tab={tab}
                       current={activeDay} language={language} busy={saving} scrollTop={scrollTop}
                       openAgenda={openAgenda}
-                      daily={tab === 'today' && <TodayAgenda ledger={activeLedger} current={activeDay} language={language}
-                        openAgenda={openAgenda} discover={() => switchTab('discover')} />}
+                      daily={tab === 'today' && <>
+                        <TodayAgenda ledger={activeLedger} current={activeDay} language={language}
+                          openAgenda={openAgenda} discover={() => switchTab('discover')} />
+                        {campusState?.selected && <CampusWeekPreview language={language} today={calendarDay} count={weeklyCount} open={openCampusWeek} />}
+                      </>}
                       onSave={(value) => saveWorkspace(replaceLedger(workspace, value))}
                       canUndo={hasUndo}
                       onUndo={() => saveWorkspace(undoLedger(workspace, activeLedger.id))}

@@ -5,9 +5,12 @@ import {
   campusLocation, directoryCampuses, directoryPlaces, matchesSearch, maxPersonalCampuses, maxPersonalPlaces, placeKinds, visitTotal,
   type Campus, type CampusState, type PersonalPlace, type Place, type PlaceKind,
 } from './campus';
+import { CampusWeekPreview } from './CampusWeekPreview';
+import { campusCalendars } from './campusCatalogData';
+import { discoverable, entryPrice, eventDayAllowed, eventEnd, publicAdmission, registrationClosed, weekEvents } from './campusWeek';
 import { agendaWord } from './agendaText';
 import { campusWord } from './campusText';
-import { analyze, forecastDay, horizon, maximumRules, yearEnd, type Currency, type Day, type Ledger } from './ledger';
+import { addDays, analyze, forecastDay, horizon, maximumRules, yearEnd, type Currency, type Day, type Ledger } from './ledger';
 import { Action, Choices, CurrencyChoice, Field, FormActions, amountInput, formStyles, optionalDate, optionalMoney } from './ledgerControls';
 import { makeId } from './ledgerForms';
 import { ledgerMoney, word } from './ledgerText';
@@ -17,6 +20,7 @@ import { date, t } from './text';
 type Props = { language: Language; busy: boolean };
 type Panel = { kind: 'campus' } | { kind: 'edit'; place?: PersonalPlace } | { kind: 'visit'; place: Place };
 type Filter = 'allPlaces' | 'free' | 'withinRoom' | PlaceKind;
+type DiscoverView = 'nearby' | 'campusWeek' | 'campusOffers' | 'favorites';
 
 function CampusPicker({ state, language, busy, onPick, close }: Props & {
   state: CampusState; onPick: (campus: Campus | null) => Promise<boolean>; close: () => void;
@@ -103,14 +107,17 @@ function PlaceEditor({ language, busy, existing, campusId, current, defaultCurre
   </View>;
 }
 
-function PlaceVisit({ place, similar, language, busy, ledger, current, openLedger, apply, onVisit, close }: Props & {
-  place: Place; similar: Place[]; ledger: Ledger | undefined; current: Day; openLedger: () => void;
+function PlaceVisit({ place, similar, language, busy, ledger, current, today, openLedger, apply, onVisit, close }: Props & {
+  place: Place; similar: Place[]; ledger: Ledger | undefined; current: Day; today: Day; openLedger: () => void;
   apply: (next: Ledger, visitId: string) => Promise<boolean>; onVisit: (place: Place) => void; close: () => void;
 }) {
   const currency = ledger?.currency ?? place.currency;
   const different = currency !== place.currency && place.price !== null;
   const [id] = useState(makeId);
-  const [price, setPrice] = useState(() => amountInput(different ? null : place.price, language, currency));
+  const [manualPrice, setManualPrice] = useState(() => amountInput(different ? null : place.price, language, currency));
+  const [applySource, setApplySource] = useState(false);
+  const [registered, setRegistered] = useState(false);
+  const [linkError, setLinkError] = useState(false);
   const [transport, setTransport] = useState('');
   const [extras, setExtras] = useState('');
   const [visitDay, setVisitDay] = useState<string>(place.day && place.day >= current ? place.day : current);
@@ -118,39 +125,63 @@ function PlaceVisit({ place, similar, language, busy, ledger, current, openLedge
   const [expected, setExpected] = useState(true);
   const w = (key: Parameters<typeof campusWord>[1]) => campusWord(language, key);
   const show = (amount: number | null) => ledgerMoney(language, amount, currency);
+  const outingDay = optionalDate(visitDay);
+  const offer = publicAdmission(place, today, outingDay ?? current);
+  const canUseOffer = Boolean(offer && place.currency === currency);
+  const price = applySource ? amountInput(canUseOffer ? offer?.amount : null, language, currency) : manualPrice;
   const costs = [optionalMoney(price, false, currency), optionalMoney(transport, false, currency), optionalMoney(extras, false, currency)] as const;
   const total = visitTotal(...costs);
-  const outingDay = optionalDate(visitDay);
+  const closed = registrationClosed(place, today);
+  const expired = Boolean(place.bulletin && !discoverable(place, today));
   const when = optionalDate(total === 0 ? visitDay : paymentDay ?? visitDay);
   const upper = yearEnd(current);
   const validWhen = when && when >= current && when <= upper;
-  const validOuting = outingDay && outingDay >= current && outingDay <= upper;
+  const sourceDayValid = Boolean(outingDay && eventDayAllowed(place, today, outingDay));
+  const validOuting = outingDay && outingDay >= current && outingDay <= upper && sourceDayValid;
+  const accessConfirmed = !closed || registered;
   const alternatives = similar.map((item) => ({
     item,
     estimate: item.currency === currency && (!item.day || item.day === outingDay)
-      ? visitTotal(item.price, costs[1], costs[2]) : null,
+      ? visitTotal(entryPrice(item, today, outingDay ?? current), costs[1], costs[2]) : null,
   })).sort((left, right) =>
     (left.estimate ?? Number.MAX_SAFE_INTEGER) - (right.estimate ?? Number.MAX_SAFE_INTEGER)).slice(0, 3);
   const [entryFee, fare, extra] = costs;
-  const result = useMemo(() => ledger && total !== null && validWhen && validOuting && when && outingDay ? comparePlan(ledger, current,
+  const result = useMemo(() => ledger && !expired && accessConfirmed && total !== null && validWhen && validOuting && when && outingDay ? comparePlan(ledger, current,
     { kind: 'event', id, name: place.title, date: when, amount: total, category: visitCategory(place.kind),
       visit: { placeId: place.id, day: outingDay, area: place.area, entry: entryFee ?? 0, transport: fare ?? 0, extras: extra ?? 0 } },
     null, expected) : null,
-  [ledger, total, validWhen, validOuting, when, outingDay, current, id, place, entryFee, fare, extra, expected]);
+  [ledger, expired, accessConfirmed, total, validWhen, validOuting, when, outingDay, current, id, place, entryFee, fare, extra, expected]);
 
   return <>
     <View style={formStyles.case}>
       <Action label={w('back')} secondary onPress={close} />
       <Text accessibilityRole="header" style={formStyles.heading}>{place.title}</Text>
       {!!place.condition && <Text style={formStyles.hint}>{place.condition}</Text>}
-      {place.day && <Text style={formStyles.detail}>{date(language, place.day, 'full')}</Text>}
-      {different && <Text style={formStyles.hint}>{w('currencyHint')}</Text>}
-      <Field label={`${w('visitPrice')} · ${currency}`} value={price} change={setPrice} type="money" />
+      {place.day && <Text style={formStyles.detail}>{eventDateLabel(place, language)}</Text>}
+      {place.source && <View style={formStyles.wrap}>
+        <Action label={w('source')} secondary onPress={() => {
+          setLinkError(false);
+          if (place.source) void Linking.openURL(place.source).catch(() => setLinkError(true));
+        }} />
+      </View>}
+      {linkError && <Text accessibilityLiveRegion="polite" style={formStyles.warning}>{w('sourceError')}</Text>}
+      {expired && <Text style={formStyles.warning}>{w('archivedEvent')}</Text>}
+      {closed && <View style={formStyles.block}>
+        <Text style={formStyles.warning}>{w('registerClosed')}</Text>
+        <View style={formStyles.wrap}><Action label={w('registered')} selected={registered} secondary={!registered}
+          onPress={() => setRegistered(!registered)} /></View>
+      </View>}
+      {(different || (offer && !canUseOffer)) && <Text style={formStyles.hint}>{w('currencyHint')}</Text>}
+      {offer && <AdmissionSummary item={place} today={today} on={outingDay ?? current} language={language} />}
+      {offer && canUseOffer && !applySource && <View style={formStyles.wrap}>
+        <Action label={w(offer.audience === 'everyone' ? 'applyAdmission' : 'applyStudentAdmission')} onPress={() => setApplySource(true)} secondary />
+      </View>}
+      <Field label={`${w('visitPrice')} · ${currency}`} value={price} change={(value) => { setApplySource(false); setManualPrice(value); }} type="money" />
       <Field label={w('visitTransport')} value={transport} change={setTransport} type="money" />
       <Field label={w('visitExtras')} value={extras} change={setExtras} type="money" />
       {ledger && <Field label={agendaWord(language, 'planDay')} value={visitDay} change={setVisitDay} type="date" placeholder={word(language, 'dateHint')} />}
       {ledger && total !== 0 && <Field label={w('visitDay')} value={paymentDay ?? visitDay} change={setPaymentDay} type="date" placeholder={word(language, 'dateHint')} />}
-      {ledger && (!validWhen || !validOuting) && <Text style={formStyles.warning}>{w('dateRange')}</Text>}
+      {ledger && (!validWhen || !validOuting) && <Text style={formStyles.warning}>{w(place.bulletin && !sourceDayValid ? 'sourceDayInvalid' : 'dateRange')}</Text>}
       {ledger && ledger.rules.length >= maximumRules && <Text style={formStyles.warning}>{word(language, 'eventLimit')}</Text>}
     </View>
     <View style={[formStyles.case, formStyles.hero]} accessibilityLiveRegion="polite">
@@ -188,7 +219,7 @@ function PlaceVisit({ place, similar, language, busy, ledger, current, openLedge
     {alternatives.length > 0 && <View style={formStyles.case}>
       <Text style={formStyles.title}>{w('otherPlaces')}</Text>
       {alternatives.map(({ item, estimate }) => <View key={item.id} style={formStyles.block}>
-        <Action label={`${item.title} · ${item.price === null ? w('priceUnknown') : ledgerMoney(language, item.price, item.currency)}`}
+        <Action label={`${item.title} · ${ledgerMoney(language, entryPrice(item, today, outingDay ?? current), item.currency)}`}
           secondary onPress={() => onVisit(item)} />
         {total !== null && estimate !== null && estimate < total && <Text style={formStyles.hint}>
           {w('sameCosts')} · {show(estimate)} · {show(total - estimate)} {w('lowerCost')}
@@ -202,15 +233,36 @@ function visitCategory(kind: PlaceKind) {
   return kind === 'dining' || kind === 'cafe' || kind === 'market' ? 'food' : 'social';
 }
 
-export function CampusDiscover({ state, language, busy, ledger, calendarDay, scrollTop, save, apply, openLedger, initialPlace }: Props & {
-  state: CampusState; ledger: Ledger | undefined; calendarDay: Day; scrollTop: () => void; initialPlace?: string;
+function eventDateLabel(item: Place, language: Language): string {
+  if (!item.day) return '';
+  const end = eventEnd(item);
+  const start = date(language, item.day, 'full');
+  if (end && item.day < end) return `${start} – ${date(language, end, 'full')}`;
+  return [start, item.bulletin?.startTime].filter(Boolean).join(' · ');
+}
+
+function AdmissionSummary({ item, today, on, language }: { item: Place; today: Day; on?: Day; language: Language }) {
+  const offer = publicAdmission(item, today, on);
+  if (!offer) return null;
+  const w = (key: Parameters<typeof campusWord>[1]) => campusWord(language, key);
+  return <View style={styles.offer}>
+    <Text style={formStyles.label}>{w('sourceFee')} · {ledgerMoney(language, offer.amount, item.currency)}</Text>
+    {offer.audience === 'campusStudents' && <Text style={formStyles.hint}>{w('studentAdmission')}</Text>}
+    {offer.observedOn !== item.bulletin?.reviewedOn && <Text style={formStyles.hint}>
+      {w('confirmedOn')} · {date(language, offer.observedOn, 'full')}
+    </Text>}
+  </View>;
+}
+
+export function CampusDiscover({ state, language, busy, ledger, calendarDay, scrollTop, save, apply, openLedger, initialPlace, initialWeek }: Props & {
+  state: CampusState; ledger: Ledger | undefined; calendarDay: Day; scrollTop: () => void; initialPlace?: string; initialWeek?: boolean;
   save: (next: CampusState) => Promise<boolean>; apply: (next: Ledger, visitId: string) => Promise<boolean>; openLedger: () => void;
 }) {
   const [panel, setPanel] = useState<Panel | null>(() => {
     const place = [...directoryPlaces, ...state.places].find((item) => item.id === initialPlace);
     return place ? { kind: 'visit', place } : null;
   });
-  const [favorites, setFavorites] = useState(false);
+  const [view, setView] = useState<DiscoverView>(initialWeek ? 'campusWeek' : 'nearby');
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('allPlaces');
   const [limit, setLimit] = useState(12);
@@ -219,6 +271,13 @@ export function CampusDiscover({ state, language, busy, ledger, calendarDay, scr
   const allCampuses = [...directoryCampuses, ...state.campuses];
   const campus = allCampuses.find((item) => item.id === state.selected);
   const places: Place[] = [...directoryPlaces, ...state.places];
+  const weekly = weekEvents(places, campus?.id ?? null, calendarDay);
+  const campusCalendar = campus ? campusCalendars[campus.id] : undefined;
+  const changeView = (next: DiscoverView) => { setView(next); setFilter('allPlaces'); setQuery(''); setLimit(12); setLinkError(false); };
+  const openSource = (source: string) => {
+    setLinkError(false);
+    void Linking.openURL(source).catch(() => setLinkError(true));
+  };
   const room = useMemo(() => {
     if (!ledger) return null;
     const current = forecastDay(ledger, calendarDay);
@@ -228,12 +287,16 @@ export function CampusDiscover({ state, language, busy, ledger, calendarDay, scr
   const filters: Filter[] = ['allPlaces', ...placeKinds, 'free'];
   if (room !== null) filters.push('withinRoom');
   const activeFilter = filters.includes(filter) ? filter : 'allPlaces';
-  const relevant = places.filter((item) => favorites ? state.favorites.includes(item.id) :
-    item.campusId === (campus?.id ?? null) && (!item.day || item.day >= calendarDay));
+  const relevant = view === 'campusWeek' ? weekly : places.filter((item) => {
+    if (view === 'favorites') return state.favorites.includes(item.id);
+    return item.campusId === (campus?.id ?? null) && discoverable(item, calendarDay) &&
+      (view !== 'campusOffers' || Boolean(publicAdmission(item, calendarDay)));
+  });
   const visible = relevant.filter((item) => {
     if (!matchesSearch(query, item.title, item.area, w(item.kind))) return false;
-    if (activeFilter === 'free') return item.price === 0;
-    if (activeFilter === 'withinRoom') return item.currency === ledger?.currency && item.price !== null && room !== null && item.price <= room;
+    const price = discoverable(item, calendarDay) ? entryPrice(item, calendarDay) : null;
+    if (activeFilter === 'free') return price === 0;
+    if (activeFilter === 'withinRoom') return item.currency === ledger?.currency && price !== null && room !== null && price <= room;
     return activeFilter === 'allPlaces' || activeFilter === item.kind;
   })
     .sort((left, right) => (left.day ?? '9999').localeCompare(right.day ?? '9999'));
@@ -245,7 +308,7 @@ export function CampusDiscover({ state, language, busy, ledger, calendarDay, scr
   if (panel?.kind === 'campus') return <CampusPicker state={state} language={language} busy={busy} close={close} onPick={async (next) => {
     const campuses = next && !allCampuses.some((item) => item.id === next.id) ? [...state.campuses, next] : state.campuses;
     if (!(await save({ ...state, selected: next?.id ?? null, campuses }))) return false;
-    setFavorites(false); setFilter('allPlaces'); setQuery(''); setLimit(12); close();
+    changeView(view === 'campusWeek' ? view : 'nearby'); close();
     return true;
   }} />;
   if (panel?.kind === 'edit') return <PlaceEditor language={language} busy={busy} existing={panel.place} current={calendarDay}
@@ -254,7 +317,7 @@ export function CampusDiscover({ state, language, busy, ledger, calendarDay, scr
       const next = state.places.some((item) => item.id === place.id)
         ? state.places.map((item) => item.id === place.id ? place : item) : [...state.places, place];
       if (!(await save({ ...state, places: next }))) return false;
-      setFavorites(false); setFilter('allPlaces'); setQuery(''); setLimit(12); close();
+      changeView('nearby'); close();
       return true;
     }} onDelete={async (id) => {
       const ok = await save({ ...state, places: state.places.filter((item) => item.id !== id),
@@ -266,8 +329,8 @@ export function CampusDiscover({ state, language, busy, ledger, calendarDay, scr
     const place = panel.place;
     return <PlaceVisit key={`${place.id}-${ledger?.id ?? 'none'}`} place={place}
       similar={places.filter((item) => item.id !== place.id && item.campusId === place.campusId && item.kind === place.kind &&
-        (!item.day || item.day >= calendarDay))}
-      language={language} busy={busy} ledger={ledger} current={ledger ? forecastDay(ledger, calendarDay) : calendarDay}
+        discoverable(item, calendarDay))}
+      language={language} busy={busy} ledger={ledger} today={calendarDay} current={ledger ? forecastDay(ledger, calendarDay) : calendarDay}
       openLedger={openLedger} apply={apply} onVisit={visit} close={close} />;
   }
   return <>
@@ -281,11 +344,19 @@ export function CampusDiscover({ state, language, busy, ledger, calendarDay, scr
         </View>
       </View>
     </View>
+    {view === 'nearby' && campus && <CampusWeekPreview today={calendarDay} count={weekly.length}
+      language={language} open={() => changeView('campusWeek')} />}
     <View style={formStyles.block}>
       <View style={formStyles.wrap}>
-        <Action label={w('nearby')} selected={!favorites} secondary={favorites} onPress={() => { setFavorites(false); setLimit(12); }} />
-        <Action label={w('favorites')} selected={favorites} secondary={!favorites} onPress={() => { setFavorites(true); setLimit(12); }} />
+        {(['nearby', 'campusWeek', 'campusOffers', 'favorites'] as const).map((item) =>
+          <Action key={item} label={w(item)} selected={view === item} secondary={view !== item} onPress={() => changeView(item)} />)}
       </View>
+      {view === 'campusWeek' && <View style={formStyles.block}>
+        <Text style={formStyles.hint}>{date(language, calendarDay, 'full')} – {date(language, addDays(calendarDay, 6), 'full')}</Text>
+        {campusCalendar && <View style={formStyles.wrap}>
+          <Action label={w('campusCalendar')} onPress={() => openSource(campusCalendar)} secondary />
+        </View>}
+      </View>}
       <Field label={w('findPlace')} value={query} change={(next) => { setQuery(next); setLimit(12); }} />
       <Choices label={w('category')} options={filters.map((item) => [item, w(item)] as const)}
         value={activeFilter} onChange={(next) => { setFilter(next); setLimit(12); }} />
@@ -296,33 +367,42 @@ export function CampusDiscover({ state, language, busy, ledger, calendarDay, scr
       {full && <Text style={formStyles.hint}>{w('placeLimit')}</Text>}
     </View>
     {linkError && <Text accessibilityLiveRegion="polite" style={formStyles.warning}>{w('sourceError')}</Text>}
-    {visible.length === 0 && <Text style={formStyles.hint}>{w(relevant.length ? 'noResults' : favorites ? 'noFavorites' : 'noPlaces')}</Text>}
+    {visible.length === 0 && <Text style={formStyles.hint}>{w(relevant.length ? 'noResults' : view === 'favorites' ? 'noFavorites' : view === 'campusWeek' ? 'weekEmpty' :
+      view === 'campusOffers' ? 'offersEmpty' : 'noPlaces')}</Text>}
     {visible.slice(0, limit).map((item) => {
       const starred = state.favorites.includes(item.id);
       const source = item.source;
       const placeCampus = allCampuses.find((entry) => entry.id === item.campusId);
-      const location = favorites && item.campusId !== state.selected ? placeCampus?.name : item.area;
+      const location = view === 'favorites' && item.campusId !== state.selected ? placeCampus?.name : item.area;
+      const archived = Boolean(item.bulletin && !discoverable(item, calendarDay));
+      const offer = publicAdmission(item, calendarDay);
+      const closed = registrationClosed(item, calendarDay);
       return <View key={item.id} style={formStyles.case}>
         <View style={styles.placeHeader}>
           <Text style={styles.kind}>{w(item.kind)}</Text>
           <Text style={formStyles.hint}>{w(item.source ? 'directory' : 'personal')}</Text>
         </View>
         <Text accessibilityRole="header" style={styles.placeTitle}>{item.title}</Text>
-        {(location || item.day) && <Text style={formStyles.hint}>{[location, item.day && date(language, item.day, 'full')].filter(Boolean).join(' · ')}</Text>}
-        <Text style={formStyles.label}>{item.price === null ? w('priceUnknown') :
-          item.price === 0 ? w('free') : ledgerMoney(language, item.price, item.currency)}</Text>
+        {(location || item.day) && <Text style={formStyles.hint}>{[location, item.day && eventDateLabel(item, language)].filter(Boolean).join(' · ')}</Text>}
+        {offer && !archived ? <AdmissionSummary item={item} today={calendarDay} language={language} /> :
+          <Text style={formStyles.label}>{item.price === null ? w('priceUnknown') :
+            item.price === 0 ? w('free') : ledgerMoney(language, item.price, item.currency)}</Text>}
+        {archived && <Text style={formStyles.hint}>{w('archivedEvent')}</Text>}
+        {item.bulletin && !archived && <>
+          <Text style={formStyles.hint}>{w('confirmedOn')} · {date(language, item.bulletin.reviewedOn, 'full')}</Text>
+          {closed ? <Text style={formStyles.warning}>{w('registerClosed')}</Text> :
+            item.bulletin.registerBy && <Text style={formStyles.hint}>{w('registerBy')} · {date(language, item.bulletin.registerBy, 'full')}</Text>}
+          {item.bulletin.noRegistration && <Text style={formStyles.hint}>{w('noRegistration')}</Text>}
+        </>}
         {!!item.condition && <Text style={formStyles.hint}>{item.condition}</Text>}
         {item.observedOn && <Text style={formStyles.hint}>{w('priceDate')} · {date(language, item.observedOn, 'full')}</Text>}
         <View style={formStyles.wrap}>
-          <Action label={w('budget')} onPress={() => visit(item)} />
+          <Action label={w('budget')} disabled={archived} onPress={() => visit(item)} />
           <Action label={w(starred ? 'removeFavorite' : 'addFavorite')} secondary disabled={busy} selected={starred} onPress={() => {
             const next = starred ? state.favorites.filter((id) => id !== item.id) : [...state.favorites, item.id];
             void save({ ...state, favorites: next });
           }} />
-          {source ? <Action label={w('source')} secondary onPress={() => {
-            setLinkError(false);
-            void Linking.openURL(source).catch(() => setLinkError(true));
-          }} /> : <Action label={w('editPlace')} secondary disabled={busy} onPress={() => changePanel({ kind: 'edit', place: item })} />}
+          {source ? <Action label={w('source')} secondary onPress={() => openSource(source)} /> : <Action label={w('editPlace')} secondary disabled={busy} onPress={() => changePanel({ kind: 'edit', place: item })} />}
         </View>
       </View>;
     })}
@@ -334,5 +414,6 @@ const styles = StyleSheet.create({
   heading: { fontSize: 35, fontWeight: '800', letterSpacing: -1.55, color: '#18251E' },
   placeHeader: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', columnGap: 10 },
   kind: { fontWeight: '700', color: '#23553E', fontSize: 13 },
+  offer: { backgroundColor: '#F1F5E6', borderRadius: 10, padding: 10, gap: 3 },
   placeTitle: { color: '#18251E', fontSize: 21, fontWeight: '700', letterSpacing: -0.35 },
 });

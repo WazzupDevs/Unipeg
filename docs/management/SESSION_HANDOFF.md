@@ -138,8 +138,14 @@ Proje sahibi tek tek özellik yerine günlük kullanımın uçtan uca kurulması
 
 Açık işler canlı katalog ve etkinlik dağıtımı, takipli öğrenci fiyatı/indirim, şifreli cihaz aktarımı, cihazda doğrulama ve iOS imzası. Yeni commit mesajı `feat: unify campus plans, payments and the student calendar`.
 
+## 6 Aralık — 0.9.0 haftalık kampüs
+
+`prototype/campus-week` tabanı `e430f9c`. 13 yeni bağlantı ve tarihli kayıtla katalog 20 kayda çıktı. Bugün ve Keşfet'ten yedi günlük görünüm, geçerli fırsatlar, son kayıt uyarısı, uygunluk onayıyla ücret aktarımı, ulaşım ve plana kayıt çalışıyor. Eski defter, favoriler ve plan kayıtları korunuyor. S079–S088, 6 Aralık kaynak anlık görüntüsü. [Katalog kuralları](../design/CAMPUS_CATALOG.md)
+
+64 otomatik kontrol ve 0.8'den mobil önizleme geçişi. Gerçek kaynak etiketi, ücretsiz etkinlik/koşullu indirim, günü dışında planlayamama, kayıt tarihi, 3,50 EUR ulaşım ve teklif/duyuru süresi geçti. Android ARM64 APK 0.8 ile aynı test imzasını kullandı. iOS Hermes kod paketi üretildi. Resmi canlı yenileme servisi, yerel şifreli yedek, imzalı iOS cihaz paketi ve gerçek cihaz denetimi açık. Yeni commit mesajı `feat: connect weekly campus events and sourced offers with planning`.
+
 ## Devam promptu
 
 ```text
-Unipeg projesinde prototype/integrated-app dalından devam et. AGENTS.md okuma sırasını izle. PRODUCT_EXPERIENCE.md ve 0.8 günlük kullanım döngüsünü kullan. Kampüs verisi ve süreli öğrenci fırsatının izin, tazelik, geri çekme ve fiyat girişi koşullarını bütünleşik akışta doğrula. Kişisel defteri çevrimdışı tut, canlı veri ve cihazlar arası aktarım kararlarını açık kaydet. Durum, karar ve oturum devir kaydını güncelle.
+Unipeg projesinde prototype/campus-week dalından devam et. AGENTS.md okuma sırasını izle. CAMPUS_CATALOG.md ile 0.9 haftalık kampüs paketlerini genişlet. Kaynağın tarihini, yayın hakkını ve uygunluk koşulunu koru. Katalog yenilemesi ve yerel şifreli cihaz aktarımı için ayrı doğrulama planı çıkar. Durum, karar ve oturum devir kaydını güncelle.
 ```

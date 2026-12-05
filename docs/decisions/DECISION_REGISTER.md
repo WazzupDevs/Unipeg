@@ -302,6 +302,12 @@ D14 takvim araştırma girdisi olarak ay sonu, günü sonradan belirleme ve tek 
 - **Yetkili prototip** — Bugün, Plan/Takvim, Keşfet ve ayarlar. Ücret ve ziyaret tarihinin ayrılması, ücretsiz plan, nakit/kart eşleme, iptal/katılım, yer ve tarihle yerel davet önizlemesi, 52 para birimi. [Ürün tasarımı](../design/PRODUCT_EXPERIENCE.md)
 - **Sınırlar ve ilişkiler** — D02, D04, D06–D10, D12 ve D14. Canlı veri dağıtımı, hesap, senkronizasyon, ortak plan servisi, pilot ve ticari işlem kendi önkoşullarıyla izlenir.
 
+### 0.9 haftalık kampüs kataloğu
+
+- **Kayıt** — Proje sahibi, 2026-12-06. 0.8 sonrasında haftalık kampüs keşfi ve fiyat etkisi birlikte geliştirildi.
+- **Prototip** — Tarih aralığı, sürümle güncellenen katalog, resmi duyuru bağlantısı ve öğrenci uygunluğuna göre yerel fiyat seçimi. Mevcut kayıt ve defter koruması. [Kapsam](../design/CAMPUS_CATALOG.md)
+- **Açık** — D06/D10 canlı yenileme, içerik sağlayıcı ve uzun vadeli yayın hakları. Etkinlik kaydı, bilet alma ve katılımcı teması proje dışı.
+
 ## Durum sözlüğü
 
 | Durum | Gerekçe |

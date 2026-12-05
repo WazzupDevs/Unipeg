@@ -1,3 +1,4 @@
+import { campusCatalog } from './campusCatalogData.ts';
 import { currencies, maximumAmount, parseDay, type Currency, type Day } from './ledger.ts';
 
 export const placeKinds = ['dining', 'cafe', 'market', 'sport', 'event', 'nightlife'] as const;
@@ -15,7 +16,13 @@ export type PersonalPlace = {
   observedOn: Day | null;
   condition: string;
 };
-export type Place = PersonalPlace & { source?: string };
+export type CatalogBulletin = {
+  reviewedOn: Day; endOn: Day; startTime?: string; registerBy?: Day; noRegistration?: true; withdrawn?: true;
+};
+export type CatalogAdmission = {
+  amount: number; audience: 'everyone' | 'campusStudents'; observedOn: Day; validThrough: Day;
+};
+export type Place = PersonalPlace & { source?: string; bulletin?: CatalogBulletin; admission?: CatalogAdmission };
 export type CampusState = { selected: string | null; campuses: Campus[]; places: PersonalPlace[]; favorites: string[] };
 
 export const maxPersonalCampuses = 40;
@@ -48,6 +55,7 @@ export const directoryPlaces: readonly Place[] = [
   { ...sakarya, id: 'westend-casino', campusId: 'westend', currency: 'EUR', area: 'Campus Westend',
     kind: 'dining', title: 'Mensa Casino',
     source: 'https://www.swffm.de/essen-trinken/einrichtungen/goethe-universitaet/campus-westend/mensa-casino' },
+  ...campusCatalog,
 ];
 
 export function matchesSearch(query: string, ...fields: string[]): boolean {
@@ -97,7 +105,7 @@ export function validCampusState(value: unknown): value is CampusState {
   }
   const placeIds = new Set(directoryPlaces.map((place) => place.id));
   for (const place of value.places) {
-    if (!record(place) || place.source !== undefined || !validId(place.id) || placeIds.has(place.id) ||
+    if (!record(place) || place.source !== undefined || place.bulletin !== undefined || place.admission !== undefined || !validId(place.id) || placeIds.has(place.id) ||
         (place.campusId !== null && !validId(place.campusId)) || !label(place.title, true) ||
         !placeKinds.some((kind) => kind === place.kind) || !label(place.area) || !label(place.condition) ||
         !(place.day === null || (place.kind === 'event' && validDay(place.day))) ||

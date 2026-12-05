@@ -1,6 +1,6 @@
 # UniPeg cihaz prototipi
 
-UniPeg çevrimdışı bir kişisel bütçe defteri açar. 0.8.0, Bugün, Keşfet, Takvim ve bütçe defterini tek yerel kullanım akışında birleştirir. 0.1.0'daki 1 Ocak–31 Mart 2027 tarihli sentetik defter **Örnek defteri aç** yolundan denenebilir. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
+UniPeg çevrimdışı bir kişisel bütçe defteri açar. 0.9.0 haftalık kampüs keşfini, kaynaklı giriş koşullarını ve bütçe/takvim akışını birleştirir. 0.1.0'daki 1 Ocak–31 Mart 2027 tarihli sentetik defter **Örnek defteri aç** yolundan denenebilir. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
 
 ## Çalıştırma
 
@@ -20,6 +20,12 @@ npm run android:verify
 - iOS kaynakları aynı ekran ve hesap kodunu kullanır. Mac üzerinde `npm run ios` ile yüklenebilir cihaz/simülatör derlemesi denenir.
 
 Android yapılandırmasında ağ ve harici dosya izinleri kaldırılır. 0.1.0 tercihi ve örnek senaryo korunur. 0.2.0 defterleri tek doğrulanmış işlemle ayrı SQLite tablosuna yazılır. Hesaplama ve kayıt çevrimdışı yürür. Gerçek cihaz performansı, işletim sistemi yedeği ve geri yükleme davranışı ayrı [cihaz kabul planında](../docs/testing/FIRST_DEVICE_ACCEPTANCE.md) doğrulanır.
+
+## 0.9.0 kampüste bu hafta
+
+**Bugün → Haftalık etkinlikleri gör** veya **Keşfet → Kampüste bu hafta** ile yedi günlük listeyi aç. **Fırsatlar** geçerli kaynaklı giriş bedellerini gösterir. Öğrenci koşulu, son kayıt ve kaynağın son kontrol tarihi yer kartında yer alır. Bütçene yansıtmak istediğin fiyatı açıkça seç, ulaşımı ekle ve istersen takvime kaydet.
+
+[Katalog kapsamı ve yenileme kuralı](../docs/design/CAMPUS_CATALOG.md). 64 otomatik kontrol, TypeScript, 0.8 defteri/favori geçişi ve haftalık mobil akış geçti. Android ARM64 paketi 0.8 ile aynı test imzasıyla doğrulandı. iOS Hermes kod paketi üretildi. Yeniden çalıştırmak için `python scripts/verify-campus.py <0.8-web> <0.9-web> --lifecycle --campus-week`.
 
 ## 0.8.0 Bugün, Keşfet, Takvim ve defter akışı
 

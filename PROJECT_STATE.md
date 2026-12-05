@@ -1,9 +1,9 @@
 # Proje durumu
 
-- **Tarih (TSİ)** — 2026-12-05
+- **Tarih (TSİ)** — 2026-12-06
 - **Faz** — Phase 0 — Project Foundation. Araştırma, ürün tasarımı ve yetkili yerel cihaz prototipleri.
 - **Kanonik başlangıç** — GitHub `main`, başlangıçta UniPeg README commit’i `0107cc5`, ardından proje temeli. Orijinal temel commit’i `c3b1112`.
-- **Aktif prototip dalı** — `prototype/integrated-app`. 0.7.0 tabanı `e4f73a7`, araştırma tabanı `research/r01-product-market` / `27e9271`.
+- **Aktif prototip dalı** — `prototype/campus-week`. 0.8.0 tabanı `e430f9c`, araştırma tabanı `research/r01-product-market` / `27e9271`.
 - **GitHub** — [WazzupDevs/Unipeg](https://github.com/WazzupDevs/Unipeg), public. Proje sahibi bu hedefi ve mevcut README geçmişine eklemeyi yetkilendirdi. `main` temel belgeleri, `research/r01-product-market` araştırma ve oturum kayıtlarını taşır. UniPeg depo adıdır. D15 marka kararı açıktır.
 
 | Alan | Durum |
@@ -33,5 +33,6 @@
 | Altıncı build | [0.6.0 kart ve haftalık harcama](app/README.md#060-kart-ve-haftalık-harcama) hazır. 45 test ve 0.5.0 ile mobil önizleme geçti. Android ARM64 APK imzası ve iOS kod paketi doğrulandı. Fiziksel cihaz, yedekleme ve iOS imzası açık. |
 | Yedinci build | [0.7.0 kampüs ve Keşfet](app/README.md#070-kampüs-ve-keşfet) yerel kayıt, kategori/ücretsiz giriş filtresi, favori, bilinmeyen fiyat, toplam ziyaret bedeli ve bütçe planlaması getirir. Esentepe ve Westend için yedi birincil kaynak bağlantısı var. Diğer kampüsler kişisel olarak eklenebilir. 50 test ve 0.6.0 defterinden mobil önizleme akışı geçti. Aynı test imzasıyla Android ARM64 APK hazır. Canlı kampüs/işletme verisi, doğrulanmış fiyat ve fırsat güncellemesi sonraki kapsam adayları. |
 | Bütünleşik 0.8 | [Ürün tasarımı](docs/design/PRODUCT_EXPERIENCE.md) ile Bugün, Keşfet, Takvim ve defter akışı birlikte uygulanıyor. Katılım, nakit ve kartla gerçekleşme, iptal/yeniden açma, geri alma, davet önizleme ve 52 para birimi var. 59 otomatik test, 0.7 kampüs ve defter geçişi, bütünleşik mobil önizleme ve önceki kart akışı geçti. Android ARM64 paket denetimi ve iOS Hermes paketleme tamamlandı. Canlı kampüs fiyatı/etkinlik akışı ve cihazlar arası senkronizasyon ayrı aşamalar. |
+| Haftalık kampüs 0.9 | [Katalog](docs/design/CAMPUS_CATALOG.md) Esentepe/Serdivan ve Frankfurt için 20 kayıt, 9 tarihli duyuru ve iki kaynaklı giriş gözlemi içerir. Haftalık görünüm, fırsatlar, kayıt koşulu, kontrollü fiyat aktarımı ve takvim bağlantısı mevcut. 64 otomatik kontrol ve 0.8 geçişiyle mobil akış doğrulandı. Android ARM64 paketi ve iOS Hermes kod paketi hazır. Canlı yenileme servisi açık. |
 
 [R01 raporu](docs/research/R01-product-market.md), [kaynak sicili](docs/evidence/SOURCE_REGISTER.md) ve [oturum devri](docs/management/SESSION_HANDOFF.md) araştırmanın güncel kayıtlarıdır.

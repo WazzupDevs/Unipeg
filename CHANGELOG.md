@@ -1,5 +1,11 @@
 # Değişiklik kaydı
 
+## 2026-12-06 — 0.9.0 haftalık kampüs
+
+- Bugün ve Keşfet'ten yedi günlük kampüs takvimi. Ziyaret ve fiyat geçerliliği, kaynak bağlantısı ve kayıt süresi birlikte gösteriliyor.
+- Esentepe/Serdivan ve Frankfurt için 13 yeni kayıt, bunların dokuzu tarihli etkinlik. Açık ve öğrencilik koşuluna bağlı giriş bedeli ayrı.
+- Ücretin seçilmesi, ulaşım ve takvime ekleme aynı akışta. Süresi dolan duyuru arşive taşınır, kişisel plan kayıtları korunur.
+
 ## 2026-12-05 — 0.8.0 bütünleşik günlük kullanım
 
 - Bugün’de yedi günlük etkinlikler, Keşfet’te harcama payına uygun giriş filtresi ve Plan’da Takvim. Ziyaret günü ile ödeme günü ayrı.

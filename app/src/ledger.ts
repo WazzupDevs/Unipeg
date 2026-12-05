@@ -267,7 +267,8 @@ export type Analysis = {
   entries: Occurrence[];
 };
 
-type Options = { useExpected?: boolean; keepFlexible?: boolean; savings?: boolean; trial?: Trial | null };
+type Options = { useExpected?: boolean; keepFlexible?: boolean; savings?: boolean; trial?: Trial | null;
+  datedExpense?: { day: Day; amount: number } };
 
 export function remainingCard(ledger: Ledger): number | null {
   if (!ledger.card) return null;
@@ -323,6 +324,10 @@ export function analyze(ledger: Ledger, current: Day, end: Day, options: Options
   if (activeTrial?.method === 'card' && activeTrial.due && activeTrial.due >= current && activeTrial.due <= end) {
     enqueue(activeTrial.due, -activeTrial.amount, null);
     outgoings += activeTrial.amount;
+  }
+  if (options.datedExpense && options.datedExpense.day >= current && options.datedExpense.day <= end) {
+    enqueue(options.datedExpense.day, -options.datedExpense.amount, null);
+    outgoings += options.datedExpense.amount;
   }
   const immediate = activeTrial?.method === 'cash' ? activeTrial.amount : 0;
   outgoings += immediate;

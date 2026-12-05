@@ -1,6 +1,6 @@
 # UniPeg cihaz prototipi
 
-UniPeg çevrimdışı bir kişisel bütçe defteri açar. 0.4.0, günlük plan değişikliğini 0.3.0 ve 0.2.0 ile aynı yerel kayıt biçiminde çalıştırır. 0.1.0'daki 1 Ocak–31 Mart 2027 tarihli sentetik defter **Örnek defteri aç** yolundan denenebilir. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
+UniPeg çevrimdışı bir kişisel bütçe defteri açar. 0.5.0, günlük harcama kararını önceki defterlerle uyumlu yerel kayıt biçiminde çalıştırır. 0.1.0'daki 1 Ocak–31 Mart 2027 tarihli sentetik defter **Örnek defteri aç** yolundan denenebilir. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
 
 ## Çalıştırma
 
@@ -12,6 +12,7 @@ npm run typecheck
 npm test
 npm run preview
 npm run android:apk
+npm run android:verify
 ```
 
 - `preview` komutu yerel bir statik web önizlemesi üretir. Android ve iOS'taki SQLite kayıt yoluyla web önizlemesindeki yerel tarayıcı kaydı ayrıdır.
@@ -19,6 +20,17 @@ npm run android:apk
 - iOS kaynakları aynı ekran ve hesap kodunu kullanır. Mac üzerinde `npm run ios` ile yüklenebilir cihaz/simülatör derlemesi denenir.
 
 Android yapılandırmasında ağ ve harici dosya izinleri kaldırılır. 0.1.0 tercihi ve örnek senaryo korunur. 0.2.0 defterleri tek doğrulanmış işlemle ayrı SQLite tablosuna yazılır. Hesaplama ve kayıt çevrimdışı yürür. Gerçek cihaz performansı, işletim sistemi yedeği ve geri yükleme davranışı ayrı [cihaz kabul planında](../docs/testing/FIRST_DEVICE_ACCEPTANCE.md) doğrulanır.
+
+## 0.5.0 harcama kararı ve geri alma
+
+1. Örnek defter için 1 Ocak 2027'de 140 TL açılış, 3 Ocak'ta 100 TL kira, 4 Ocak'ta 300 TL burs ve 7 Ocak'ta 100 TL internet ödemesi gir. **Harcama seçeneklerini karşılaştır** ekranında bugün 80 TL, bugün 40 TL ve 5 Ocak'ta 80 TL seç. Ortak hesap 7 Ocak'a kadar gider. 80 TL bugün, 3 Ocak'taki kira için 40 TL açık oluşturur. Diğer iki seçenek bu sentetik defterde yeni açık oluşturmaz.
+2. **Bugünkü tutar nasıl çıktı?** ekranı 140 TL açılışı, 3 Ocak'ta kira sonrasındaki 40 TL en düşük bakiyeyi ve hesapta yer alan 4 Ocak bursunu gösterir. Beklenen gelir durumunu belirtilen varsayımla gösterir.
+3. **Bu tutarı deneme olarak kaydet → Harcadım, kaydet** ile nakit denemesini gerçekleşen kayda çevir. Daha önce bakiyeye işlendiyse bu bilgiyi belirt. **Son değişikliği geri al** ile eski defteri geri yükle ve yeniden açılışta sonucu kontrol et. Ekstre günü olan kart denemeleri için nakit kaydı kullanılmaz.
+
+- 38 otomatik test ve TypeScript denetimi geçti. [Tarayıcı doğrulayıcısı](scripts/verify-decisions.py), önceki defteri açma, üç seçeneği ayırt etme, yazma hatasında eski defteri koruma, çift dokunuşta tek kayıt, yeniden açtıktan sonra geri alma ve planlama akışını sınar. Python Playwright gerekir. Komuta önceki ve yeni statik web dizinleri verilir. Chromium yolu isteğe bağlıdır.
+- [Android doğrulayıcısı](scripts/verify-android.sh) uygulama kimliği, sürüm kodu, izinler, yerel kütüphane ve paket hizalaması, gömülü çalışma zamanı ve imzayı denetler. `UNIPEG_EXPECTED_SIGNER_SHA256` ile önceki imza parmak izi verilebilir. Bu denetim 0.5.0 için geçti ve 0.4.0 paketini sürüm değişikliği nedeniyle reddetti.
+- Android release ve lint geçti. 0.5.0 ARM64 APK 27.780.306 bayt. Sürüm kodu 5. SHA-256 `ea77b42dd37f9b1baadbdaf8294f6bff96d70f424651b627f8e0893e8f7b9063`.
+- iOS Hermes paketi oluşturuldu. Gerçek Android güncellemesi, iOS cihaz paketi ve açılış ölçümleri cihaz doğrulamasını bekliyor.
 
 ## 0.4.0 plan değişikliği karşılaştırması
 

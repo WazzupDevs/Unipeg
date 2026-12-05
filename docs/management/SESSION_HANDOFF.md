@@ -114,8 +114,14 @@ Proje sahibi 0.4.0'a geçişi onayladı. `prototype/fourth-build` tabanı `340de
 
 29 otomatik test ve TypeScript denetimi geçti. 320 CSS pikselde burs örneği, 360 CSS pikselde 0.3.0 defterini açma, iptal etme, uygulama, yeniden açma, gideri değiştirme ve etkinlik ekleme denendi. Android release ve lint geçti. ARM64 sürüm kodu 4, aynı test imzası ve gömülü çalışma zamanı doğrulandı. iOS Hermes paketi oluştu. Fiziksel kurulum, ekran okuyucu ve açılış ölçümü, iOS cihaz paketi ve beta onayı açık. Yeni commit mesajı `feat: compare budget plan changes and defer flexible expenses`.
 
+## 5 Aralık — 0.5.0 harcama kararı ve geri alma
+
+Proje sahibi dört harcama özelliğini ve daha sağlam derleme doğrulamasını onayladı. `prototype/fifth-build` tabanı `188cdbe`. Üç nakit seçeneği, harcama payı açıklaması, mevcut nakit denemesini bir kez kaydetme ve defter başına son finansal değişikliği geri alma eklendi. 0.4.0 verisi aynı yerel şemada açılır, geri alma alanı isteğe bağlıdır. [Kapsam ve tekrar adımları](../../app/README.md#050-harcama-kararı-ve-geri-alma)
+
+38 otomatik test ve TypeScript denetimi geçti. Tarayıcıda önceki deftere yazılmadan açılış, 320 ve 390 CSS piksel, TR/EN/DE, kayıt hatasında yeniden deneme, çift dokunuş, kapatıp açma, geri alma ve etkinliği planlama doğrulandı. Android release ve lint geçti. Paket doğrulayıcı APK imzası, paket kimliği ve sürümü, gömülü çalışma zamanı, ARM64 ve 16 KB hizalamasını doğruladı. 0.4.0 APK'sı sürüm denetiminden geçmedi. iOS Hermes paketi oluştu. Fiziksel kurulum, cihaz erişilebilirliği ve açılış ölçümü, imzalı iOS paketi ve beta onayı açık. Yeni commit mesajı `feat: complete spending decisions with durable undo and build verification`.
+
 ## Devam promptu
 
 ```text
-Unipeg projesinde prototype/fourth-build dalından devam et. AGENTS.md okuma sırasını izle. app/README.md içindeki 0.4.0 akışını gerçek Android telefonda temiz kurulumla ve 0.3.0 üzerine güncellemeyle doğrula. İlk plan, burs gecikmesi, erteleme, gerçekleşen kayıt, klavye ve mahremiyet kontrollerini FIRST_DEVICE_ACCEPTANCE.md ile ilişkilendir. iOS için Mac/Xcode ve cihaz doğrulaması ayrı. Üretim, canlı kişisel veri, mağaza yayını ve öğrenci dağıtımı ayrı yetki gerektirir. Durum, karar ve tek oturum devir kaydını güncelle.
+Unipeg projesinde prototype/fifth-build dalından devam et. AGENTS.md okuma sırasını izle. 0.5.0 APK'yı gerçek Android telefonda temiz kurulumla ve 0.4.0 üzerine güncellemeyle doğrula. app/README.md ve FIRST_DEVICE_ACCEPTANCE.md üzerinden ilk plan, seçenekler, harcama kaydı, geri alma, ekran okuyucu, klavye, açılış ve mahremiyet kanıtını kaydet. iOS için Mac/Xcode ve cihaz doğrulaması ayrı. Üretim, canlı kişisel veri, mağaza yayını ve öğrenci dağıtımı ayrı yetki gerektirir. Durum, karar ve tek oturum devir kaydını güncelle.
 ```

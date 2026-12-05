@@ -1,5 +1,11 @@
 # Değişiklik kaydı
 
+## 2026-12-05 — 0.5.0 harcama kararı ve geri alma
+
+- Aynı harcamanın bugün, daha az tutarla bugün ve ileriki tarihteki sonucu ortak vadede karşılaştırılıyor. Bugünkü payı belirleyen bakiye, tarih, ödeme ve gelirler açılabiliyor.
+- Nakit denemesi tek işlemle gerçekleşen kayıt oluyor. Her defterin son değişikliği cihazda saklanıp geri alınabiliyor.
+- 38 otomatik test, kayıt hatası ve çift dokunuşu sınayan yeniden çalıştırılabilir tarayıcı denetimi, Android paket doğrulayıcısı ve iOS Hermes paketi tamamlandı.
+
 ## 2026-12-05 — 0.4.0 plan değişikliği karşılaştırması
 
 - Bugün ekranına sıradaki ödeme eklendi. Bir gelir veya giderin tarihini ve tutarını değiştirme, yeni etkinlik ekleme ve esnek gideri erteleme aynı karşılaştırmada denenebiliyor.

@@ -3,7 +3,7 @@
 - **Tarih (TSİ)** — 2026-12-05
 - **Faz** — Phase 0 — Project Foundation. Araştırma, ürün tasarımı ve yetkili yerel cihaz prototipleri.
 - **Kanonik başlangıç** — GitHub `main`, başlangıçta UniPeg README commit’i `0107cc5`, ardından proje temeli. Orijinal temel commit’i `c3b1112`.
-- **Aktif prototip dalı** — `prototype/fourth-build`. 0.3.0 tabanı `340decb`, araştırma tabanı `research/r01-product-market` / `27e9271`.
+- **Aktif prototip dalı** — `prototype/fifth-build`. 0.4.0 tabanı `188cdbe`, araştırma tabanı `research/r01-product-market` / `27e9271`.
 - **GitHub** — [WazzupDevs/Unipeg](https://github.com/WazzupDevs/Unipeg), public. Proje sahibi bu hedefi ve mevcut README geçmişine eklemeyi yetkilendirdi. `main` temel belgeleri, `research/r01-product-market` araştırma ve oturum kayıtlarını taşır. UniPeg depo adıdır. D15 marka kararı açıktır.
 
 | Alan | Durum |
@@ -29,5 +29,6 @@
 | İkinci build | [0.2.0 çevrimdışı bütçe çekirdeği](app/README.md#020-yerel-bütçe-çekirdeği) hazır. Elle veri girişi, gerçekleşen kayıt eşleme, düzenli gelir ve ödemeler, dar/uzun vadeler, birikim, kart, esnek gider ve ayrı para birimleri çalışır. 22 test ve mobil önizleme geçti. Aynı imzayla Android ARM64 APK derlendi. Fiziksel güncelleme ve iOS cihaz derlemesi açık. |
 | Üçüncü build | [0.3.0 ilk kullanım ve günlük akış](app/README.md#030-ilk-kullanım-ve-günlük-akış) hazır. 24 test, üç adımlı giriş, 80 TL denemesi, gerçekleşme eşleme ve 0.2.0 kaydının mobil önizlemede yeniden açılması geçti. Android APK imzası ve iOS kod paketi doğrulandı. Yerel telefon kurulumu, hız ve iOS cihaz derlemesi açık. |
 | Dördüncü build | [0.4.0 plan değişikliği karşılaştırması](app/README.md#040-plan-değişikliği-karşılaştırması) hazır. Gelir/gider değişikliği, etkinlik ve esnek gider erteleme ortak vadede karşılaştırılıyor. 29 test ve 0.3.0 kaydıyla mobil önizleme geçti. Android APK imzası ve iOS kod paketi doğrulandı. Telefonda kurulum, hız ve iOS cihaz derlemesi açık. |
+| Beşinci build | [0.5.0 harcama kararı ve geri alma](app/README.md#050-harcama-kararı-ve-geri-alma) hazır. Üç nakit seçeneği, bağlayıcı ödeme tarihi, gerçekleşen kayıt ve kalıcı son değişiklik geri alma. 38 test ile önceki kayıt, yazma hatası, çift dokunuş ve yeniden açma mobil önizlemede doğrulandı. Android APK imza ve sürüm denetimi geçti. Fiziksel kurulum ve iOS cihaz paketi açık. |
 
 [R01 raporu](docs/research/R01-product-market.md), [kaynak sicili](docs/evidence/SOURCE_REGISTER.md) ve [oturum devri](docs/management/SESSION_HANDOFF.md) araştırmanın güncel kayıtlarıdır.

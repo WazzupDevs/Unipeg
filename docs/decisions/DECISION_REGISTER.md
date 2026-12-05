@@ -90,6 +90,13 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 - **Prototip varsayımı** — Karşılaştırma iki planın kısa vade bitişini ve değişen tarihlerden sonuncusunu kapsar. Seçili esnek gider ortak hesap bitişinin ertesi gününe taşınır. Kullanıcı onay verdiğinde tarih değişikliği kayıtlı plana uygulanır.
 - **Yeniden değerlendirme** — Öğrenci ilk artan açık, en büyük açık ve ertelenen ödemenin yeni gününü cihazda ayırt edebildiğinde kapsam gözden geçirilir. [0.4.0](../../app/README.md#040-plan-değişikliği-karşılaştırması)
 
+#### 0.5 harcama kararı ve geri alma
+
+- **Onay** — Proje sahibi, 5 Aralık 2026. İlk dört harcama özelliğini ve daha sağlam derleme denetimini istedi.
+- **Kapsam** — Aynı dönem için üç düzenlenebilir nakit seçeneği, harcama payını açıklayan veriler, nakit denemesini gerçekleşen kayda alma ve son defter değişikliğini geri alma.
+- **Prototip tercihi** — Beklenen ilk gelir varsa sonraki gün tarih önerisi yapılır. Daha düşük tutarın başlangıç önerisi yarısıdır. Kullanıcı iki girdiyi de değiştirebilir. Kartla yapılan alışverişin gerçekleşme ve ekstre eşlemesi kapsamı ayrıca değerlendirilir. Geri alma seçilen defterin tek son finansal değişikliğine uygulanır.
+- **Yeniden değerlendirme** — Fiziksel cihazda kaydetme, geri alma, yükseltme ve açıklamanın anlaşılması doğrulanır. [0.5.0](../../app/README.md#050-harcama-kararı-ve-geri-alma)
+
 ### D03 — İlk kullanım ve minimum model
 
 - **Problem** — İlk sonucu güvenilir hesaplamak için hangi veri gerekli?

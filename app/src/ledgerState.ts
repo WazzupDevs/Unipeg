@@ -3,14 +3,38 @@ import {
   type Day, type Ledger, type OccurrenceChange, type PlanOverride, type Rule, type Terms,
 } from './ledger.ts';
 
-export type Workspace = { version: 1; active: string | null; ledgers: Ledger[] };
+type UndoEntry = { previous: Ledger; restoreTrial: boolean };
+export type Workspace = { version: 1; active: string | null; ledgers: Ledger[]; undo?: Record<string, UndoEntry> };
 export const emptyWorkspace: Workspace = { version: 1, active: null, ledgers: [] };
 
 export function replaceLedger(workspace: Workspace, ledger: Ledger): Workspace {
-  const existing = workspace.ledgers.some((item) => item.id === ledger.id);
-  return { ...workspace, active: ledger.id, ledgers: existing
-    ? workspace.ledgers.map((item) => item.id === ledger.id ? ledger : item)
-    : [...workspace.ledgers, ledger] };
+  const existing = workspace.ledgers.find((item) => item.id === ledger.id);
+  if (!existing) return { ...workspace, active: ledger.id, ledgers: [...workspace.ledgers, ledger] };
+  const trialChanged = JSON.stringify(existing.trial) !== JSON.stringify(ledger.trial);
+  const financialChanged = (Object.keys(existing) as (keyof Ledger)[]).some((key) =>
+    key !== 'trial' && !Object.is(existing[key], ledger[key]) && JSON.stringify(existing[key]) !== JSON.stringify(ledger[key]));
+  let undo = { ...workspace.undo };
+  if (financialChanged) undo = { ...undo, [ledger.id]: { previous: existing, restoreTrial: trialChanged } };
+  else if (trialChanged && Object.hasOwn(undo, ledger.id) && undo[ledger.id].restoreTrial) {
+    undo = { ...undo, [ledger.id]: { ...undo[ledger.id], restoreTrial: false } };
+  }
+  return { ...workspace, active: ledger.id, undo, ledgers: workspace.ledgers.map((item) => item.id === ledger.id ? ledger : item) };
+}
+
+export function undoLedger(workspace: Workspace, ledgerId: string): Workspace {
+  if (!workspace.undo || !Object.hasOwn(workspace.undo, ledgerId)) return workspace;
+  const entry = workspace.undo[ledgerId];
+  const undo = { ...workspace.undo };
+  delete undo[ledgerId];
+  return { ...workspace, undo, ledgers: workspace.ledgers.map((item) =>
+    item.id === ledgerId ? { ...entry.previous, trial: entry.restoreTrial ? entry.previous.trial : item.trial } : item) };
+}
+
+export function removeLedger(workspace: Workspace, ledgerId: string): Workspace {
+  const undo = { ...workspace.undo };
+  delete undo[ledgerId];
+  return { ...workspace, active: workspace.active === ledgerId ? null : workspace.active, undo,
+    ledgers: workspace.ledgers.filter((item) => item.id !== ledgerId) };
 }
 
 export function previousPlan(change: OccurrenceChange | undefined): PlanOverride | undefined {
@@ -121,5 +145,12 @@ export function restoreWorkspace(raw: string | null): Workspace {
     plans.add(item.id);
   }
   if (data.active && data.active !== 'demo' && !plans.has(data.active)) throw new Error('Unknown active ledger');
+  if (data.undo !== undefined) {
+    if (!record(data.undo)) throw new Error('Invalid undo history');
+    for (const [key, snapshot] of Object.entries(data.undo)) {
+      if (!plans.has(key) || !record(snapshot) || typeof snapshot.restoreTrial !== 'boolean' ||
+          !ledger(snapshot.previous) || snapshot.previous.id !== key) throw new Error('Invalid undo snapshot');
+    }
+  }
   return data as Workspace;
 }

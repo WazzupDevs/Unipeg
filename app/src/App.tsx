@@ -11,7 +11,7 @@ import {
 } from './budget';
 import { readPreferences, readWorkspace, writePreferences, writeWorkspace } from './storage';
 import { forecastDay, localDay } from './ledger';
-import { replaceLedger, type Workspace } from './ledgerState';
+import { removeLedger, replaceLedger, undoLedger, type Workspace } from './ledgerState';
 import { LedgerPicker, LedgerScreen } from './LedgerScreen';
 import { Action } from './ledgerControls';
 import { word } from './ledgerText';
@@ -434,9 +434,10 @@ export default function App() {
                     ? <LedgerScreen key={`${activeLedger.id}-${tab}`} ledger={activeLedger} tab={tab}
                       current={forecastDay(activeLedger, calendarDay)} language={language} busy={saving} scrollTop={scrollTop}
                       onSave={(value) => saveWorkspace(replaceLedger(workspace, value))}
+                      canUndo={Boolean(workspace.undo && Object.hasOwn(workspace.undo, activeLedger.id))}
+                      onUndo={() => saveWorkspace(undoLedger(workspace, activeLedger.id))}
                       onSwitch={() => { void saveWorkspace({ ...workspace, active: null }); }}
-                      onDelete={() => { void saveWorkspace({ ...workspace, active: null,
-                        ledgers: workspace.ledgers.filter((ledger) => ledger.id !== activeLedger.id) }); }} />
+                      onDelete={() => { void saveWorkspace(removeLedger(workspace, activeLedger.id)); }} />
                     : <LedgerPicker workspace={workspace} language={language} current={calendarDay} busy={saving} scrollTop={scrollTop}
                       onOpen={(active) => { void saveWorkspace({ ...workspace, active }).then((ok) => { if (ok) setTab('today'); }); }}
                       onCreate={(value) => saveWorkspace(replaceLedger(workspace, value)).then((ok) => {

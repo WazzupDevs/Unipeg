@@ -10,13 +10,14 @@ import { Action, Choices, formStyles } from './ledgerControls';
 import { LedgerSettings, OccurrenceForm, PostedForm, RuleForm, TrialForm, TrialRisk } from './ledgerForms';
 import { LedgerSetup } from './ledgerSetup';
 import { PlanComparison, PlanComparisonExample } from './PlanComparison';
+import { RecordCashExpense, RoomExplanation, SpendingOptions } from './SpendingDecision';
 import { availablePlanEntries } from './planComparison';
 import { ledgerMoney, word } from './ledgerText';
 import { date, t } from './text';
 
 type LanguageProps = { language: Language };
 type Panel = 'today' | 'plan' | 'settings';
-type Editor = { type: 'settings' | 'rule' | 'trial' | 'compare' } | { type: 'occurrence'; item: Occurrence } |
+type Editor = { type: 'settings' | 'rule' | 'trial' | 'compare' | 'alternatives' | 'explain' | 'record' } | { type: 'occurrence'; item: Occurrence } |
   { type: 'choosePosted'; credit: boolean } | { type: 'posted'; credit: boolean; item: Occurrence | null };
 
 export function LedgerPicker({ workspace, language, current, busy, onOpen, onCreate, scrollTop }: LanguageProps & {
@@ -152,14 +153,16 @@ function PickPosted({ ledger, current, language, credit, onPick, cancel }: Langu
   </View>;
 }
 
-export function LedgerScreen({ ledger, tab, current, language, busy, onSave, onSwitch, onDelete, scrollTop }: LanguageProps & {
+export function LedgerScreen({ ledger, tab, current, language, busy, onSave, canUndo, onUndo, onSwitch, onDelete, scrollTop }: LanguageProps & {
   ledger: Ledger; tab: Panel; current: Day; busy: boolean;
   onSave: (value: Ledger) => Promise<boolean>; onSwitch: () => void; onDelete: () => void; scrollTop: () => void;
+  canUndo: boolean; onUndo: () => Promise<boolean>;
 }) {
   const [editor, setEditor] = useState<Editor | null>(null);
   const [period, setPeriod] = useState<Period>('month');
   const [useExpected, setUseExpected] = useState(true);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [notice, setNotice] = useState<'expenseRecorded' | 'alternativeSaved' | 'undone' | null>(null);
   useEffect(scrollTop, [editor, scrollTop]);
   const selectedPeriod = tab === 'today' ? 'short' : period;
   const nextPayment = useMemo(() => tab === 'today' && !editor ? availablePlanEntries(ledger, current)
@@ -190,10 +193,16 @@ export function LedgerScreen({ ledger, tab, current, language, busy, onSave, onS
   const firstGap = missing ? null : result?.firstPossible;
   const heading = tab === 'plan' ? t(language, 'finalBalance') : missing ? w('missingTitle') :
     firstGap ? w('possible') : t(language, 'safe');
-  const openEditor = (next: Editor) => setEditor(next);
+  const openEditor = (next: Editor) => { setNotice(null); setEditor(next); };
   const onToday = tab === 'today';
+  const canRecord = ledger.trial?.method === 'cash' && ledger.trial.day === current;
   const form = { ledger, language, current, busy, cancel: () => setEditor(null), save: (value: Ledger) => {
-    void onSave(value).then((ok) => { if (ok) setEditor(null); });
+    void onSave(value).then((ok) => {
+      if (!ok) return;
+      if (editor?.type === 'record') setNotice('expenseRecorded');
+      if (editor?.type === 'alternatives') setNotice('alternativeSaved');
+      setEditor(null);
+    });
   } };
 
   if (editor?.type === 'settings') return <LedgerSettings {...form} />;
@@ -201,6 +210,10 @@ export function LedgerScreen({ ledger, tab, current, language, busy, onSave, onS
   if (editor?.type === 'occurrence') return <OccurrenceForm {...form} item={editor.item} />;
   if (editor?.type === 'trial') return <TrialForm {...form} useExpected={useExpected} />;
   if (editor?.type === 'compare') return <PlanComparison {...form} useExpected={useExpected} close={form.cancel} />;
+  if (editor?.type === 'alternatives') return <SpendingOptions {...form} useExpected={useExpected} />;
+  if (editor?.type === 'record') return <RecordCashExpense {...form} />;
+  if (editor?.type === 'explain' && result) return <RoomExplanation ledger={ledger} language={language} useExpected={useExpected}
+    result={result} close={form.cancel} />;
   if (editor?.type === 'posted') return <PostedForm {...form} item={editor.item} credit={editor.credit}
     cancel={() => setEditor({ type: 'choosePosted', credit: editor.credit })} />;
   if (editor?.type === 'choosePosted') return <PickPosted ledger={ledger} current={current} language={language} credit={editor.credit}
@@ -208,6 +221,14 @@ export function LedgerScreen({ ledger, tab, current, language, busy, onSave, onS
   return <View style={formStyles.block}>
     <Text accessibilityRole="header" style={formStyles.heading}>{t(language, tab)}</Text>
     <Text style={formStyles.hint}>{ledger.name} · {ledger.currency} · {date(language, current, 'full')}</Text>
+    {notice && <Text accessibilityLiveRegion="polite" style={formStyles.detail}>{w(notice)}</Text>}
+    {canUndo && <View style={formStyles.wrap}>
+      <Action label={w('undoChange')} disabled={busy} secondary onPress={() => {
+        void onUndo().then((ok) => {
+          if (ok) { setNotice('undone'); scrollTop(); }
+        });
+      }} />
+    </View>}
     {tab === 'settings'
       ? <>
         <Action label={w('details')} disabled={busy} onPress={() => openEditor({ type: 'settings' })} />
@@ -256,10 +277,17 @@ export function LedgerScreen({ ledger, tab, current, language, busy, onSave, onS
               {result.reserved > 0 && <Text style={[formStyles.hint, onToday && formStyles.heroDetail]}>{w('savingsScheduled')} · {show(result.reserved)}</Text>}
               <Text style={[formStyles.hint, onToday && formStyles.heroDetail]}>{result.expected > 0 ? w('projected') : w('projections')}</Text>
               {onToday
-                ? <Action label={t(language, ledger.trial ? 'editExpense' : 'tryExpense')} secondary onPress={() => openEditor({ type: 'trial' })} />
+                ? <View style={formStyles.wrap}>
+                  {canRecord && <Action label={w('logTrial')} secondary disabled={busy} onPress={() => openEditor({ type: 'record' })} />}
+                  <Action label={t(language, ledger.trial ? 'editExpense' : 'tryExpense')} secondary onPress={() => openEditor({ type: 'trial' })} />
+                  <Action label={w('explainRoom')} secondary onPress={() => openEditor({ type: 'explain' })} />
+                </View>
                 : <GapDetails result={result} ledger={ledger} language={language} />}
             </View>
-            <Action label={w('compareChange')} secondary onPress={() => openEditor({ type: 'compare' })} />
+            <View style={formStyles.wrap}>
+              <Action label={w('compareOptions')} onPress={() => openEditor({ type: 'alternatives' })} />
+              <Action label={w('compareChange')} secondary onPress={() => openEditor({ type: 'compare' })} />
+            </View>
             {onToday && <View style={formStyles.wrap}>
               <Action label={w('logIncome')} secondary onPress={() => openEditor({ type: 'choosePosted', credit: true })} />
               <Action label={w('logPayment')} secondary onPress={() => openEditor({ type: 'choosePosted', credit: false })} />
@@ -278,6 +306,8 @@ export function LedgerScreen({ ledger, tab, current, language, busy, onSave, onS
             </View>
             {ledger.trial && <View style={formStyles.case}>
               <Text style={formStyles.title}>{w('trialSaved')} · {show(ledger.trial.amount)}</Text>
+              {!onToday && canRecord && <Action label={w('logTrial')} disabled={busy}
+                onPress={() => openEditor({ type: 'record' })} />}
               {comparison
                 ? <>
                   {ledger.trial.method === 'card' && ledger.trial.due && <Text style={formStyles.hint}>{w('due')} · {date(language, ledger.trial.due, 'full')}</Text>}

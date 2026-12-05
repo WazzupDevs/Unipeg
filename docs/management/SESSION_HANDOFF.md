@@ -90,8 +90,14 @@ Proje sahibinin sunduğu rapor `2433b8b` üzerindeki BT01–BT06 ve altı ek ör
 
 [İlk beta mimari incelemesi](BETA_ARCHITECTURE_REVIEW.md), R10/R11 bağlantıları, S066–S068, karar/yol haritası/durum/değişiklik kayıtları güncellendi. İlk sentetik prototip için yerel, hesap gerektirmeyen ve kapalı dışa aktarım önerildi. Şifreli dosyayla kurtarma ve uzak senkron ayrı adaylar. Kayıt güvencesi, kapsam onayı, bağımsız mimari denetim ve cihaz kanıtı açık. Önceki commit `d681456`. Yeni commit mesajı `research: review local beta storage and recovery`.
 
+## 5 Aralık — İlk cihaz prototipi onayı ve uygulama
+
+Proje sahibi önceki Android APK kapsamını açıkça onayladı, Android ve iOS'ta hızlı ve özenli arayüz istedi. `prototype/first-device` dalı `27e9271` üzerinden açıldı. [Uygulama ve derleme yönergesi](../../app/README.md), [onay](../decisions/DECISION_REGISTER.md#ilk-cihaz-prototipi-onayı) ve ilk cihaz kabul ölçütleri ayrı. Kod örnek defter, kuruş tabanlı hesap, kısa ve uzun dönem, yerel SQLite tercihi, harcama ve gecikme senaryosu içerir. Fiziksel Android/iOS, bağımsız mimari ve saha kanıtı açık. Yeni commit mesajı `feat: build the first UniPeg device prototype`.
+
+TypeScript, beş otomatik hesap ve kayıt testi ile 320 ve 390 CSS piksel genişlikte mobil tarayıcı akışı geçti. Web denemesinde 80 TL ek harcama 5 Ocak'ta 30 TL açık gösterdi ve yeniden yüklemede korundu. Ayarlarla geciktirilen burs 8 Ocak'ta 130 TL kısa dönem açığı verdi. Android release derlemesi ve lint geçti. 0.1.0 ARM64 APK için imza, paket ve ELF hizalaması, ağ izinleri ve gömülü çalışma zamanı doğrulandı. APK boyutu ve SHA-256 [uygulama yönergesinde](../../app/README.md) kayıtlı. ADB'ye bağlı telefon bulunmadı. iOS proje dosyaları ve Hermes paketi oluşturuldu. Xcode ile iOS cihaz derlemesi veya imzalama yapılmadı. S069–S070 araç belgelerine bağlanır.
+
 ## Devam promptu
 
 ```text
-Unipeg projesinde research/r01-product-market dalından devam et. AGENTS.md okuma sırasını izle. BETA_ARCHITECTURE_REVIEW.md üzerinden ilk sentetik prototip kapsamını ve D07/D10/D12 sınırlarını bağımsız mimari değerlendiriciyle doğrula, D02/D04 ile ilişkilendir. Sadece yetkili cihaz derlemesinde FIRST_DEVICE_ACCEPTANCE.md kontrollerini çalıştır. Ürün kapsamı, geliştirme, ödeme ve katılımcı dağıtımı için mevcut yetki sınırlarına uy. Durum, karar, kaynak, değişiklik ve tek devir kaydını güncelle.
+Unipeg projesinde prototype/first-device dalından devam et. AGENTS.md okuma sırasını izle. app/README.md içindeki 0.1.0 Android üç adımlı akışı gerçek telefonda çalıştır ve soğuk açılışları ölç. FIRST_DEVICE_ACCEPTANCE.md üzerinden kapsam ve cihaz kanıtını kaydet. iOS için Mac/Xcode ve cihaz doğrulaması ayrı. Üretim, canlı kişisel veri, mağaza yayını ve öğrenci dağıtımı ayrı yetki gerektirir. Durum, karar ve tek oturum devir kaydını güncelle.
 ```

@@ -1,5 +1,11 @@
 # Değişiklik kaydı
 
+## 2026-12-05 — İlk cihaz prototipi
+
+- Açık sahip onayıyla `prototype/first-device` dalı açıldı.
+- Günlük harcama, ay ve dönem görünümü, tutar simülasyonu, geciken burs, TR/EN/DE metinleri ve yerel senaryo kaydı eklendi.
+- Android ve iOS ortak Expo/React Native kaynakları ve yerel geliştirme komutları kaydedildi.
+
 ## 2026-12-05 — İlk prototipin yerel veri ve kurtarma incelemesi
 
 - D07/D10/D12 için yerel defter, şifreli dosya ve hesaplı senkron karşılaştırıldı. İlk sentetik prototip için veri sınırı, kayıt, göç, kurtarma ve silme akışı yazıldı.

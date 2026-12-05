@@ -64,6 +64,12 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 - **Açık kalanlar** — V1 kapsamı, ilk diller, pilot kampüs, fiyatlandırma ve geliştirme kararı. [Gelir seçenekleri](../finance/REVENUE_OPTIONS.md)
 - **Sınanacak kapsam** — İlk öğrenci betası için [kişisel çekirdek, bir kampüs adayı ve isteğe bağlı dil kapsamı](../design/V1_BETA_PROPOSAL.md) bir arada değerlendirilecek. Araştırma ve onay durumları açık.
 
+#### İlk cihaz prototipi onayı
+
+- **Onay** — Proje sahibi, 5 Aralık 2026. Önceki Android APK ve örnek veri prototipi önerisine açık onay verdi. Android ve iOS için hızlı, özenli ve kullanışlı arayüz istedi.
+- **Uygulanan kapsam** — Android ilk derleme hedefi. Ortak Expo/React Native kaynakları, yerel sentetik defter, günlük harcama, ay ve dönem görünümü, dil ve gider senaryosu. Canlı kişisel veri, öğrenci dağıtımı, mağaza ve ücretli hizmet bu onay kapsamı dışında.
+- **İz** — [Prototip](../../app/README.md) · [İlk cihaz testleri](../testing/FIRST_DEVICE_ACCEPTANCE.md). Onay D02/V1 kapsamının tamamını ve üretim kapısını kapatmaz.
+
 ### D03 — İlk kullanım ve minimum model
 
 - **Problem** — İlk sonucu güvenilir hesaplamak için hangi veri gerekli?

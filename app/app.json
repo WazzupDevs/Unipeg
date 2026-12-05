@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "UniPeg",
+    "slug": "unipeg-device",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F7F7F0",
+    "android": {
+      "package": "dev.wazzup.unipeg.prototype",
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.VIBRATE"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#183C2D"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "dev.wazzup.unipeg.prototype",
+      "supportsTablet": true
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/icon.png"
+    },
+    "icon": "./assets/icon.png"
+  }
+}

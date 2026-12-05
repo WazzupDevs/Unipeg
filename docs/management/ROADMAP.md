@@ -33,6 +33,10 @@ Bu öncelik sırası mevcut 16 kapı maddesini korur. D14'ün tek para biriminde
 
 [Yerel mimari ve kurtarma incelemesi](BETA_ARCHITECTURE_REVIEW.md) D07/D10/D12 karar girdisidir.
 
+## Yetkili ilk cihaz prototipi
+
+5 Aralık 2026 sahip onayıyla `prototype/first-device` dalında örnek verili, çevrimdışı ilk cihaz prototipi etkin. İlk hedef bağımsız Android APK. iOS ortak kaynak ve platform derleme doğrulaması ayrı izlenir. [Açık kapsam onayı](../decisions/DECISION_REGISTER.md#ilk-cihaz-prototipi-onayı)
+
 ## Kodlama kapısı
 
 Aşağıdaki koşulların her birini kanıt bağlantısı ve tarihle işaretle.

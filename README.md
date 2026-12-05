@@ -2,7 +2,7 @@
 
 Üniversite öğrencilerinin ellerindeki paranın ne zamana kadar yeteceğini, günlük kararların bunu nasıl değiştirdiğini ve hangi seçeneklerin kendi yaşam düzenlerine uyduğunu hesaplamayı amaçlayan ürün çalışması. Student Life Economy geçici proje adıdır.
 
-**Phase 0 — Project Foundation.** Bu depo araştırma, ürün tasarımı, karar ve denetim belgelerini içerir. Anlık durum ve çalışma sırası [PROJECT_STATE.md](PROJECT_STATE.md) dosyasındadır.
+**Phase 0 — Project Foundation.** Bu depo araştırma, ürün tasarımı, karar, denetim belgeleri ve [yetkili ilk cihaz prototipini](app/README.md) içerir. Anlık durum ve çalışma sırası [PROJECT_STATE.md](PROJECT_STATE.md) dosyasındadır.
 
 - [Kalıcı ajan talimatları](AGENTS.md) ve [Master Instructions V1.0](MASTER_INSTRUCTIONS.md)
 - [Ürün vizyonu](docs/vision/PRODUCT_VISION.md), [ürün ilkeleri](docs/vision/PRODUCT_PRINCIPLES.md) ve [tasarım taslağı](docs/design/MASTER_PRODUCT_BLUEPRINT.md)

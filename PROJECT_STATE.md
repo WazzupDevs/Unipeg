@@ -1,9 +1,9 @@
 # Proje durumu
 
 - **Tarih (TSİ)** — 2026-12-05
-- **Faz** — Phase 0 — Project Foundation. Araştırma ve ürün tasarımı.
+- **Faz** — Phase 0 — Project Foundation. Araştırma ve ürün tasarımı ile yetkili ilk cihaz prototipi.
 - **Kanonik başlangıç** — GitHub `main`, başlangıçta UniPeg README commit’i `0107cc5`, ardından proje temeli. Orijinal temel commit’i `c3b1112`.
-- **Aktif araştırma dalı** — `research/r01-product-market`.
+- **Aktif prototip dalı** — `prototype/first-device`. Araştırma tabanı `research/r01-product-market` / `27e9271`.
 - **GitHub** — [WazzupDevs/Unipeg](https://github.com/WazzupDevs/Unipeg), public. Proje sahibi bu hedefi ve mevcut README geçmişine eklemeyi yetkilendirdi. `main` temel belgeleri, `research/r01-product-market` araştırma ve oturum kayıtlarını taşır. UniPeg depo adıdır. D15 marka kararı açıktır.
 
 | Alan | Durum |
@@ -24,6 +24,7 @@
 | Sonraki paket | [V1 ve kapalı beta kapsam önerisi](docs/design/V1_BETA_PROPOSAL.md) ile [beta giriş kontrolleri](docs/testing/BETA_ENTRY_CHECKS.md) hazır. Form keşfi ayrı, ilk uygulama daveti için bağımsız inceleme, cihaz kanıtı, kapsam ve geliştirme onayı açık. |
 | Beta hesap incelemesi | [Bağımsız inceleme girdileri](docs/testing/BETA_REVIEW_TASKS.md) ve [altı vaka sonucu](docs/management/BETA_CALCULATION_AUDIT.md) hazır. Proje sahibinin ilettiği bağımsız raporda BT01–BT06 ve altı ek örnek sayısal olarak uyumlu. [Ekran kuralları](docs/design/BETA_BALANCE_RULES.md), [beş öncelikli karar](docs/management/ROADMAP.md#kodlama-öncesinde-ilk-beş-karar) ve [cihaz kabul listesi](docs/testing/FIRST_DEVICE_ACCEPTANCE.md) eklendi. Mimari denetim, kapsam onayı ve cihaz kanıtı açık. |
 | İlk prototip mimarisi | [D07/D10/D12 masa başı mimari incelemesi](docs/management/BETA_ARCHITECTURE_REVIEW.md) ve S066–S068 hazır. İlk öneri hesapsız, çevrimdışı, sentetik defter. Kapsam onayı, bağımsız mimari değerlendirme ve cihaz kanıtı açık. |
-| Ürün kodu | Geliştirme kapısı kapalı. |
+| Cihaz prototipi | [Android ve iOS ortak kaynakları](app/README.md) açıldı. Örnek defter, harcama senaryosu, ay/dönem görünümü ve SQLite üzerinde senaryo kaydı. Üretim, gerçek veri ve öğrenci daveti onayı açık. |
+| İlk prototip doğrulaması | Android 0.1.0 ARM64 APK derlendi ve test imzası doğrulandı. APK'da Hermes, SQLite ve ağ izni kontrol edildi. Beş otomatik test, TypeScript ve mobil web akışı geçti. iOS Hermes paketi oluşturuldu. Fiziksel cihaz açılışı, hız ve iOS cihaz derlemesi açık. |
 
 [R01 raporu](docs/research/R01-product-market.md), [kaynak sicili](docs/evidence/SOURCE_REGISTER.md) ve [oturum devri](docs/management/SESSION_HANDOFF.md) araştırmanın güncel kayıtlarıdır.

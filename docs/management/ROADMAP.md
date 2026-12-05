@@ -37,6 +37,8 @@ Bu öncelik sırası mevcut 16 kapı maddesini korur. D14'ün tek para biriminde
 
 5 Aralık 2026 sahip onayıyla `prototype/first-device` dalında örnek verili, çevrimdışı ilk cihaz prototipi etkin. İlk hedef bağımsız Android APK. iOS ortak kaynak ve platform derleme doğrulaması ayrı izlenir. [Açık kapsam onayı](../decisions/DECISION_REGISTER.md#ilk-cihaz-prototipi-onayı)
 
+5 Aralık 2026 ikinci sahip onayıyla `prototype/second-build` dalında 0.2.0 yerel bütçe çekirdeği, sentetik cihaz doğrulaması için derlendi. [İkinci sürüm kapsamı ve testler](../../app/README.md#020-yerel-bütçe-çekirdeği)
+
 ## Kodlama kapısı
 
 Aşağıdaki koşulların her birini kanıt bağlantısı ve tarihle işaretle.

@@ -96,8 +96,14 @@ Proje sahibi önceki Android APK kapsamını açıkça onayladı, Android ve iOS
 
 TypeScript, beş otomatik hesap ve kayıt testi ile 320 ve 390 CSS piksel genişlikte mobil tarayıcı akışı geçti. Web denemesinde 80 TL ek harcama 5 Ocak'ta 30 TL açık gösterdi ve yeniden yüklemede korundu. Ayarlarla geciktirilen burs 8 Ocak'ta 130 TL kısa dönem açığı verdi. Android release derlemesi ve lint geçti. 0.1.0 ARM64 APK için imza, paket ve ELF hizalaması, ağ izinleri ve gömülü çalışma zamanı doğrulandı. APK boyutu ve SHA-256 [uygulama yönergesinde](../../app/README.md) kayıtlı. ADB'ye bağlı telefon bulunmadı. iOS proje dosyaları ve Hermes paketi oluşturuldu. Xcode ile iOS cihaz derlemesi veya imzalama yapılmadı. S069–S070 araç belgelerine bağlanır.
 
+## 5 Aralık — İkinci cihaz build’i ve yerel bütçe çekirdeği
+
+Proje sahibi ikinci build'i hesap mantığı önceliğiyle yetkilendirdi. `prototype/second-build` tabanı `ee9547d`. [Sürüm ve hesap sınırları](../../app/README.md#020-yerel-bütçe-çekirdeği), yol haritası, onay, durum ve bu kayıt güncellendi. Ortak platform kodu kişisel defter, bakiye ve tarihli kalemler, tekrar ve istisnalar, gerçekleşme eşleme, aynı gün alt/üst açık, kısa/ay/dönem/12 ay planı, birikim, kart, esnek gider ve yerel saklama ekler. S069–S070 durumu önceki kaynak sicilinde geçerli. Çalışmada test ve önizleme kayıtları sentetik.
+
+22 test ve TypeScript denetimi geçti. Aynı gün sıra hesabı 350 küçük sentetik defter için her geçerli dizilimle karşılaştırıldı. Mobil tarayıcıda elle veri girişi, farklı işlem sırası, gelir hariç karşılaştırma, yeniden yükleme, birikim, kart, dönem, gerçekleşen kayıt, eksik tarih, Almanca, ayrı EUR defteri ve örnek defter açıldı. İmzalı Android release APK ve iOS Hermes paketi oluştu. Fiziksel cihazda güncelleme, açılış hızı, iOS cihaz imzası, bağımsız denetim ve üretim kararları açık. Yeni commit mesajı `feat: build the offline personal budget engine`.
+
 ## Devam promptu
 
 ```text
-Unipeg projesinde prototype/first-device dalından devam et. AGENTS.md okuma sırasını izle. app/README.md içindeki 0.1.0 Android üç adımlı akışı gerçek telefonda çalıştır ve soğuk açılışları ölç. FIRST_DEVICE_ACCEPTANCE.md üzerinden kapsam ve cihaz kanıtını kaydet. iOS için Mac/Xcode ve cihaz doğrulaması ayrı. Üretim, canlı kişisel veri, mağaza yayını ve öğrenci dağıtımı ayrı yetki gerektirir. Durum, karar ve tek oturum devir kaydını güncelle.
+Unipeg projesinde prototype/second-build dalından devam et. AGENTS.md okuma sırasını izle. app/README.md içindeki 0.2.0 akışını gerçek Android telefonda temiz kurulum ve 0.1.0 üzerine güncellemeyle çalıştır, BT ve mahremiyet kanıtını FIRST_DEVICE_ACCEPTANCE.md ile ilişkilendir. Bulunan işlev hatalarını önceliklendir ve cihaz arayüzü iyileştirmesini ayrı ele al. iOS için Mac/Xcode ve cihaz doğrulaması ayrı. Üretim, canlı kişisel veri, mağaza yayını ve öğrenci dağıtımı ayrı yetki gerektirir. Durum, karar ve tek oturum devir kaydını güncelle.
 ```

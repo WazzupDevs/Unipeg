@@ -70,6 +70,13 @@ Onaylanan seçimlerin ayrıntısı [ürün ilkelerinde](../vision/PRODUCT_PRINCI
 - **Uygulanan kapsam** — Android ilk derleme hedefi. Ortak Expo/React Native kaynakları, yerel sentetik defter, günlük harcama, ay ve dönem görünümü, dil ve gider senaryosu. Canlı kişisel veri, öğrenci dağıtımı, mağaza ve ücretli hizmet bu onay kapsamı dışında.
 - **İz** — [Prototip](../../app/README.md) · [İlk cihaz testleri](../testing/FIRST_DEVICE_ACCEPTANCE.md). Onay D02/V1 kapsamının tamamını ve üretim kapısını kapatmaz.
 
+#### İkinci cihaz build’i onayı
+
+- **Onay** — Proje sahibi, 5 Aralık 2026. İkinci build'in yapılmasını ve arayüz düzenlemelerinden önce uygulama mantığının kurulmasını istedi.
+- **Uygulanan kapsam** — Ayrı yerel defterler, başlangıç bakiyesi, tarihli ve tekrarlı gelir/gider, iade, gerçekleşme eşleme, aynı gün vade sırası, kısa/ay/dönem/12 ay görünümü, birikim, esnek gider erteleme, borç ve kart senaryosu. Arayüz işlevleri deneyecek kadar hazırlandı. [0.2.0](../../app/README.md#020-yerel-bütçe-çekirdeği)
+- **Prototip varsayımları** — Repodaki beta önerileri bu dalda test edilir. D03/D04/D05/D07/D10/D12/D14'ün üretim kararları araştırma statüsünde. Banka, erişim, öğrenci dağıtımı, cihaz testi ve kurtarma bağımsız kapsam ve kanıt gerektirir.
+- **Yeniden değerlendirme** — Cihaz denemesinde vade sırası, gerçekleşme eşlemesi veya birikim payı yanlış anlaşılırsa önce doğruluk ve kayıt güveni gözden geçirilir.
+
 ### D03 — İlk kullanım ve minimum model
 
 - **Problem** — İlk sonucu güvenilir hesaplamak için hangi veri gerekli?

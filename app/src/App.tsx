@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView,
+  ActivityIndicator, AppState, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView,
   StyleSheet, Switch, Text, TextInput, View, type ViewStyle,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
@@ -9,7 +9,12 @@ import {
   forecast, initial, monthEnd, opening, parseExpense, scenarioEntries, shortEnd, termEnd, today,
   type Entry, type Language, type Preferences,
 } from './budget';
-import { readPreferences, writePreferences } from './storage';
+import { readPreferences, readWorkspace, writePreferences, writeWorkspace } from './storage';
+import { forecastDay, localDay } from './ledger';
+import { replaceLedger, type Workspace } from './ledgerState';
+import { LedgerPicker, LedgerScreen } from './LedgerScreen';
+import { Action } from './ledgerControls';
+import { word } from './ledgerText';
 import { date, figure, money, t, unit } from './text';
 
 const palette = {
@@ -36,7 +41,7 @@ function Button({ title, onPress, primary = false, disabled = false }: {
   );
 }
 
-function Brand({ language }: { language: Language }) {
+function Brand({ language, demo, personal }: { language: Language; demo: boolean; personal: boolean }) {
   return (
     <View style={styles.header}>
       <View style={styles.brand}>
@@ -47,7 +52,9 @@ function Brand({ language }: { language: Language }) {
         </View>
         <Text style={styles.wordmark}>UniPeg</Text>
       </View>
-      <View style={styles.sample}><Text style={styles.sampleText}>{t(language, 'sample')}</Text></View>
+      {(demo || personal) && <View style={styles.sample}>
+        <Text style={styles.sampleText}>{demo ? t(language, 'sample') : word(language, 'personal')}</Text>
+      </View>}
     </View>
   );
 }
@@ -249,13 +256,12 @@ function PlanScreen({ prefs, entries, setPeriod, disabled }: {
   );
 }
 
-function SettingsScreen({ prefs, save, disabled }: {
+function LanguageSettings({ prefs, save, disabled }: {
   prefs: Preferences; save: (value: Preferences) => Promise<boolean>; disabled: boolean;
 }) {
   const language = prefs.language;
   return (
     <>
-      <View style={styles.titleBlock}><Text accessibilityRole="header" style={styles.pageTitle}>{t(language, 'settings')}</Text></View>
       <Text accessibilityRole="header" style={styles.sectionTitle}>{t(language, 'language')}</Text>
       <View style={styles.settingsGroup}>
         {languages.map(([value, label]) => (
@@ -266,6 +272,19 @@ function SettingsScreen({ prefs, save, disabled }: {
           </Pressable>
         ))}
       </View>
+    </>
+  );
+}
+
+function SettingsScreen({ prefs, save, disabled, exitDemo }: {
+  prefs: Preferences; save: (value: Preferences) => Promise<boolean>; disabled: boolean; exitDemo: () => void;
+}) {
+  const language = prefs.language;
+  return (
+    <>
+      <View style={styles.titleBlock}><Text accessibilityRole="header" style={styles.pageTitle}>{t(language, 'settings')}</Text></View>
+      <LanguageSettings prefs={prefs} save={save} disabled={disabled} />
+      <Action label={word(language, 'back')} onPress={exitDemo} disabled={disabled} />
       <View style={styles.sectionHead}><Text accessibilityRole="header" style={styles.sectionTitle}>{t(language, 'contents')}</Text></View>
       <View style={styles.settingsGroup}>
         <View style={styles.settingRow}><Text style={styles.entryName}>{t(language, 'currency')}</Text><Text style={styles.caption}>TRY</Text></View>
@@ -321,6 +340,8 @@ function ExpenseSheet({ prefs, entries, close, save, saving, saveError }: {
 
 export default function App() {
   const [prefs, setPrefs] = useState<Preferences | null>(null);
+  const [workspace, setWorkspace] = useState<Workspace | null>(null);
+  const [calendarDay, setCalendarDay] = useState(localDay);
   const [loadError, setLoadError] = useState(false);
   const [saveError, setSaveError] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -329,12 +350,24 @@ export default function App() {
   const saveLock = useRef(false);
   const scroll = useRef<ScrollView>(null);
   const language = prefs?.language ?? initial.language;
+  const activeLedger = workspace?.ledgers.find((ledger) => ledger.id === workspace.active);
+  const demo = workspace?.active === 'demo';
   const load = useCallback(async () => {
     setLoadError(false);
-    try { setPrefs(await readPreferences()); } catch { setLoadError(true); }
+    try {
+      const [settings, budgetWorkspace] = await Promise.all([readPreferences(), readWorkspace()]);
+      setPrefs(settings);
+      setWorkspace(budgetWorkspace);
+    } catch { setLoadError(true); }
   }, []);
   useEffect(() => { void load(); }, [load]);
-  useEffect(() => { scroll.current?.scrollTo({ y: 0, animated: false }); }, [tab]);
+  useEffect(() => { scroll.current?.scrollTo({ y: 0, animated: false }); }, [tab, workspace?.active]);
+  useEffect(() => {
+    const refreshDay = () => setCalendarDay(localDay());
+    const subscription = AppState.addEventListener('change', (state) => { if (state === 'active') refreshDay(); });
+    const timer = setInterval(refreshDay, 60_000);
+    return () => { subscription.remove(); clearInterval(timer); };
+  }, []);
 
   const save = useCallback(async (next: Preferences) => {
     if (saveLock.current) return false;
@@ -354,6 +387,24 @@ export default function App() {
     }
   }, []);
 
+  const saveWorkspace = useCallback(async (next: Workspace) => {
+    if (saveLock.current) return false;
+    saveLock.current = true;
+    setSaving(true);
+    setSaveError(false);
+    try {
+      await writeWorkspace(next);
+      setWorkspace(next);
+      return true;
+    } catch {
+      setSaveError(true);
+      return false;
+    } finally {
+      saveLock.current = false;
+      setSaving(false);
+    }
+  }, []);
+
   const entries = useMemo(() => scenarioEntries(prefs?.delayed ?? false), [prefs?.delayed]);
   const short = useMemo(() => forecast(entries, shortEnd, prefs?.expense), [entries, prefs?.expense]);
   const term = useMemo(() => forecast(entries, termEnd, prefs?.expense), [entries, prefs?.expense]);
@@ -362,22 +413,40 @@ export default function App() {
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
       <StatusBar style="dark" />
       <SafeAreaView style={styles.safeArea}>
-        <View style={styles.shell}>
-          <Brand language={language} />
-          {prefs ? (
+        <KeyboardAvoidingView style={styles.shell} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+          <Brand language={language} demo={demo} personal={Boolean(activeLedger)} />
+          {prefs && workspace ? (
             <>
-              <ScrollView ref={scroll} showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContents}>
+              <ScrollView ref={scroll} showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContents} keyboardShouldPersistTaps="handled">
                 {saveError && !expenseOpen && <Text accessibilityLiveRegion="polite" style={styles.danger}>{t(language, 'saveError')}</Text>}
-                {tab === 'today' && <TodayScreen prefs={prefs} entries={entries} short={short} term={term}
-                  openExpense={() => { setSaveError(false); setExpenseOpen(true); }}
-                  openPlan={() => setTab('plan')}
-                  openTerm={() => { setTab('plan'); if (prefs.period !== 'term') void save({ ...prefs, period: 'term' }); }} />}
-                {tab === 'plan' && <PlanScreen prefs={prefs} entries={entries} disabled={saving}
-                  setPeriod={(period) => { void save({ ...prefs, period }); }} />}
-                {tab === 'settings' && <SettingsScreen prefs={prefs} save={save} disabled={saving} />}
+                {demo ? <>
+                  {tab === 'today' && <TodayScreen prefs={prefs} entries={entries} short={short} term={term}
+                    openExpense={() => { setSaveError(false); setExpenseOpen(true); }}
+                    openPlan={() => setTab('plan')}
+                    openTerm={() => { setTab('plan'); if (prefs.period !== 'term') void save({ ...prefs, period: 'term' }); }} />}
+                  {tab === 'plan' && <PlanScreen prefs={prefs} entries={entries} disabled={saving}
+                    setPeriod={(period) => { void save({ ...prefs, period }); }} />}
+                  {tab === 'settings' && <SettingsScreen prefs={prefs} save={save} disabled={saving}
+                    exitDemo={() => { void saveWorkspace({ ...workspace, active: null }); }} />}
+                </> : <>
+                  {activeLedger
+                    ? <LedgerScreen key={`${activeLedger.id}-${tab}`} ledger={activeLedger} tab={tab}
+                      current={forecastDay(activeLedger, calendarDay)} language={language} busy={saving}
+                      onSave={(value) => saveWorkspace(replaceLedger(workspace, value))}
+                      onSwitch={() => { void saveWorkspace({ ...workspace, active: null }); }}
+                      onDelete={() => { void saveWorkspace({ ...workspace, active: null,
+                        ledgers: workspace.ledgers.filter((ledger) => ledger.id !== activeLedger.id) }); }} />
+                    : <LedgerPicker workspace={workspace} language={language} current={calendarDay} busy={saving}
+                      onOpen={(active) => { void saveWorkspace({ ...workspace, active }).then((ok) => { if (ok) setTab('today'); }); }}
+                      onCreate={(value) => saveWorkspace(replaceLedger(workspace, value)).then((ok) => {
+                        if (ok) setTab('today');
+                        return ok;
+                      })} />}
+                  {tab === 'settings' && <LanguageSettings prefs={prefs} save={save} disabled={saving} />}
+                </>}
               </ScrollView>
               <TabBar tab={tab} language={language} setTab={setTab} />
-              {expenseOpen && <ExpenseSheet prefs={prefs} entries={entries} save={save} saving={saving} saveError={saveError}
+              {demo && expenseOpen && <ExpenseSheet prefs={prefs} entries={entries} save={save} saving={saving} saveError={saveError}
                 close={() => setExpenseOpen(false)} />}
             </>
           ) : (
@@ -387,7 +456,7 @@ export default function App() {
               {loadError && <Button title={t(language, 'retry')} onPress={() => { void load(); }} />}
             </View>
           )}
-        </View>
+        </KeyboardAvoidingView>
       </SafeAreaView>
     </SafeAreaProvider>
   );

@@ -1,5 +1,11 @@
 # Değişiklik kaydı
 
+## 2026-12-05 — 0.2.0 yerel bütçe çekirdeği
+
+- Kişisel defter, başlangıç bakiyesi, tekil ve düzenli gelir/gider, gerçekleşme kaydı ve işlem sırası eklendi.
+- Kısa vade, ay, okul dönemi ve 12 ay, birikim, açık uyarısı, asgari plan ve ayrılmış TRY/EUR/USD defterleri aynı tarihli hesap motorundan çalışıyor.
+- Android 0.2.0 ARM64 APK, ortak iOS Hermes paketi, 22 otomatik test ve mobil tarayıcı akışı doğrulandı.
+
 ## 2026-12-05 — İlk cihaz prototipi
 
 - Açık sahip onayıyla `prototype/first-device` dalı açıldı.

@@ -1,6 +1,6 @@
 # UniPeg cihaz prototipi
 
-İlk cihaz denemesi, 1 Ocak–31 Mart 2027 tarihli sabit sentetik defteri kullanır. Bugün ekranı ilk vadeye kadar harcama payını ve dönem açığını gösterir. Harcama simülasyonu, bursu geciktirme ve dönem seçimi aynı kuruş tabanlı hesap motorunu kullanır. Anahtar olarak TRY korunur. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
+0.2.0, çevrimdışı bir kişisel bütçe defteri açar. 0.1.0'daki 1 Ocak–31 Mart 2027 tarihli sentetik defter **Örnek defteri aç** yolundan denenebilir. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
 
 ## Çalıştırma
 
@@ -18,9 +18,34 @@ npm run android:apk
 - `android:apk` bağımsız ARM64 paketini `android/app/build/outputs/apk/release/` altında üretir. İlk cihaz paketi test anahtarıyla imzalanır ve geliştirme sunucusuna ihtiyaç duymaz.
 - iOS kaynakları aynı ekran ve hesap kodunu kullanır. Mac üzerinde `npm run ios` ile yüklenebilir cihaz/simülatör derlemesi denenir.
 
-Prototip, gerçek finansal kayıt girişi, hesap, senkron, dışa aktarma, analitik ve mağaza dağıtımı içermez. Kullanıcı tercihi ve sentetik senaryo tek yerel SQLite satırına yazılır. Android yapılandırmasında ağ ve harici dosya izinleri kaldırılır. Gerçek cihaz performansı, işletim sistemi yedeği ve geri yükleme davranışı ayrı [cihaz kabul planında](../docs/testing/FIRST_DEVICE_ACCEPTANCE.md) doğrulanır.
+Android yapılandırmasında ağ ve harici dosya izinleri kaldırılır. 0.1.0 tercihi ve örnek senaryo korunur. 0.2.0 defterleri tek doğrulanmış işlemle ayrı SQLite tablosuna yazılır. Hesaplama ve kayıt çevrimdışı yürür. Gerçek cihaz performansı, işletim sistemi yedeği ve geri yükleme davranışı ayrı [cihaz kabul planında](../docs/testing/FIRST_DEVICE_ACCEPTANCE.md) doğrulanır.
 
-## İlk cihazda denenecek akış
+## 0.2.0 yerel bütçe çekirdeği
+
+| İşlev | Hesap kuralı |
+|---|---|
+| Defter | Başlangıç tarihi ve kullanılabilir bakiye öğrenci tarafından bildirilir. TRY, EUR ve USD ayrı defterlerde, en küçük para birimiyle ve birbirine dönüştürülmeden hesaplanır. |
+| Gelir ve gider | Tarihli maaş, harçlık, burs, zorunlu ve esnek gider, borç/ekstre ve iade girişleri. Tek seferlik, haftalık, aylık veya yıllık tekrar. Kısa ayda o ayın son günü kullanılır. Tekrar durdurulabilir ve yeniden açılabilir. |
+| İstisna ve eşleme | Oluşum taşınabilir, atlanabilir ve tutarı değiştirilebilir. Gerçekleşen kayıt tutarı, tarihi ve başlangıç bakiyesinde yer alıp almadığıyla eşlenir. Aynı oluşum bir kez sayılır ve önceki planlı bilgiye dönülebilir. |
+| Belirsizlik | Tutar/tarih boş kalabilir. Geçmişte kalan planlar öğrenci durum bildirene kadar işaretlenir. Aynı gün kısmen bilinen sıra korunur. Tahmini gelirler dışarı alınarak ikinci bir koşul hesaplanabilir. |
+| Ufuk | Kısa vade bir sonraki beklenen gelir gününe veya ay sonuna uzanır. Öğrenci kısa vade bitişini ve okul döneminin son gününü ayrıca belirleyebilir. Ay ve 12 ay aynı defterden hesaplanır. |
+| Birikim ve asgari plan | Kalan birikim hedefi bugünden bitişe kadar kuruşları koruyarak bölünür. Bugün ve izleyen günlerin payı görünür. Esnek giderlerin ertelenmesi halinde kalan açık ayrı hesaplanır. |
+| Deneme ve kart | Aday nakit gideri bugüne, kart gideri belirtilen ekstre vadesine yansır. Kullanılabilir kart limiti kullanıcının bildirdiği limitten hesaplanır. Aylık ek ihtiyaç önceki aylarla aynı açığı iki kez saymaz. |
+
+### Cihazda kısa deneme
+
+1. 0.1.0 yüklüyse 0.2.0 APK'yı üzerine kur. Ayarlar içinden **Defterler → Örnek defteri aç** yoluyla önceki örnek senaryo ve dil tercihini kontrol et.
+2. **Bir bütçe planı oluştur** ile 1 Ocak 2027 tarihli, 140 TL açılış bakiyesi olan bir defter aç. 3 Ocak'a 300 TL burs ve 300 TL zorunlu ödeme ekle. Önce 160 TL olası açık görünür. Bursun gün içi sırasını 1, ödemeninkini 2 yapınca 140 TL pay görünür.
+3. 180 TL harcama dene, 1 Ocak'ta 40 TL açık sonucunu kaydet, uygulamayı kapatıp aç. Kart senaryosunda aynı tutarın belirtilen ekstre tarihinde nakit planına yansıdığını kontrol et.
+
+### 0.2.0 doğrulaması
+
+- Android release ve lint geçti. ARM64 APK 27.728.254 bayt, sürüm kodu 2 ve 0.1.0 ile aynı test imzası. Paket kimliği, yerel SQLite, gömülü Hermes, ağ izni ve 16 KB paket hizalaması doğrulandı.
+- APK SHA-256 `c229ba8a2800d436d5f82762b6cd5bc39ebad578624321b35ada7c016b1bb916`.
+- TypeScript ve 22 test geçti. Aynı gün hesabı 350 örnekte mümkün her sırayla karşılaştırıldı. 360 piksel geniş mobil önizlemede kişisel defter, yeniden yükleme, dönem, birikim, kart, eşleme ve örnek defter test edildi.
+- iOS Hermes paketi hazır. İmzalı iOS cihaz paketi, gerçek Android güncellemesi, yerel veri kurtarma ve fiziksel açılış performansı cihaz doğrulamasına bağlı.
+
+## 0.1.0 örnek akışı
 
 1. Uçak modunda temiz açılışta 8 Ocak'a kadar **50 TL** pay ve 4 Şubat'ta **180 TL** dönem açığı görünür.
 2. Bugün için **80 TL** denendiğinde 5 Ocak'ta **30 TL** ilk açık görünür. Uygulama kapatılıp açıldığında senaryo korunur.

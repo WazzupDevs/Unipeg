@@ -1,0 +1,125 @@
+import {
+  currencies, includesOccurrence, kinds, maximumAmount, maximumPlans, maximumRules, parseDay, repeats,
+  type Day, type Ledger, type OccurrenceChange, type PlanOverride, type Rule, type Terms,
+} from './ledger.ts';
+
+export type Workspace = { version: 1; active: string | null; ledgers: Ledger[] };
+export const emptyWorkspace: Workspace = { version: 1, active: null, ledgers: [] };
+
+export function replaceLedger(workspace: Workspace, ledger: Ledger): Workspace {
+  const existing = workspace.ledgers.some((item) => item.id === ledger.id);
+  return { ...workspace, active: ledger.id, ledgers: existing
+    ? workspace.ledgers.map((item) => item.id === ledger.id ? ledger : item)
+    : [...workspace.ledgers, ledger] };
+}
+
+export function previousPlan(change: OccurrenceChange | undefined): PlanOverride | undefined {
+  if (!change) return undefined;
+  return change.status === 'planned' ? change : change.previous;
+}
+
+export function changeOccurrence(ledger: Ledger, id: string, change: OccurrenceChange | undefined): Ledger {
+  const changes = { ...ledger.changes };
+  if (change) changes[id] = change;
+  else delete changes[id];
+  return { ...ledger, changes };
+}
+
+function record(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function id(value: unknown): value is string {
+  return typeof value === 'string' && /^[a-zA-Z0-9_-]{1,50}$/.test(value);
+}
+
+function name(value: unknown): value is string {
+  return typeof value === 'string' && value.trim().length > 0 && value.length <= 80;
+}
+
+function day(value: unknown): value is Day {
+  return typeof value === 'string' && parseDay(value) !== null;
+}
+
+function integer(value: unknown, min: number, max: number): value is number {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= min && value <= max;
+}
+
+function terms(value: unknown): value is Terms {
+  return record(value) && name(value.name) && kinds.some((item) => item === value.kind) &&
+    (value.amount === null || integer(value.amount, 0, maximumAmount)) && typeof value.assumed === 'boolean' &&
+    (value.order === null || integer(value.order, 1, 99));
+}
+
+function rule(value: unknown, asOf: Day): value is Rule {
+  if (!record(value) || !id(value.id) || !repeats.some((item) => item === value.repeat) ||
+      !(value.date === null || (day(value.date) && value.date >= asOf)) ||
+      (value.repeat !== 'once' && !day(value.date)) ||
+      !(value.until === null || (day(value.date) && day(value.until) && value.until >= value.date)) ||
+      !Array.isArray(value.amendments) || !terms(value)) return false;
+  const candidate = value as Rule;
+  if (candidate.stopFrom !== null && (!day(candidate.stopFrom) || candidate.repeat === 'once' ||
+    !includesOccurrence(candidate, candidate.stopFrom))) return false;
+  let previous = '';
+  for (const item of candidate.amendments) {
+    if (!record(item) || !day(item.from) || item.from <= previous || !includesOccurrence(candidate, item.from) || !terms(item.terms)) return false;
+    previous = item.from;
+  }
+  return true;
+}
+
+function planOverride(value: unknown): boolean {
+  return record(value) && value.status === 'planned' && (value.date === null || day(value.date)) && terms(value.terms);
+}
+
+function validChange(value: unknown): boolean {
+  if (!record(value)) return false;
+  if (value.status === 'planned') return planOverride(value);
+  if (value.previous !== undefined && !planOverride(value.previous)) return false;
+  if (value.status === 'skipped') return true;
+  return value.status === 'posted' && day(value.date) && typeof value.included === 'boolean' &&
+    terms(value.terms) && value.terms.amount !== null;
+}
+
+function ledger(value: unknown): value is Ledger {
+  if (!record(value) || !id(value.id) || !name(value.name) ||
+      !currencies.some((item) => item === value.currency) || !day(value.asOf) ||
+      !(value.opening === null || integer(value.opening, -maximumAmount, maximumAmount)) ||
+      !(value.shortEnd === null || (day(value.shortEnd) && value.shortEnd >= value.asOf)) ||
+      !(value.termEnd === null || (day(value.termEnd) && value.termEnd >= value.asOf)) ||
+      !(value.riskLimit === null || integer(value.riskLimit, 0, maximumAmount)) ||
+      !Array.isArray(value.rules) || value.rules.length > maximumRules || !record(value.changes)) return false;
+
+  const asOf = value.asOf;
+  const rules = new Map<string, Rule>();
+  for (const item of value.rules) {
+    if (!rule(item, asOf) || rules.has(item.id)) return false;
+    rules.set(item.id, item);
+  }
+  for (const [key, change] of Object.entries(value.changes)) {
+    const [ruleId, slot, extra] = key.split('@');
+    const parent = rules.get(ruleId);
+    if (!parent || !slot || extra !== undefined || !validChange(change)) return false;
+    if (slot === 'unscheduled' ? !includesOccurrence(parent, null) : !day(slot) || !includesOccurrence(parent, slot)) return false;
+  }
+  const { savings, card, trial } = value;
+  if (savings !== null && !(record(savings) && integer(savings.amount, 1, maximumAmount) && day(savings.until) && savings.until >= asOf)) return false;
+  if (card !== null && !(record(card) && integer(card.limit, 0, maximumAmount) && integer(card.used, 0, maximumAmount))) return false;
+  if (trial !== null && !(record(trial) && day(trial.day) && trial.day >= asOf && integer(trial.amount, 1, maximumAmount) &&
+    ((trial.method === 'cash' && trial.due === null) || (trial.method === 'card' && day(trial.due) && trial.due >= trial.day)))) return false;
+  return true;
+}
+
+export function restoreWorkspace(raw: string | null): Workspace {
+  if (raw === null) return { ...emptyWorkspace, ledgers: [] };
+  const data: unknown = JSON.parse(raw);
+  if (!record(data) || data.version !== 1 || !Array.isArray(data.ledgers) || data.ledgers.length > maximumPlans ||
+      !(data.active === null || data.active === 'demo' || id(data.active))) throw new Error('Invalid ledger workspace');
+  const plans = new Set<string>();
+  for (const item of data.ledgers) {
+    if (!ledger(item) || item.id === 'demo' || plans.has(item.id)) throw new Error('Invalid ledger');
+    plans.add(item.id);
+  }
+  if (data.active && data.active !== 'demo' && !plans.has(data.active)) throw new Error('Unknown active ledger');
+  return data as Workspace;
+}

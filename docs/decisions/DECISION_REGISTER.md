@@ -290,6 +290,12 @@ D14 takvim araştırma girdisi olarak ay sonu, günü sonradan belirleme ve tek 
 - **Onay tarihi** — Açık
 - **Yeniden değerlendirme** — Lansman segmenti ve ad kullanılabilirliği araştırıldığında.
 
+### 0.7 kampüs ve Keşfet
+
+- **Kayıt** — Proje sahibi, 2026-12-05. Üniversiteler ve kampüs çevresindeki mekân/etkinliklerin uygulamaya eklenmesini, ürünün günlük bütçe kaydının yanında düzenli kullanılmasını istedi.
+- **Yetkili prototip** — Keşfet sekmesi, kişisel kampüs ve yer kaydı, favoriler, yedi birincil kaynak bağlantısı, tarihli ziyaret planı ve toplam tutarın mevcut defterde değerlendirilmesi. Katalog bağlantılarında yalnız mekân kimliği/kategorisi ve kaynak yönlendirmesi var. Dış fiyat ve erişim koşulları uygulama verisi olarak aktarılmıyor.
+- **Bağımlılıklar** — D02, D06, D08, D10, D13 ve D14. Canlı veya topluluk kataloğu, konum servisi, gerçek kampüs iş birliği, sponsorlu dağıtım ve ek para birimleri sonraki kapsam kararları.
+
 ## Durum sözlüğü
 
 | Durum | Gerekçe |

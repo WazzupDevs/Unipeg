@@ -9,6 +9,9 @@ import {
   forecast, initial, monthEnd, opening, parseExpense, scenarioEntries, shortEnd, termEnd, today,
   type Entry, type Language, type Preferences,
 } from './budget';
+import { CampusDiscover } from './CampusDiscover';
+import { emptyCampus } from './campus';
+import { campusWord } from './campusText';
 import { readPreferences, readWorkspace, writePreferences, writeWorkspace } from './storage';
 import { forecastDay, localDay } from './ledger';
 import { removeLedger, replaceLedger, undoLedger, type Workspace } from './ledgerState';
@@ -23,7 +26,7 @@ const palette = {
   danger: '#983F29', warning: '#FAEBE3', field: '#F1F3EB',
 };
 const languages: [Language, string][] = [['tr', 'Türkçe'], ['en', 'English'], ['de', 'Deutsch']];
-const tabs = ['today', 'plan', 'settings'] as const;
+const tabs = ['today', 'plan', 'discover', 'settings'] as const;
 type Tab = typeof tabs[number];
 type Result = ReturnType<typeof forecast>;
 
@@ -67,6 +70,11 @@ function NavIcon({ tab, active }: { tab: Tab; active: boolean }) {
   if (tab === 'plan') {
     return <View style={styles.iconChart}>{[7, 12, 17].map((height) => <View key={height} style={{ height, width: 3, borderRadius: 2, backgroundColor: stroke }} />)}</View>;
   }
+  if (tab === 'discover') {
+    return <View style={[styles.iconCompass, { borderColor: stroke }]}>
+      <View style={[styles.iconNeedle, { backgroundColor: stroke }]} />
+    </View>;
+  }
   return <View style={styles.iconSettings}>{[false, true].map((atRight) => (
     <View key={String(atRight)} style={[styles.iconTrack, { backgroundColor: stroke }]}>
       <View style={[styles.iconKnob, { backgroundColor: stroke }, atRight ? { right: 2 } : { left: 2 }]} />
@@ -83,7 +91,7 @@ function TabBar({ tab, setTab, language }: { tab: Tab; setTab: (tab: Tab) => voi
           <Pressable key={item} accessibilityRole="tab" accessibilityState={{ selected: active }}
             onPress={() => setTab(item)} style={styles.tab}>
             <View style={[styles.tabIcon, active && styles.tabIconActive]}><NavIcon tab={item} active={active} /></View>
-            <Text style={[styles.tabLabel, active && styles.tabLabelActive]}>{t(language, item)}</Text>
+            <Text style={[styles.tabLabel, active && styles.tabLabelActive]}>{item === 'discover' ? campusWord(language, 'discover') : t(language, item)}</Text>
           </Pressable>
         );
       })}
@@ -420,7 +428,15 @@ export default function App() {
             <>
               <ScrollView ref={scroll} showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContents} keyboardShouldPersistTaps="handled">
                 {saveError && !expenseOpen && <Text accessibilityLiveRegion="polite" style={styles.danger}>{t(language, 'saveError')}</Text>}
-                {demo ? <>
+                {tab === 'discover' ? <CampusDiscover state={workspace.campus ?? emptyCampus} ledger={activeLedger}
+                  language={language} calendarDay={calendarDay} scrollTop={scrollTop} busy={saving}
+                  save={(campus) => saveWorkspace({ ...workspace, campus })}
+                  apply={async (next) => {
+                    const ok = await saveWorkspace(replaceLedger(workspace, next));
+                    if (ok) setTab('plan');
+                    return ok;
+                  }}
+                  openLedger={() => setTab('today')} /> : demo ? <>
                   {tab === 'today' && <TodayScreen prefs={prefs} entries={entries} short={short} term={term}
                     openExpense={() => { setSaveError(false); setExpenseOpen(true); }}
                     openPlan={() => setTab('plan')}
@@ -529,6 +545,8 @@ const styles = StyleSheet.create({
   iconWallet: { width: 17, height: 13, borderRadius: 4, borderWidth: 1.7, justifyContent: 'center', alignItems: 'flex-end', paddingRight: 2 },
   iconDot: { width: 3, height: 3, borderRadius: 2 },
   iconChart: { height: 17, flexDirection: 'row', alignItems: 'flex-end', gap: 2 },
+  iconCompass: { width: 17, height: 17, borderRadius: 9, borderWidth: 1.7, alignItems: 'center', justifyContent: 'center' },
+  iconNeedle: { width: 4, height: 9, borderRadius: 2, transform: [{ rotate: '40deg' }] },
   iconSettings: { gap: 5 },
   iconTrack: { height: 1.5, width: 16, position: 'relative' },
   iconKnob: { position: 'absolute', top: -1.5, width: 5, height: 5, borderRadius: 2.5 },

@@ -1,6 +1,6 @@
 # UniPeg cihaz prototipi
 
-UniPeg çevrimdışı bir kişisel bütçe defteri açar. 0.6.0, kart/ekstre eşlemesi ve haftalık hedefleri önceki defterlerle uyumlu yerel kayıt biçiminde çalıştırır. 0.1.0'daki 1 Ocak–31 Mart 2027 tarihli sentetik defter **Örnek defteri aç** yolundan denenebilir. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
+UniPeg çevrimdışı bir kişisel bütçe defteri açar. 0.7.0, kişisel bütçeyi kampüs çevresindeki yer ve etkinlik planlarına bağlar. 0.1.0'daki 1 Ocak–31 Mart 2027 tarihli sentetik defter **Örnek defteri aç** yolundan denenebilir. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
 
 ## Çalıştırma
 
@@ -20,6 +20,19 @@ npm run android:verify
 - iOS kaynakları aynı ekran ve hesap kodunu kullanır. Mac üzerinde `npm run ios` ile yüklenebilir cihaz/simülatör derlemesi denenir.
 
 Android yapılandırmasında ağ ve harici dosya izinleri kaldırılır. 0.1.0 tercihi ve örnek senaryo korunur. 0.2.0 defterleri tek doğrulanmış işlemle ayrı SQLite tablosuna yazılır. Hesaplama ve kayıt çevrimdışı yürür. Gerçek cihaz performansı, işletim sistemi yedeği ve geri yükleme davranışı ayrı [cihaz kabul planında](../docs/testing/FIRST_DEVICE_ACCEPTANCE.md) doğrulanır.
+
+## 0.7.0 kampüs ve Keşfet
+
+1. **Keşfet → Kampüs seç** ile Sakarya Esentepe, Goethe Campus Westend veya kendi üniversiteni seç. Seçim isteğe bağlıdır. Kampüs değişimi defterin para birimini ve geçmiş kayıtlarını değiştirmez.
+2. Tür, arama ve **Ücretsiz giriş** filtresiyle yerleri bul. Kendi yerini veya etkinliğini ekleyebilir, fiyatına tarih ve giriş/indirim notu bağlayabilirsin. Favoriler kampüs değişse de saklanır.
+3. **Bütçende dene** içinde mekân veya etkinlik bedelini, gidiş-dönüş ulaşımı ve ek masrafı gir. Bilinmeyen bedel boş kalır. 0 bedel ile ulaşım ayrı çalışır. Uygun benzer kayıt, aynı yol ve ek masraf varsayımı açıkça gösterilerek karşılaştırılır.
+4. Planın tahmini gelir dahil veya hariç sonucunu gör. İstersen toplamı tek bir planlı gider olarak seçtiğin ödeme gününe ekle. Nakit, ödeme gerçekleştiğinde deftere işlenir.
+
+Yedi başlangıç kaydı işletme veya kurum sayfasına yönlendirir. Kaynaktan fiyat, menü, seans veya saat taşınmaz. Kişisel kalemler ve favoriler cihazda saklanır. Türkçe, İngilizce, Almanca ve ayrı TRY/EUR/USD defterleri desteklenir. Diğer kampüslerde kişisel yer/etkinlik kaydıyla başlanır. Katalog ağ bağlantısı istemez, kaynak sayfaları cihazın tarayıcısında açılır.
+
+50 otomatik test ile TypeScript denetimi geçti. `python scripts/verify-campus.py <0.6-web-dizini> <0.7-web-dizini>` eski defterin açılmasını, kaynak kartlarını, 360 TL toplamı, planlı gideri, özel kampüsü, ücretsiz etkinliği, aynı gün alternatifini, para birimi ve yeniden açılışta favoriyi doğrular.
+
+Android ARM64 paketinin sürüm kodu 7, test imzası 0.6.0 ile aynı. SHA-256 `00a4abec32ded527b1703dfd3ea92bc147f8ce38b82c1f34385c46e2c8b4ec5a`.
 
 ## 0.6.0 kart ve haftalık harcama
 

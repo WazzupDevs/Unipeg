@@ -1,5 +1,12 @@
 # Değişiklik kaydı
 
+## 2026-12-05 — 0.7.0 kampüs ve Keşfet
+
+- Kampüs seçimi, kişisel üniversite ve kampüs kaydı, ad/kategori araması, ücretsiz giriş filtresi, kişisel yer ve tarihli etkinlik, favoriler.
+- Esentepe, Serdivan ve Campus Westend için yemek, kafe, spor ve eğlence bağlantıları. Dış fiyatlar ve seans bilgileri kopyalanmıyor.
+- Bilet/yemek, ulaşım ve ek masraf tek ziyarette toplanıyor. Defter ile ortak vadede hesap, benzer seçenek maliyeti ve açık onayla kategoriye bağlı planlı harcama kaydı eklendi.
+- 50 otomatik test ve 0.6.0 defterinden tekrar çalıştırılabilir mobil önizleme denetimi geçti.
+
 ## 2026-12-05 — 0.6.0 kart ve haftalık harcama
 
 - Kart alışverişi var olan veya yeni ekstreye bağlanıyor. Bildirilen kart limiti, kullanılan tutar ve nakit etkisi ayrı tutuluyor.

@@ -1,12 +1,12 @@
 import {
   addDays, analyze, horizon, maximumAmount, maximumRules, newLedger, occurrenceId, occurrences, parseDay, scenarioRisk, yearEnd,
-  type Analysis, type Day, type Ledger, type Occurrence, type Rule,
+  type Analysis, type Day, type Ledger, type Occurrence, type Rule, type SpendingCategory,
 } from './ledger.ts';
 import { changeOccurrence } from './ledgerState.ts';
 
 export type PlanEdit =
   | { kind: 'existing'; id: string; date: Day; amount: number | null }
-  | { kind: 'event'; id: string; name: string; date: Day; amount: number };
+  | { kind: 'event'; id: string; name: string; date: Day; amount: number; category?: SpendingCategory };
 
 function plannedRule(id: string, name: string, date: Day, amount: number, kind: Rule['kind']): Rule {
   return { id, name, date, amount, kind, assumed: kind === 'income', order: null,
@@ -42,7 +42,9 @@ export function comparePlan(ledger: Ledger, current: Day, edit: PlanEdit, deferr
     const name = edit.name.trim();
     if (!name || name.length > 80 || edit.amount <= 0 || ledger.rules.length >= maximumRules ||
       !/^[a-zA-Z0-9_-]{1,50}$/.test(edit.id) || ledger.rules.some((rule) => rule.id === edit.id)) return null;
-    changed = { ...ledger, rules: [...ledger.rules, plannedRule(edit.id, name, edit.date, edit.amount, 'flexible')] };
+    const rule = plannedRule(edit.id, name, edit.date, edit.amount, 'flexible');
+    if (edit.category) rule.category = edit.category;
+    changed = { ...ledger, rules: [...ledger.rules, rule] };
   }
 
   // Both plans count the same days, including the moved payment date or new income date.

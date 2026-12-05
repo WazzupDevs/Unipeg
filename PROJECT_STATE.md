@@ -3,7 +3,7 @@
 - **Tarih (TSİ)** — 2026-12-05
 - **Faz** — Phase 0 — Project Foundation. Araştırma, ürün tasarımı ve yetkili yerel cihaz prototipleri.
 - **Kanonik başlangıç** — GitHub `main`, başlangıçta UniPeg README commit’i `0107cc5`, ardından proje temeli. Orijinal temel commit’i `c3b1112`.
-- **Aktif prototip dalı** — `prototype/sixth-build`. 0.5.0 tabanı `1170fff`, araştırma tabanı `research/r01-product-market` / `27e9271`.
+- **Aktif prototip dalı** — `prototype/seventh-build`. 0.6.0 tabanı `8587e64`, araştırma tabanı `research/r01-product-market` / `27e9271`.
 - **GitHub** — [WazzupDevs/Unipeg](https://github.com/WazzupDevs/Unipeg), public. Proje sahibi bu hedefi ve mevcut README geçmişine eklemeyi yetkilendirdi. `main` temel belgeleri, `research/r01-product-market` araştırma ve oturum kayıtlarını taşır. UniPeg depo adıdır. D15 marka kararı açıktır.
 
 | Alan | Durum |
@@ -31,5 +31,6 @@
 | Dördüncü build | [0.4.0 plan değişikliği karşılaştırması](app/README.md#040-plan-değişikliği-karşılaştırması) hazır. Gelir/gider değişikliği, etkinlik ve esnek gider erteleme ortak vadede karşılaştırılıyor. 29 test ve 0.3.0 kaydıyla mobil önizleme geçti. Android APK imzası ve iOS kod paketi doğrulandı. Telefonda kurulum, hız ve iOS cihaz derlemesi açık. |
 | Beşinci build | [0.5.0 harcama kararı ve geri alma](app/README.md#050-harcama-kararı-ve-geri-alma) hazır. Üç nakit seçeneği, bağlayıcı ödeme tarihi, gerçekleşen kayıt ve kalıcı son değişiklik geri alma. 38 test ile önceki kayıt, yazma hatası, çift dokunuş ve yeniden açma mobil önizlemede doğrulandı. Android APK imza ve sürüm denetimi geçti. Fiziksel kurulum ve iOS cihaz paketi açık. |
 | Altıncı build | [0.6.0 kart ve haftalık harcama](app/README.md#060-kart-ve-haftalık-harcama) hazır. 45 test ve 0.5.0 ile mobil önizleme geçti. Android ARM64 APK imzası ve iOS kod paketi doğrulandı. Fiziksel cihaz, yedekleme ve iOS imzası açık. |
+| Yedinci build | [0.7.0 kampüs ve Keşfet](app/README.md#070-kampüs-ve-keşfet) yerel kayıt, kategori/ücretsiz giriş filtresi, favori, bilinmeyen fiyat, toplam ziyaret bedeli ve bütçe planlaması getirir. Esentepe ve Westend için yedi birincil kaynak bağlantısı var. Diğer kampüsler kişisel olarak eklenebilir. 50 test ve 0.6.0 defterinden mobil önizleme akışı geçti. Aynı test imzasıyla Android ARM64 APK hazır. Canlı kampüs/işletme verisi, doğrulanmış fiyat ve fırsat güncellemesi sonraki kapsam adayları. |
 
 [R01 raporu](docs/research/R01-product-market.md), [kaynak sicili](docs/evidence/SOURCE_REGISTER.md) ve [oturum devri](docs/management/SESSION_HANDOFF.md) araştırmanın güncel kayıtlarıdır.

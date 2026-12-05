@@ -3,8 +3,10 @@ import {
   type Day, type Ledger, type OccurrenceChange, type PlanOverride, type Rule, type Terms,
 } from './ledger.ts';
 
+import { validCampusState, type CampusState } from './campus.ts';
+
 type UndoEntry = { previous: Ledger; restoreTrial: boolean };
-export type Workspace = { version: 1; active: string | null; ledgers: Ledger[]; undo?: Record<string, UndoEntry> };
+export type Workspace = { version: 1; active: string | null; ledgers: Ledger[]; undo?: Record<string, UndoEntry>; campus?: CampusState };
 export const emptyWorkspace: Workspace = { version: 1, active: null, ledgers: [] };
 
 export function replaceLedger(workspace: Workspace, ledger: Ledger): Workspace {
@@ -161,6 +163,7 @@ export function restoreWorkspace(raw: string | null): Workspace {
     plans.add(item.id);
   }
   if (data.active && data.active !== 'demo' && !plans.has(data.active)) throw new Error('Unknown active ledger');
+  if (data.campus !== undefined && !validCampusState(data.campus)) throw new Error('Invalid campus workspace');
   if (data.undo !== undefined) {
     if (!record(data.undo)) throw new Error('Invalid undo history');
     for (const [key, snapshot] of Object.entries(data.undo)) {

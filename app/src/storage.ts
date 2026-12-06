@@ -1,3 +1,4 @@
+import { parseCatalogPack, type CatalogPack } from './catalogPack';
 import { openDatabaseAsync } from 'expo-sqlite';
 import { restorePreferences } from './budget';
 import type { Preferences } from './budget';
@@ -9,6 +10,7 @@ async function getDatabase() {
   database ??= openDatabaseAsync('unipeg-prototype.db').then(async (db) => {
     await db.execAsync(`
       CREATE TABLE IF NOT EXISTS prototype_preferences (id INTEGER PRIMARY KEY CHECK (id = 1), value TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS campus_catalog (id INTEGER PRIMARY KEY CHECK (id = 1), value TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS ledger_workspace (id INTEGER PRIMARY KEY CHECK (id = 1), value TEXT NOT NULL);
     `);
     return db;
@@ -46,5 +48,21 @@ export async function writePreferences(value: Preferences): Promise<void> {
   await db.runAsync(
     'INSERT INTO prototype_preferences (id, value) VALUES (1, ?) ON CONFLICT (id) DO UPDATE SET value = excluded.value',
     JSON.stringify(value),
+  );
+}
+
+export async function readCatalog(): Promise<CatalogPack | null> {
+  const db = await getDatabase();
+  const row = await db.getFirstAsync<{ value: string }>('SELECT value FROM campus_catalog WHERE id = 1');
+  return row ? parseCatalogPack(row.value) : null;
+}
+
+export async function writeCatalog(pack: CatalogPack): Promise<void> {
+  const db = await getDatabase();
+  const encoded = JSON.stringify(pack);
+  if (!parseCatalogPack(encoded)) throw new Error('Invalid catalog pack');
+  await db.runAsync(
+    'INSERT INTO campus_catalog (id, value) VALUES (1, ?) ON CONFLICT (id) DO UPDATE SET value = excluded.value',
+    encoded,
   );
 }

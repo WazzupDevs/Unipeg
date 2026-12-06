@@ -1,3 +1,4 @@
+import { parseCatalogPack, type CatalogPack } from './catalogPack';
 import { restorePreferences } from './budget';
 import type { Preferences } from './budget';
 import { restoreWorkspace, type Workspace } from './ledgerState';
@@ -21,4 +22,17 @@ export async function writeWorkspace(value: Workspace) {
   const encoded = JSON.stringify(value);
   restoreWorkspace(encoded);
   localStorage.setItem(workspaceKey, encoded);
+}
+
+const catalogKey = 'unipeg-campus-catalog-v1';
+
+export async function readCatalog(): Promise<CatalogPack | null> {
+  const stored = localStorage.getItem(catalogKey);
+  return stored ? parseCatalogPack(stored) : null;
+}
+
+export async function writeCatalog(pack: CatalogPack) {
+  const encoded = JSON.stringify(pack);
+  if (!parseCatalogPack(encoded)) throw new Error('Invalid catalog pack');
+  localStorage.setItem(catalogKey, encoded);
 }

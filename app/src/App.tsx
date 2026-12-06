@@ -14,9 +14,10 @@ import { TodayAgenda, VisitAgenda } from './VisitAgenda';
 import { CampusWeekPreview } from './CampusWeekPreview';
 import { weekEvents } from './campusWeek';
 import { CampusDiscover } from './CampusDiscover';
-import { directoryPlaces, emptyCampus } from './campus';
+import { emptyCampus } from './campus';
+import { publicPlaces, type CatalogPack } from './catalogPack';
 import { campusWord } from './campusText';
-import { readPreferences, readWorkspace, writePreferences, writeWorkspace } from './storage';
+import { readCatalog, readPreferences, readWorkspace, writeCatalog, writePreferences, writeWorkspace } from './storage';
 import { forecastDay, localDay } from './ledger';
 import { removeLedger, replaceLedger, undoLedger, type Workspace } from './ledgerState';
 import { LedgerPicker, LedgerScreen } from './LedgerScreen';
@@ -353,6 +354,7 @@ function ExpenseSheet({ prefs, entries, close, save, saving, saveError }: {
 export default function App() {
   const [prefs, setPrefs] = useState<Preferences | null>(null);
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
+  const [catalog, setCatalog] = useState<CatalogPack | null>(null);
   const [calendarDay, setCalendarDay] = useState(localDay);
   const [loadError, setLoadError] = useState(false);
   const [saveError, setSaveError] = useState(false);
@@ -374,15 +376,17 @@ export default function App() {
   const demo = workspace?.active === 'demo';
   const activeDay = activeLedger ? forecastDay(activeLedger, calendarDay) : calendarDay;
   const campusState = workspace?.campus;
+  const campusPlaces = useMemo(() => publicPlaces(catalog, new Set(campusState?.places.map((place) => place.id))), [catalog, campusState]);
   const weeklyCount = useMemo(() => campusState?.selected
-    ? weekEvents([...directoryPlaces, ...campusState.places], campusState.selected, calendarDay).length : 0, [campusState, calendarDay]);
+    ? weekEvents([...campusPlaces, ...campusState.places], campusState.selected, calendarDay).length : 0, [campusPlaces, campusState, calendarDay]);
   const hasUndo = Boolean(activeLedger && workspace?.undo && Object.hasOwn(workspace.undo, activeLedger.id));
   const load = useCallback(async () => {
     setLoadError(false);
     try {
-      const [settings, budgetWorkspace] = await Promise.all([readPreferences(), readWorkspace()]);
+      const [settings, budgetWorkspace, savedCatalog] = await Promise.all([readPreferences(), readWorkspace(), readCatalog().catch(() => null)]);
       setPrefs(settings);
       setWorkspace(budgetWorkspace);
+      setCatalog(savedCatalog);
     } catch { setLoadError(true); }
   }, []);
   useEffect(() => { void load(); }, [load]);
@@ -430,6 +434,24 @@ export default function App() {
     }
   }, []);
 
+  const saveCatalog = useCallback(async (pack: CatalogPack) => {
+    if (saveLock.current || pack.revision <= (catalog?.revision ?? 0) || pack.issuedOn > localDay()) return false;
+    saveLock.current = true;
+    setSaving(true);
+    setSaveError(false);
+    try {
+      await writeCatalog(pack);
+      setCatalog(pack);
+      return true;
+    } catch {
+      setSaveError(true);
+      return false;
+    } finally {
+      saveLock.current = false;
+      setSaving(false);
+    }
+  }, [catalog]);
+
   const entries = useMemo(() => scenarioEntries(prefs?.delayed ?? false), [prefs?.delayed]);
   const short = useMemo(() => forecast(entries, shortEnd, prefs?.expense), [entries, prefs?.expense]);
   const term = useMemo(() => forecast(entries, termEnd, prefs?.expense), [entries, prefs?.expense]);
@@ -446,6 +468,7 @@ export default function App() {
                 {saveError && !expenseOpen && <Text accessibilityLiveRegion="polite" style={styles.danger}>{t(language, 'saveError')}</Text>}
                 {tab === 'discover' ? <CampusDiscover key={discoverTarget ?? (discoverWeek ? 'week' : 'list')} initialPlace={discoverTarget}
                   initialWeek={discoverWeek} state={campusState ?? emptyCampus} ledger={activeLedger}
+                  publicCatalog={campusPlaces} pack={catalog} savePack={saveCatalog}
                   language={language} calendarDay={calendarDay} scrollTop={scrollTop} busy={saving}
                   save={(campus) => saveWorkspace({ ...workspace, campus })}
                   apply={async (next, visitId) => {

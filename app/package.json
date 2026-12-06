@@ -1,19 +1,20 @@
 {
   "name": "unipeg-device-prototype",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "private": true,
   "main": "index.ts",
   "scripts": {
     "start": "expo start --offline",
     "ios": "expo run:ios",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test src/budget.test.ts src/ledger.test.ts src/planComparison.test.ts src/spendingDecision.test.ts src/cardAndWeekly.test.ts src/campus.test.ts src/visits.test.ts src/money.test.ts src/campusWeek.test.ts",
+    "test": "node --experimental-strip-types --test src/budget.test.ts src/ledger.test.ts src/planComparison.test.ts src/spendingDecision.test.ts src/cardAndWeekly.test.ts src/campus.test.ts src/visits.test.ts src/money.test.ts src/campusWeek.test.ts src/catalogPack.test.ts src/campusBudget.test.ts",
     "preview": "expo export --platform web",
     "android:verify": "bash scripts/verify-android.sh",
     "android:apk": "expo prebuild --platform android --no-install && cd android && ./gradlew --init-script ../gradle/android-prototype.init.gradle :app:assembleRelease -PreactNativeArchitectures=arm64-v8a"
   },
   "dependencies": {
     "expo": "56.0.24",
+    "expo-file-system": "56.0.11",
     "expo-sqlite": "56.0.6",
     "expo-status-bar": "~56.0.4",
     "react": "19.2.3",

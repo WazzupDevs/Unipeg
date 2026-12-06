@@ -1,5 +1,11 @@
 # Değişiklik kaydı
 
+## 2026-12-06 — 0.10.0 katalog paketi ve toplam bütçe
+
+- Kaynaklı katalog dosyası sistem seçicisinden önizlenir ve cihazda ayrı saklanır. İlk paket üç duyuru ekler.
+- Keşfet, seçilen haftayı giriş, gidiş-dönüş ve ek masraf toplamıyla süzer. Bilinmeyen maliyet ayrı kalır.
+- Sonuç seçildiğinde yol ve ek masraf tahmini planlamaya taşınır. 0.9 kayıt geçişi ve yeniden açılış doğrulandı.
+
 ## 2026-12-06 — 0.9.0 haftalık kampüs
 
 - Bugün ve Keşfet'ten yedi günlük kampüs takvimi. Ziyaret ve fiyat geçerliliği, kaynak bağlantısı ve kayıt süresi birlikte gösteriliyor.

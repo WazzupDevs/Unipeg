@@ -144,8 +144,14 @@ Açık işler canlı katalog ve etkinlik dağıtımı, takipli öğrenci fiyatı
 
 64 otomatik kontrol ve 0.8'den mobil önizleme geçişi. Gerçek kaynak etiketi, ücretsiz etkinlik/koşullu indirim, günü dışında planlayamama, kayıt tarihi, 3,50 EUR ulaşım ve teklif/duyuru süresi geçti. Android ARM64 APK 0.8 ile aynı test imzasını kullandı. iOS Hermes kod paketi üretildi. Resmi canlı yenileme servisi, yerel şifreli yedek, imzalı iOS cihaz paketi ve gerçek cihaz denetimi açık. Yeni commit mesajı `feat: connect weekly campus events and sourced offers with planning`.
 
+## 6 Aralık — 0.10.0 katalog paketi ve toplam bütçe
+
+`prototype/catalog-pack-budget` tabanı `ef92c51`. Dosya seçici, revizyon ve kaynak alanı kontrolü, açık önizleme, ayrı yerel katalog kaydı ve toplam bütçeye göre Keşfet eklendi. İlk paket S089–S091'deki üç yeni duyuruyu taşır. Bütçeye uyan, tutarı belirsiz ve bütçeyi aşan seçenekler ayrı görünür. Yol ve ek masraf tahmini ziyaret ekranına geçer. [Katalog paketi](../../app/catalog-packs/unipeg-campus-01.json) · [Tasarım](../design/CAMPUS_CATALOG.md#010-dosya-ile-katalog-yenileme)
+
+69 otomatik kontrol ve 0.9'dan mobil önizlemede defter/favori geçişi. Bozuk dosya, eski revizyon, kişisel verinin değişmemesi, yeniden açılışta katalog, toplam ve takvime aktarım doğrulandı. Android ARM64 APK imzası, sürüm kodu ve ABI denetlendi. iOS Hermes kod paketi üretildi. Otomatik yenileme, dosya imzası, şifreli cihaz aktarımı ve gerçek cihaz dosya seçici denemesi açık. Yeni commit mesajı `feat: import local campus packs and compare full visit costs`.
+
 ## Devam promptu
 
 ```text
-Unipeg projesinde prototype/campus-week dalından devam et. AGENTS.md okuma sırasını izle. CAMPUS_CATALOG.md ile 0.9 haftalık kampüs paketlerini genişlet. Kaynağın tarihini, yayın hakkını ve uygunluk koşulunu koru. Katalog yenilemesi ve yerel şifreli cihaz aktarımı için ayrı doğrulama planı çıkar. Durum, karar ve oturum devir kaydını güncelle.
+Unipeg projesinde prototype/catalog-pack-budget dalından devam et. AGENTS.md okuma sırasını izle. 0.10 katalog biçimini ve yerel verinin ayrımını koru. Bir sonraki iş olarak şifreli yerel yedek/geri yükleme akışını tasarla ve doğrula. Otomatik katalog dağıtımı ve imza için ayrı sahip kararı kaydını güncelle.
 ```

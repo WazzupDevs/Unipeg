@@ -1,6 +1,6 @@
 # UniPeg cihaz prototipi
 
-UniPeg çevrimdışı bir kişisel bütçe defteri açar. 0.9.0 haftalık kampüs keşfini, kaynaklı giriş koşullarını ve bütçe/takvim akışını birleştirir. 0.1.0'daki 1 Ocak–31 Mart 2027 tarihli sentetik defter **Örnek defteri aç** yolundan denenebilir. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
+UniPeg çevrimdışı bir kişisel bütçe defteri açar. 0.10.0 dosya ile haftalık katalog yenilemeyi, toplam bütçeye göre keşfi ve yerel takvim akışını birleştirir. 0.1.0'daki 1 Ocak–31 Mart 2027 tarihli sentetik defter **Örnek defteri aç** yolundan denenebilir. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
 
 ## Çalıştırma
 
@@ -20,6 +20,14 @@ npm run android:verify
 - iOS kaynakları aynı ekran ve hesap kodunu kullanır. Mac üzerinde `npm run ios` ile yüklenebilir cihaz/simülatör derlemesi denenir.
 
 Android yapılandırmasında ağ ve harici dosya izinleri kaldırılır. 0.1.0 tercihi ve örnek senaryo korunur. 0.2.0 defterleri tek doğrulanmış işlemle ayrı SQLite tablosuna yazılır. Hesaplama ve kayıt çevrimdışı yürür. Gerçek cihaz performansı, işletim sistemi yedeği ve geri yükleme davranışı ayrı [cihaz kabul planında](../docs/testing/FIRST_DEVICE_ACCEPTANCE.md) doğrulanır.
+
+## 0.10.0 katalog paketi ve toplam bütçe
+
+[İlk katalog paketini](catalog-packs/unipeg-campus-01.json) indir. **Keşfet → Katalog paketi yükle → JSON dosyası seç → Paketi uygula** akışını kullan. Yüklü dosya, cihazdaki kişisel kayıtları koruyarak yeni kampüs duyurularını ekler.
+
+**Keşfet → Toplam bütçeme göre** bölümünde üst sınırı ve planladığın yol/ek masrafı gir. Ücretsiz kalem için sıfır yaz. Seçenekler bütçeye uyan, maliyeti belirsiz ve bütçeyi aşan olarak gösterilir. Bir seçeneği açınca yol ve ek masraf tahmini önceden doldurulur.
+
+69 otomatik kontrol, TypeScript ve 0.9'dan geçen mobil önizleme tamamlandı. Android ARM64 paketi aynı test imzasıyla doğrulandı. iOS Hermes kod paketi üretildi. Önizleme komutu `python scripts/verify-campus.py <0.9-web> <0.10-web> --lifecycle --campus-week --catalog-pack catalog-packs/unipeg-campus-01.json`.
 
 ## 0.9.0 kampüste bu hafta
 

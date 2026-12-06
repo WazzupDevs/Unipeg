@@ -34,3 +34,17 @@ Beslenme ve etkinlik bedeli, açık ve tutarlı birincil kanıt bulunamadığın
 Yerel sentetik defterle iki kampüs, yedi gün sınırı, çok günlük etkinlik, son kayıt, geri çekilmiş kayıt, ücretsiz giriş, koşullu öğrenci girişi, fiyat tarihinin geçmesi ve plan kaydının korunması sınanır. Uygulama gerçek bir bilet satın alma veya etkinlik kayıt talebi göndermez.
 
 [Kaynak sicili](../evidence/SOURCE_REGISTER.md) · [Uygulama](../../app/README.md#090-kampüste-bu-hafta)
+
+## 0.10 dosya ile katalog yenileme
+
+Keşfet'te **Katalog paketi yükle** seçilir. Paket sayfası dış tarayıcıda açılır. İndirilen JSON dosyası sistem seçicisiyle alınır. Önizleme paket tarihini, sürümünü, ilk kayıtları ve geri çekme sayısını gösterir. Onay kataloğu cihazda ayrı bir kayda yazar. Var olan defter, plan, favori ve kişisel yerler ayrı kalır.
+
+Paket biçimi `schema: 1`, artan pozitif `revision`, `issuedOn`, `entries` ve `withdrawn` alanlarından oluşur. Paket tek bir güncel ek kümesidir. Bir sonraki dosyada korunacak ek kayıtlar ve kaldırma kimlikleri tekrar yer alır. Uygulama en çok 128 KB ve 150 kayıt/kaldırma kabul eder. Tarihleri, benzersiz kimlikleri, para birimini, giriş kapsamını ve izin verilen HTTPS kaynak alanlarını kontrol eder. Bir kaydın hatası tüm paketin uygulanmasını engeller. Dosya yükleme prototipinde kaynak tanımı ve kullanıcı önizlemesi vardır. İmza, otomatik indirme ve üretim dağıtım politikası D06/D10/D12 kapsamında kalır.
+
+Paket kaydı kişisel bir yerle çakıştığında kişisel yer önde kalır. Kaldırma yalnız genel kataloğu etkiler. Bozuk yerel katalog okunursa derlemeyle gelen kaynak kayıtları açılır. [İlk güncelleme paketi](../../app/catalog-packs/unipeg-campus-01.json) 14, 18 ve 25 Aralık tarihli üç birincil kaynak bağlantısı içerir. Bu duyuruların giriş bedeli bilinmiyor.
+
+## 0.10 toplam bütçeye göre keşif
+
+Öğrenci defterinin para biriminde bir üst sınır, gidiş-dönüş ve ortak ek masraf tahmini girer. Tarihli kayıtlar bugünden sonraki altı günü kapsar. Güncel giriş bedeli, yol ve ek masraf biliniyorsa toplam bütçeyle karşılaştırılır. Eksik bedel, farklı para birimi veya teyit edilmemiş öğrenci uygunluğu ayrı gösterilir. Ücretsiz ulaşım veya ek masraf için açıkça sıfır girilebilir. Ortak tahmin seçeneklere eşit uygulanır ve ziyaret ekranında değiştirilebilir.
+
+Sıralama bilinen toplamdan başlar. Seçim, girilen yol ve ek masrafı ziyaret ekranına taşır. Kaynak giriş bedeli öğrenci seçtiğinde uygulanır. Tahmini toplam takvime eklendiğinde var olan 0.9 plan akışına girer.

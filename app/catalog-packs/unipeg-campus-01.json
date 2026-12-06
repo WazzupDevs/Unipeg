@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "issuedOn": "2026-12-06",
+  "entries": [
+    {
+      "id": "esentepe-health-day-dec26",
+      "campusId": "esentepe",
+      "title": "Sağlık Yöneticileri Günü",
+      "kind": "event",
+      "area": "SAÜ Hukuk Fakültesi · Sabahattin Zaim Salonu",
+      "day": "2026-12-18",
+      "price": null,
+      "currency": "TRY",
+      "observedOn": null,
+      "condition": "",
+      "source": "https://etkinlik.sakarya.edu.tr/salk-yneticileri-gn",
+      "bulletin": {
+        "reviewedOn": "2026-12-06",
+        "endOn": "2026-12-18",
+        "startTime": "14:00"
+      }
+    },
+    {
+      "id": "esentepe-kalandar-dec26",
+      "campusId": "esentepe",
+      "title": "Kalandar Gecesi",
+      "kind": "event",
+      "area": "Atatürk Kapalı Spor Salonu",
+      "day": "2026-12-25",
+      "price": null,
+      "currency": "TRY",
+      "observedOn": null,
+      "condition": "",
+      "source": "https://etkinlik.sakarya.edu.tr/kalandar-gecesi",
+      "bulletin": {
+        "reviewedOn": "2026-12-06",
+        "endOn": "2026-12-25",
+        "startTime": "19:00"
+      }
+    },
+    {
+      "id": "westend-frobenius-dec14-26",
+      "campusId": "westend",
+      "title": "Todos seres encantados",
+      "kind": "event",
+      "area": "Campus Westend · IG-Farben-Haus",
+      "day": "2026-12-14",
+      "price": null,
+      "currency": "EUR",
+      "observedOn": null,
+      "condition": "",
+      "source": "https://www.uni-frankfurt.de/de/events/forschungen-am-frobenius-institut/2026-12-14",
+      "bulletin": {
+        "reviewedOn": "2026-12-06",
+        "endOn": "2026-12-14",
+        "startTime": "16:00"
+      }
+    }
+  ],
+  "withdrawn": []
+}

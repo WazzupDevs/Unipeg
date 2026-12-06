@@ -308,6 +308,12 @@ D14 takvim araştırma girdisi olarak ay sonu, günü sonradan belirleme ve tek 
 - **Prototip** — Tarih aralığı, sürümle güncellenen katalog, resmi duyuru bağlantısı ve öğrenci uygunluğuna göre yerel fiyat seçimi. Mevcut kayıt ve defter koruması. [Kapsam](../design/CAMPUS_CATALOG.md)
 - **Açık** — D06/D10 canlı yenileme, içerik sağlayıcı ve uzun vadeli yayın hakları. Etkinlik kaydı, bilet alma ve katılımcı teması proje dışı.
 
+### 0.10 katalog paketi ve toplam bütçe
+
+- **Kayıt** — Proje sahibi, 2026-12-06. Haftalık keşfin APK kurmadan yenilenmesi ve toplam maliyet seçeneğiyle güçlendirilmesi çalışmasına devam edildi.
+- **Prototip** — Kullanıcı seçimiyle JSON dosyası, şema ve kaynak alanı kontrolü, açık önizleme, kişi/defter verilerinin ayrı saklanması ve toplam bütçe grupları. [Kural seti](../design/CAMPUS_CATALOG.md#010-dosya-ile-katalog-yenileme)
+- **Açık** — D06/D10/D12 imzalı katalog, otomatik dağıtım, geniş kaynak hakları ve üretim çalışması.
+
 ## Durum sözlüğü
 
 | Durum | Gerekçe |

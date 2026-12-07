@@ -314,6 +314,12 @@ D14 takvim araştırma girdisi olarak ay sonu, günü sonradan belirleme ve tek 
 - **Prototip** — Kullanıcı seçimiyle JSON dosyası, şema ve kaynak alanı kontrolü, açık önizleme, kişi/defter verilerinin ayrı saklanması ve toplam bütçe grupları. [Kural seti](../design/CAMPUS_CATALOG.md#010-dosya-ile-katalog-yenileme)
 - **Açık** — D06/D10/D12 imzalı katalog, otomatik dağıtım, geniş kaynak hakları ve üretim çalışması.
 
+### 0.11 şifreli yerel yedek
+
+- **Kayıt** — Proje sahibinin 2026-12-07 tarihli devam isteğiyle 0.10 oturum devrindeki yerel kurtarma prototipi uygulandı.
+- **Prototip** — D07, D10 ve D12 için şifreli dosya, parola denetimi, yedek önizlemesi ve açık geri yükleme onayı. Kapsam kişisel çalışma alanı. [Dosya biçimi ve kontroller](../design/LOCAL_BACKUP.md)
+- **Sınır** — Üretimdeki veri yönetimi ve kurtarma kararları araştırma aşamasında. Kataloğun doğrulaması, imzalanması ve otomatik dağıtımı için D06/D10/D12 kapsamında ayrı karar açık.
+
 ## Durum sözlüğü
 
 | Durum | Gerekçe |

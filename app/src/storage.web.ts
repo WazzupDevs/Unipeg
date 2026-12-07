@@ -24,6 +24,12 @@ export async function writeWorkspace(value: Workspace) {
   localStorage.setItem(workspaceKey, encoded);
 }
 
+export async function restoreSavedWorkspace(value: Workspace, expected: Workspace): Promise<boolean> {
+  if (JSON.stringify(restoreWorkspace(localStorage.getItem(workspaceKey))) !== JSON.stringify(expected)) return false;
+  await writeWorkspace(value);
+  return true;
+}
+
 const catalogKey = 'unipeg-campus-catalog-v1';
 
 export async function readCatalog(): Promise<CatalogPack | null> {

@@ -37,6 +37,18 @@ export async function writeWorkspace(value: Workspace): Promise<void> {
   );
 }
 
+export async function restoreSavedWorkspace(value: Workspace, expected: Workspace): Promise<boolean> {
+  const db = await getDatabase();
+  const row = await db.getFirstAsync<{ value: string }>('SELECT value FROM ledger_workspace WHERE id = 1');
+  if (JSON.stringify(restoreWorkspace(row?.value ?? null)) !== JSON.stringify(expected)) return false;
+  const encoded = JSON.stringify(value);
+  restoreWorkspace(encoded);
+  const result = row
+    ? await db.runAsync('UPDATE ledger_workspace SET value = ? WHERE id = 1 AND value = ?', encoded, row.value)
+    : await db.runAsync('INSERT OR IGNORE INTO ledger_workspace (id, value) VALUES (1, ?)', encoded);
+  return result.changes === 1;
+}
+
 export async function readPreferences(): Promise<Preferences> {
   const db = await getDatabase();
   const row = await db.getFirstAsync<{ value: string }>('SELECT value FROM prototype_preferences WHERE id = 1');

@@ -150,8 +150,14 @@ Açık işler canlı katalog ve etkinlik dağıtımı, takipli öğrenci fiyatı
 
 69 otomatik kontrol ve 0.9'dan mobil önizlemede defter/favori geçişi. Bozuk dosya, eski revizyon, kişisel verinin değişmemesi, yeniden açılışta katalog, toplam ve takvime aktarım doğrulandı. Android ARM64 APK imzası, sürüm kodu ve ABI denetlendi. iOS Hermes kod paketi üretildi. Otomatik yenileme, dosya imzası, şifreli cihaz aktarımı ve gerçek cihaz dosya seçici denemesi açık. Yeni commit mesajı `feat: import local campus packs and compare full visit costs`.
 
+## 7 Aralık — 0.11.0 şifreli yerel yedek
+
+`prototype/encrypted-backup` tabanı `f1595d3`. Ayarlar şifreli dosya oluşturma, parola ve defter biçimi doğrulaması, tarih/adet önizlemesi ve açık değiştirme onayı içerir. Defter, ziyaret, kişisel yer ve favori tek dosyaya alınır. Katalog ve dil ayarı kendi saklama alanındadır. Önizlemeden sonra değişen defter korundu. [Tasarım ve kabul adımları](../design/LOCAL_BACKUP.md), [kaynak sicili S093–S098](../evidence/SOURCE_REGISTER.md), [karar kaydı](../decisions/DECISION_REGISTER.md#011-şifreli-yerel-yedek), proje durumu ve değişiklik kaydı güncellendi.
+
+75 otomatik test, TypeScript, 0.10 yerel verisiyle mobil tarayıcı geçişi, yanlış parola/bozuk dosya/iptal, açık onaylı geri yükleme, temiz tarayıcı profili ve TR/EN/DE görünümü geçti. Kampüs ve takvim denetimleri tekrar geçti. Chromium'dan üretilen sentetik dosya Android şifreleme sınıfında JDK ile açıldı ve geri yolda Web Crypto ile okundu. Android ARM64 release APK, 0.10 ortak test imzası, ağ izni kontrolü ve 16 KB hizalaması doğrulandı. iOS Hermes kod paketi ve modül bağlantısı hazır. Fiziksel cihaz, iOS yerel derleme ve bağımsız güvenlik incelemesi açık. Yeni commit mesajı `feat: add encrypted local backup and restore`.
+
 ## Devam promptu
 
 ```text
-Unipeg projesinde prototype/catalog-pack-budget dalından devam et. AGENTS.md okuma sırasını izle. 0.10 katalog biçimini ve yerel verinin ayrımını koru. Bir sonraki iş olarak şifreli yerel yedek/geri yükleme akışını tasarla ve doğrula. Otomatik katalog dağıtımı ve imza için ayrı sahip kararı kaydını güncelle.
+Unipeg projesinde prototype/encrypted-backup dalından devam et. AGENTS.md okuma sırasını izle. 0.11 şifreli dosya biçimini ve katalog/kişisel veri ayrımını koru. iOS yerel modül ve iki yönlü cihaz aktarımı çıktıları varsa bulguları kaydet. Katalog imza ve otomatik dağıtım seçeneklerini D06/D10/D12 altında incele, mevcut çevrimdışı güncelleme akışıyla karşılaştır.
 ```

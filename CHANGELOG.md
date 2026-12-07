@@ -1,5 +1,11 @@
 # Değişiklik kaydı
 
+## 2026-12-07 — 0.11.0 şifreli yerel yedek
+
+- Ayarlar'dan kişisel defter, ziyaret, yer ve favoriler parolalı dosyaya aktarılır. Android ve iOS sistem dosya seçicisini, web tarayıcı indirmesini kullanır.
+- Geri yükleme parola ve kayıt yapısı doğrulamasıyla başlar. Önizleme tarih ve kayıt adetlerini gösterir. Açık onaydan sonra kişisel kayıtlar tek işlemde değiştirilir.
+- 0.10 kayıt biçimi korunur. Kampüs kataloğu ve dil tercihi ayrı depolanır. Türkçe, İngilizce ve Almanca yedek ekranı eklendi.
+
 ## 2026-12-06 — 0.10.0 katalog paketi ve toplam bütçe
 
 - Kaynaklı katalog dosyası sistem seçicisinden önizlenir ve cihazda ayrı saklanır. İlk paket üç duyuru ekler.

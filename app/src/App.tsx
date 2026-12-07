@@ -12,12 +12,13 @@ import {
 import { agendaWord } from './agendaText';
 import { TodayAgenda, VisitAgenda } from './VisitAgenda';
 import { CampusWeekPreview } from './CampusWeekPreview';
+import { BackupSettings, type RestoreResult } from './BackupSettings';
 import { weekEvents } from './campusWeek';
 import { CampusDiscover } from './CampusDiscover';
 import { emptyCampus } from './campus';
 import { publicPlaces, type CatalogPack } from './catalogPack';
 import { campusWord } from './campusText';
-import { readCatalog, readPreferences, readWorkspace, writeCatalog, writePreferences, writeWorkspace } from './storage';
+import { readCatalog, readPreferences, readWorkspace, restoreSavedWorkspace, writeCatalog, writePreferences, writeWorkspace } from './storage';
 import { forecastDay, localDay } from './ledger';
 import { removeLedger, replaceLedger, undoLedger, type Workspace } from './ledgerState';
 import { LedgerPicker, LedgerScreen } from './LedgerScreen';
@@ -434,6 +435,27 @@ export default function App() {
     }
   }, []);
 
+  const restoreBackup = useCallback(async (next: Workspace, expected: Workspace): Promise<RestoreResult> => {
+    if (saveLock.current) return 'failed';
+    if (workspace !== expected) return 'changed';
+    saveLock.current = true;
+    setSaving(true);
+    setSaveError(false);
+    try {
+      if (!await restoreSavedWorkspace(next, expected)) {
+        setWorkspace(await readWorkspace());
+        return 'changed';
+      }
+      setWorkspace(next);
+      return 'saved';
+    } catch {
+      return 'failed';
+    } finally {
+      saveLock.current = false;
+      setSaving(false);
+    }
+  }, [workspace]);
+
   const saveCatalog = useCallback(async (pack: CatalogPack) => {
     if (saveLock.current || pack.revision <= (catalog?.revision ?? 0) || pack.issuedOn > localDay()) return false;
     saveLock.current = true;
@@ -515,6 +537,7 @@ export default function App() {
                   </View>}
                   {tab === 'settings' && <LanguageSettings prefs={prefs} save={save} disabled={saving} />}
                 </>}
+                {tab === 'settings' && <BackupSettings language={language} workspace={workspace} disabled={saving} restore={restoreBackup} />}
               </ScrollView>
               <TabBar tab={tab} language={language} setTab={switchTab} />
               {demo && expenseOpen && <ExpenseSheet prefs={prefs} entries={entries} save={save} saving={saving} saveError={saveError}

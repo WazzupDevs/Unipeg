@@ -1,6 +1,6 @@
 # UniPeg cihaz prototipi
 
-UniPeg çevrimdışı bir kişisel bütçe defteri açar. 0.10.0 dosya ile haftalık katalog yenilemeyi, toplam bütçeye göre keşfi ve yerel takvim akışını birleştirir. 0.1.0'daki 1 Ocak–31 Mart 2027 tarihli sentetik defter **Örnek defteri aç** yolundan denenebilir. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
+UniPeg çevrimdışı bir kişisel bütçe defteri açar. 0.11.0 kişisel defteri, takvimi, yerleri ve favorileri parola korumalı dosyaya aktarır. 0.1.0'daki 1 Ocak–31 Mart 2027 tarihli sentetik defter **Örnek defteri aç** yolundan denenebilir. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
 
 ## Çalıştırma
 
@@ -20,6 +20,14 @@ npm run android:verify
 - iOS kaynakları aynı ekran ve hesap kodunu kullanır. Mac üzerinde `npm run ios` ile yüklenebilir cihaz/simülatör derlemesi denenir.
 
 Android yapılandırmasında ağ ve harici dosya izinleri kaldırılır. 0.1.0 tercihi ve örnek senaryo korunur. 0.2.0 defterleri tek doğrulanmış işlemle ayrı SQLite tablosuna yazılır. Hesaplama ve kayıt çevrimdışı yürür. Gerçek cihaz performansı, işletim sistemi yedeği ve geri yükleme davranışı ayrı [cihaz kabul planında](../docs/testing/FIRST_DEVICE_ACCEPTANCE.md) doğrulanır.
+
+## 0.11.0 şifreli yedek
+
+- **Ayarlar → Şifreli yedek → Yedek oluştur** yolundan parola belirle ve dosyayı cihazda bir konuma kaydet.
+- **Yedekten geri yükle → Yedek dosyası seç → Yedeği doğrula** yolundan aç. Tarihi ve kayıt adetlerini kontrol et. **Kayıtları değiştir ve geri yükle** cihazdaki kişisel kayıtların yerine yedekteki kayıtları koyar.
+- 75 otomatik test ve TypeScript geçti. Önizleme 0.10 verisini, yanlış parolayı, bozuk dosyayı, iptali, kayıt değişikliği denetimini, temiz profilde geri yüklemeyi ve üç dili kapsadı. Android ARM64 paketinin test imzası 0.10 ile aynı. iOS Hermes kod paketi hazır.
+- Android APK 27.984.858 bayt, sürüm kodu 11, SHA-256 `18e098784102c89f44eb5913361d3ce5e7e8b0e10138e8c3cfc8e6fbd2a4b005`.
+- [Dosya biçimi, platform kapsamı ve kabul adımları](../docs/design/LOCAL_BACKUP.md)
 
 ## 0.10.0 katalog paketi ve toplam bütçe
 

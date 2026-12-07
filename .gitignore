@@ -3,6 +3,7 @@ node_modules/
 app/android/
 app/ios/
 app/dist/
+app/modules/*/android/build/
 *.apk
 *.keystore
 *.jks

@@ -26,6 +26,7 @@ Android yapılandırmasında ağ ve harici dosya izinleri kaldırılır. 0.1.0 t
 - **Ayarlar → Şifreli yedek → Yedek oluştur** yolundan parola belirle ve dosyayı cihazda bir konuma kaydet.
 - **Yedekten geri yükle → Yedek dosyası seç → Yedeği doğrula** yolundan aç. Tarihi ve kayıt adetlerini kontrol et. **Kayıtları değiştir ve geri yükle** cihazdaki kişisel kayıtların yerine yedekteki kayıtları koyar.
 - 75 otomatik test ve TypeScript geçti. Önizleme 0.10 verisini, yanlış parolayı, bozuk dosyayı, iptali, kayıt değişikliği denetimini, temiz profilde geri yüklemeyi ve üç dili kapsadı. Android ARM64 paketinin test imzası 0.10 ile aynı. iOS Hermes kod paketi hazır.
+- Android 9 x86_64 emülatörde ağ kapalıyken sistem seçicisiyle dosya kaydedildi. Aynı dosya yanlış parolayla reddedildi ve doğru parolayla onaylanarak geri yüklendi.
 - Android APK 27.984.858 bayt, sürüm kodu 11, SHA-256 `18e098784102c89f44eb5913361d3ce5e7e8b0e10138e8c3cfc8e6fbd2a4b005`.
 - [Dosya biçimi, platform kapsamı ve kabul adımları](../docs/design/LOCAL_BACKUP.md)
 

@@ -31,4 +31,6 @@ Kayıtlar yalnızca onay sonrasında değişir. Hatalı parola ve değişmiş ş
 
 75 otomatik test, 0.10 mobil web geçişi, mobil yedek akışı ve Android şifreleme sınıfının JCA üzerinde web dosyasıyla iki yönlü uyumu doğrulandı. Fiziksel telefon dosya seçicisi, iOS yerel modül derlemesi/çalışması ve bağımsız güvenlik incelemesi açık.
 
+Android 9 x86_64 emülatörde Wi-Fi ve mobil veri kapalıyken temiz çalışma alanı sistem seçicisiyle dosyaya kaydedildi. Aynı dosya seçildi, yanlış parola reddedildi ve doğru parola ile önizleme ve onaydan sonra geri yükleme tamamlandı. Kayıtlı defter, ziyaret ve favorilerle veri eşleşmesi mobil web ve otomatik testlerde doğrulandı.
+
 Kaynaklar [S093–S098](../evidence/SOURCE_REGISTER.md) altında kayıtlıdır.

@@ -156,6 +156,8 @@ Açık işler canlı katalog ve etkinlik dağıtımı, takipli öğrenci fiyatı
 
 75 otomatik test, TypeScript, 0.10 yerel verisiyle mobil tarayıcı geçişi, yanlış parola/bozuk dosya/iptal, açık onaylı geri yükleme, temiz tarayıcı profili ve TR/EN/DE görünümü geçti. Kampüs ve takvim denetimleri tekrar geçti. Chromium'dan üretilen sentetik dosya Android şifreleme sınıfında JDK ile açıldı ve geri yolda Web Crypto ile okundu. Android ARM64 release APK, 0.10 ortak test imzası, ağ izni kontrolü ve 16 KB hizalaması doğrulandı. iOS Hermes kod paketi ve modül bağlantısı hazır. Fiziksel cihaz, iOS yerel derleme ve bağımsız güvenlik incelemesi açık. Yeni commit mesajı `feat: add encrypted local backup and restore`.
 
+Emülatör eki. Android 9 x86_64, Wi-Fi ve veri kapalı, temiz çalışma alanı. Sistem dosya seçicisi ile kayıt, aynı dosyada yanlış parola reddi ve doğru parola sonrası önizleme, onay ve geri yükleme geçti. İlk test betiği sistem düğmesini `Save` yerine `SAVE` olarak eşleyince tekrar tamamlandı. Paket kaynak commit'i `ddb03ef`. Test kaydı commit mesajı `docs: record Android backup picker verification`.
+
 ## Devam promptu
 
 ```text

@@ -158,8 +158,12 @@ Açık işler canlı katalog ve etkinlik dağıtımı, takipli öğrenci fiyatı
 
 Emülatör eki. Android 9 x86_64, Wi-Fi ve veri kapalı, temiz çalışma alanı. Sistem dosya seçicisi ile kayıt, aynı dosyada yanlış parola reddi ve doğru parola sonrası önizleme, onay ve geri yükleme geçti. İlk test betiği sistem düğmesini `Save` yerine `SAVE` olarak eşleyince tekrar tamamlandı. Paket kaynak commit'i `ddb03ef`. Test kaydı commit mesajı `docs: record Android backup picker verification`.
 
+## 10 Aralık — 0.11 modül ve arayüz incelemesi
+
+0.11 mobil web önizlemesinde 390 × 844 piksel ve Türkçe sentetik defterle ilk kullanım, Bugün, Plan, Keşfet ve Ayarlar görüldü. Harcama payı önde. Düğme hiyerarşisi, Plan/Takvim geçişi, Keşfet'te sonuçların konumu ve ayarların gruplandırılması için [öneri ve kabul ölçütleri](../design/V1_INTERFACE_AND_LOCALIZATION.md#10-aralık--011-ekran-incelemesi) kaydedildi. Uygulamanın test edilen paketi 0.11. Git tabanı `6cbbe3b`. Bu oturum commit mesajı `docs: review UniPeg 0.11 interface and priorities`. Proje durumu güncellendi. Fiziksel ekran ve öğrenci gözlemi, 0.12 kapsamı ve katalog dağıtım kararları açık.
+
 ## Devam promptu
 
 ```text
-Unipeg projesinde prototype/encrypted-backup dalından devam et. AGENTS.md okuma sırasını izle. 0.11 şifreli dosya biçimini ve katalog/kişisel veri ayrımını koru. iOS yerel modül ve iki yönlü cihaz aktarımı çıktıları varsa bulguları kaydet. Katalog imza ve otomatik dağıtım seçeneklerini D06/D10/D12 altında incele, mevcut çevrimdışı güncelleme akışıyla karşılaştır.
+Unipeg projesinde prototype/encrypted-backup dalından devam et. AGENTS.md okuma sırasını izle. 0.11 arayüz bulgularından Bugün → Harcama dene → Plan/Takvim ana yolunu, ayrıca Keşfet ve Ayarlar gruplarını tasarım adayı olarak incele. Aynı sentetik defterlerle 0.11'i temel al. 0.11 şifreli dosya biçimini ve katalog/kişisel veri ayrımını koru. Katalog imza ve otomatik dağıtım seçeneklerini D06/D10/D12 altında mevcut çevrimdışı güncellemeyle ayrı kıyasla.
 ```

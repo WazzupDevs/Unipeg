@@ -60,3 +60,25 @@ Türkçe, İngilizce ve Almanca tasarım seti. Türkçe pilot adayı, İngilizce
 - Beta için üç dilde aynı vade, para, eksik alan, 0 pay, açığı olan plan ve değiştirilmiş kampüs kartı. Almanca ve İngilizce finans terimleri yerel konuşan incelemesi bekliyor.
 
 [İlk kullanım ayrıntısı](FIRST_USE_QUESTION_FLOW.md) · [İlk harcama akışları](FIRST_SCREEN_SPENDING_PLANS.md) · [Kabul ölçütleri](../testing/ACCEPTANCE_CRITERIA.md)
+
+## 10 Aralık — 0.11 ekran incelemesi
+
+0.11.0 mobil web önizlemesi 390 × 844 CSS pikselde Türkçe ve sentetik 1.550 TL defterle açıldı. İlk kullanım, Bugün, Plan, Keşfet ve Ayarlar ekranları gözlendi. Tek bakış testi ve fiziksel cihaz gözlemi ayrı çalışmalardır. Aşağıdaki 0.12 ekran değişiklikleri tasarım önerisidir.
+
+| Ekran | 0.11 gözlemi | Düzenleme önerisi |
+|---|---|---|
+| İlk kullanım | Defter açma, burs gecikmesi, örnek defter ve kampüs keşfi ilk ekranda ayrı eylemler. Defter kurulumu üç adım. | Bütçeyi başlatma birincil eylem olur. Örnek senaryolar tek girişten açılır. Kampüs seçimi ilgili anda gelir. Formlar para ve tarih girişini, geri dönüşte taslağı ve eksik veriyi tutarlı ele alır. |
+| Bugün | Harcama payı, eldeki para ve hesap ufku ana kartta. Harcama denemesi, tutar açıklaması, iki karşılaştırma ve gerçekleşen kayıt kısayolları farklı düğmelerde. | İlk görünümde harcama payı veya açık, geçerli tarih ve sonucu belirleyen ödeme. Birincil eylem **Harcama dene**. Hesabın açıklaması ikincil bağlantı. Tutar, tarih, erteleme ve gerçekleşen kayıt aynı karar akışından erişilebilir. |
+| Plan ve Takvim | Plan üstünde Takvim düğmesi, dönem seçicisi, sonuç kartı ve benzer karşılaştırma eylemleri var. | Bütçe ve Takvim aynı üst seçimde görünür. Ödemeler tarih sırasıyla satır olarak okunur. Ziyaret ve ödeme günleri ayrı. İlk açık ve dönem sonu ayrı etiketler taşır. |
+| Keşfet | Kampüs başlığı, haftalık kutu, görünüm düğmeleri, arama ve kategori/uygunluk filtreleri ilk görünümü dolduruyor. | Kısa kampüs seçici, arama ve sonuçlar öne alınır. Ayrıntılı filtreler gerektiğinde açılır. Yer satırı tarih, bilinen ücret veya belirsizlik, varsa öğrenci koşulu ve kaynak taşır. Ziyaret detayında giriş, ulaşım ve ek masraf birlikte görünür. |
+| Ayarlar | Plan, haftalık pay, defter, silme, dil ve yedek ayrı düğme/kart olarak sıralanıyor. | Defter, uygulama dili ve veri işlemleri başlıklar altında satırlara alınır. Silme, ilgili defter ayrıntısında onaylı işlem olarak görünür. Örnek veri metni yalnız örnek akışta yer alır. |
+
+Ortak tipografi, boşluk, simge, satır, form ve eylem kuralları belirlenir. Mevcut açık krem ve koyu yeşil palet tasarım için başlangıç olarak kullanılır. Para tutarları sabit genişlikli rakamlarla, uyarılar tarih ve metinle okunur. Kampüs yer bilgisi, gerektiğinde kullanım hakkı bilinen gerçek görselle desteklenebilir. Elde bilgi ve hak bulunan içerik önce gelir.
+
+### Tasarım kabulü
+
+- Aynı sentetik defterde 250 TL harcama payı, başa baş 0 TL, var olan açık ve eksik tutar ayrı okunur. İlgili vade ve birincil eylem ilk görünümde bulunur.
+- 320 ve 390 CSS pikselde, büyük yazıda ve TR/EN/DE dillerinde düğmeler, tutarlar ve durum metinleri kesilmez. Renk dışında metin ve okuma sırası çalışır.
+- 180 TL harcama deneme, sıradaki ödemeyi bulma ve kampüs ziyaretini toplam maliyetle planlama görevleri aynı girdilerle 0.11'e karşı denenir. Doğru yorum, dokunuş sayısı ve yanlış anlama kaydedilir. Öğrenci testi kapalı beta akışıyla yürütülür.
+
+Katalog yenileme, fiyat kaynakları ve yayın hakları ayrı kapsam olarak izlenir. [Kampüs kataloğu ve güncelleme](CAMPUS_CATALOG.md)

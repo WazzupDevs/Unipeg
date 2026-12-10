@@ -1,5 +1,11 @@
 # Değişiklik kaydı
 
+## 2026-12-10 — 0.12.0 arayüz yerleşimi
+
+- Bugün ekranında önde harcama payı, bir ana deneme eylemi ve ayrıntısı açılabilen sıradaki ödeme var. Gerçekleşen işlemler ile plan araçları gruplandırıldı.
+- Plan içindeki Bütçe/Takvim seçimi, önceki vade görünümünü korur. İşlemler tarihli satırlar halinde, ziyaret ve ödeme tarihleri ayrı gösterilir.
+- Keşfet'te arama ve yer sonuçları öne alındı. Filtreler ve katalog işlemleri gerektiğinde açılır. İlk kullanım ve Ayarlar grupları düzenlendi.
+
 ## 2026-12-07 — 0.11.0 şifreli yerel yedek
 
 - Ayarlar'dan kişisel defter, ziyaret, yer ve favoriler parolalı dosyaya aktarılır. Android ve iOS sistem dosya seçicisini, web tarayıcı indirmesini kullanır.

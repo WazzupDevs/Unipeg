@@ -45,6 +45,12 @@ with sync_playwright() as driver:
         page.get_by_role('tab', name=name, exact=True).click()
     def text(value):
         expect(page.get_by_text(value, exact=True).first).to_be_visible()
+    def next_payment(amount):
+        row = page.get_by_role('button', name=f'Sıradaki ödeme · {amount} TL', exact=True)
+        if row.count():
+            expect(row.get_by_text('Banka ekstresi · 8 Ocak 2027', exact=True)).to_be_visible()
+        else:
+            text(f'Sıradaki ödeme · Banka ekstresi · 8 Oca · {amount} TL')
     def saved():
         return page.evaluate('(key) => localStorage.getItem(key)', key)
 
@@ -96,7 +102,7 @@ with sync_playwright() as driver:
     click('Gerçekleşen işlemi kaydet')
     text('Harcama deftere işlendi.')
     text('Eldeki para · 300 TL')
-    text('Sıradaki ödeme · Banka ekstresi · 8 Oca · 150 TL')
+    next_payment(150)
     text('Harcanan 80 TL · Kalan 20 TL')
     ledger = json.loads(saved())['ledgers'][0]
     assert ledger['card']['used'] == 20000 and ledger['trial'] is None and len(ledger['cardPurchases']) == 1
@@ -114,7 +120,7 @@ with sync_playwright() as driver:
     click('Hayır, kullanıma ekle')
     click('Gerçekleşen işlemi kaydet')
     text('Eldeki para · 300 TL')
-    text('Sıradaki ödeme · Banka ekstresi · 8 Oca · 230 TL')
+    next_payment(230)
     tab('Plan')
     text('Kart alışverişleri')
     text('Kafe · 80 TL')
@@ -123,6 +129,9 @@ with sync_playwright() as driver:
     text('Bu ekstreye kart alışverişi bağlı.')
     click('Vazgeç')
     tab('Ayarlar')
+    ledger_details = page.get_by_role('button', name='Defter ayrıntıları', exact=True)
+    if ledger_details.count():
+        ledger_details.click()
     text('Kullanılabilir kart limiti · 720 TL')
     assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
     assert not errors, errors

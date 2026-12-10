@@ -82,3 +82,9 @@ Ortak tipografi, boşluk, simge, satır, form ve eylem kuralları belirlenir. Me
 - 180 TL harcama deneme, sıradaki ödemeyi bulma ve kampüs ziyaretini toplam maliyetle planlama görevleri aynı girdilerle 0.11'e karşı denenir. Doğru yorum, dokunuş sayısı ve yanlış anlama kaydedilir. Öğrenci testi kapalı beta akışıyla yürütülür.
 
 Katalog yenileme, fiyat kaynakları ve yayın hakları ayrı kapsam olarak izlenir. [Kampüs kataloğu ve güncelleme](CAMPUS_CATALOG.md)
+
+### 0.12 yerel prototip
+
+Bugün ekranında tutar, dönem ve koşulun altında tek ana deneme düğmesi yer alır. Sıradaki ödeme satırı ilgili işlem ya da ziyaret ayrıntısını açar. Bütçe/Takvim geçişi aynı defterin seçili dönemini korur. Keşfet araması ve sonuçları daha erken görünür. İlk kullanımda örnekler ayrı açılır. Ayarlar defter, dil ve yedek alanlarını gruplar.
+
+Önceki sürümde hazırlanan sentetik 1.550 TL defter ve 1.300 TL kirada 250 TL pay, 180 TL deneme ve sıradaki ödeme kontrol edildi. 0 TL, 60 TL açık ve tutarı eksik ödeme ayrı gösterildi. 390 ile 320 piksel önizlemede Türkçe, İngilizce ve Almanca sınandı. 320 pikselde yüzde 125 tarayıcı yakınlaştırmasıyla ana sekmelerde yatay taşma görülmedi. Fiziksel cihazda büyük metin ve ekran okuyucu ölçümü ile öğrenci karşılaştırması açık. [Tekrar denetimi](../../app/scripts/verify-interface.py)

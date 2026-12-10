@@ -40,6 +40,9 @@ with sync_playwright() as driver:
     def button(name):
         return page.get_by_role('button', name=name, exact=True)
     def click(name):
+        tools = {'Harcama seçeneklerini karşılaştır': 'Plan araçları', 'Compare spending options': 'Planning tools'}
+        if name in tools and button(name).count() == 0:
+            button(tools[name]).click()
         button(name).click()
     def fill(label, value):
         page.get_by_role('textbox', name=label, exact=True).fill(value)

@@ -5,15 +5,17 @@ import { currencyLabel, moneyInput, parseMoney, type Currency } from './money';
 import { currencies, parseDay, spendingCategories, type SpendingCategory } from './ledger';
 import { word } from './ledgerText';
 import { t } from './text';
+import { agendaWord } from './agendaText';
 
 export const formStyles = StyleSheet.create({
   block: { gap: 10 },
   case: { gap: 10, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E4E7DD', padding: 16, borderRadius: 14 },
   riskCase: { gap: 8, backgroundColor: '#FAEBE3', padding: 14, borderRadius: 12 },
-  hero: { backgroundColor: '#183C2D', borderColor: '#183C2D', padding: 20 },
+  hero: { backgroundColor: '#183C2D', borderColor: '#183C2D', padding: 18, gap: 7 },
   heroTitle: { color: '#FFFFFF', maxWidth: 310 },
   heroAmount: { color: '#E0EDB9', fontSize: 43 },
   heroDetail: { color: '#E1EADD' },
+  heroWarning: { color: '#FFD6C3' },
   heading: { color: '#18251E', fontSize: 28, fontWeight: '700' },
   title: { color: '#18251E', fontSize: 17, fontWeight: '700' },
   detail: { color: '#18251E', fontSize: 15 },
@@ -21,24 +23,71 @@ export const formStyles = StyleSheet.create({
   hint: { color: '#58665D', fontSize: 14, lineHeight: 20 },
   warning: { color: '#983F29', fontSize: 14, lineHeight: 20 },
   label: { color: '#18251E', fontWeight: '600', fontSize: 14 },
+  group: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E4E7DD', borderRadius: 12 },
+  rowRule: { borderTopWidth: 1, borderTopColor: '#E4E7DD' },
   field: { borderWidth: 1, borderColor: '#D5DBCF', backgroundColor: '#FFFFFF', borderRadius: 9, minHeight: 46, paddingHorizontal: 12, paddingVertical: 8, color: '#18251E', fontSize: 16 },
   wrap: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
   button: { minHeight: 44, justifyContent: 'center', alignItems: 'center', borderRadius: 9, paddingVertical: 9, paddingHorizontal: 12, backgroundColor: '#183C2D' },
   buttonText: { color: '#FFFFFF', fontWeight: '600', textAlign: 'center', fontSize: 14 },
   secondary: { backgroundColor: '#E7EFDE' },
   secondaryText: { color: '#183C2D' },
+  accent: { backgroundColor: '#CFE3AE' },
+  quiet: { backgroundColor: 'transparent', paddingHorizontal: 4, alignSelf: 'flex-start' },
+  quietText: { color: '#23553E', textDecorationLine: 'underline' },
   disabled: { opacity: 0.45 },
   pressed: { opacity: 0.75 },
 });
 
-export function Action({ label, onPress, secondary = false, disabled = false, selected }: {
-  label: string; onPress: () => void; secondary?: boolean; disabled?: boolean; selected?: boolean;
+export function Action({ label, onPress, secondary = false, disabled = false, selected, tone, expanded }: {
+  label: string; onPress: () => void; secondary?: boolean; disabled?: boolean; selected?: boolean; expanded?: boolean;
+  tone?: 'accent' | 'quiet' | 'heroLink';
 }) {
-  return <Pressable accessibilityRole="button" accessibilityState={{ selected, disabled }} disabled={disabled} onPress={onPress}
-    style={({ pressed }) => [formStyles.button, secondary && formStyles.secondary, disabled && formStyles.disabled, pressed && formStyles.pressed]}>
-    <Text style={[formStyles.buttonText, secondary && formStyles.secondaryText]}>{label}</Text>
+  const quiet = tone === 'quiet' || tone === 'heroLink';
+  return <Pressable accessibilityRole="button" accessibilityState={{ selected, disabled, expanded }} aria-expanded={expanded} disabled={disabled} onPress={onPress}
+    style={({ pressed }) => [formStyles.button, secondary && formStyles.secondary, tone === 'accent' && formStyles.accent,
+      quiet && formStyles.quiet, disabled && formStyles.disabled, pressed && formStyles.pressed]}>
+    <Text style={[formStyles.buttonText, (secondary || tone === 'accent') && formStyles.secondaryText,
+      quiet && formStyles.quietText, tone === 'heroLink' && formStyles.heroDetail]}>{label}</Text>
   </Pressable>;
 }
+
+export function ListAction({ label, detail, value, onPress, divider = false, disabled = false, danger = false, accessibilityLabel }: {
+  label: string; detail?: string; value?: string; onPress: () => void; divider?: boolean; disabled?: boolean; danger?: boolean;
+  accessibilityLabel?: string;
+}) {
+  return <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel ?? [label, value].filter(Boolean).join(' · ')}
+    accessibilityHint={detail} disabled={disabled} accessibilityState={{ disabled }} onPress={onPress}
+    style={({ pressed }) => [listStyles.row, divider && formStyles.rowRule, disabled && formStyles.disabled, pressed && formStyles.pressed]}>
+    <View style={listStyles.copy}>
+      <Text style={[formStyles.label, danger && formStyles.warning]}>{label}</Text>
+      {detail && <Text style={formStyles.hint}>{detail}</Text>}
+    </View>
+    {value && <Text style={listStyles.value}>{value}</Text>}
+    <Text accessible={false} accessibilityElementsHidden importantForAccessibility="no" style={listStyles.chevron}>›</Text>
+  </Pressable>;
+}
+
+export function PlanTabs({ language, calendar, select }: { language: Language; calendar: boolean; select: (calendar: boolean) => void }) {
+  return <View accessibilityRole="tablist" style={listStyles.segment}>{[false, true].map((item) => (
+    <Pressable key={String(item)} accessibilityRole="tab" accessibilityState={{ selected: item === calendar }} aria-selected={item === calendar}
+      onPress={() => { if (item !== calendar) select(item); }}
+      style={[listStyles.segmentItem, item === calendar && listStyles.segmentSelected]}>
+      <Text style={[formStyles.buttonText, item !== calendar && formStyles.secondaryText]}>
+        {agendaWord(language, item ? 'agenda' : 'budget')}
+      </Text>
+    </Pressable>
+  ))}</View>;
+}
+
+const listStyles = StyleSheet.create({
+  row: { minHeight: 48, paddingHorizontal: 13, paddingVertical: 9, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  copy: { flex: 1, gap: 2 },
+  value: { maxWidth: '43%', color: '#18251E', fontWeight: '600', fontSize: 14, fontVariant: ['tabular-nums'], textAlign: 'right' },
+  chevron: { color: '#58665D', fontSize: 19 },
+  segment: { flexDirection: 'row', backgroundColor: '#E7EFDE', borderRadius: 11, padding: 3, gap: 3 },
+  segmentItem: { flex: 1, minHeight: 44, borderRadius: 8, justifyContent: 'center', alignItems: 'center', paddingVertical: 8, paddingHorizontal: 6 },
+  segmentSelected: { backgroundColor: '#183C2D' },
+});
 
 export function Choices<T extends string>({ label, options, value, onChange }: {
   label: string; options: ReadonlyArray<readonly [T, string]>; value: T | null; onChange: (next: T) => void;

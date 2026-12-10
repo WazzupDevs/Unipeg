@@ -3,7 +3,7 @@
 - **Tarih (TSİ)** — 2026-12-10
 - **Faz** — Phase 0 — Project Foundation. Araştırma, ürün tasarımı ve yetkili yerel cihaz prototipleri.
 - **Kanonik başlangıç** — GitHub `main`, başlangıçta UniPeg README commit’i `0107cc5`, ardından proje temeli. Orijinal temel commit’i `c3b1112`.
-- **Aktif prototip dalı** — `prototype/encrypted-backup`. 0.10.0 tabanı `f1595d3`, araştırma tabanı `research/r01-product-market` / `27e9271`.
+- **Aktif prototip dalı** — `prototype/interface-refinement`. 0.11.0 arayüz incelemesi tabanı `7271d91`, araştırma tabanı `research/r01-product-market` / `27e9271`.
 - **GitHub** — [WazzupDevs/Unipeg](https://github.com/WazzupDevs/Unipeg), public. Proje sahibi bu hedefi ve mevcut README geçmişine eklemeyi yetkilendirdi. `main` temel belgeleri, `research/r01-product-market` araştırma ve oturum kayıtlarını taşır. UniPeg depo adıdır. D15 marka kararı açıktır.
 
 | Alan | Durum |
@@ -37,5 +37,6 @@
 | Katalog paketi ve bütçe 0.10 | [Dosya yenileme ve bütçe keşfi](docs/design/CAMPUS_CATALOG.md#010-dosya-ile-katalog-yenileme). Yerel JSON paketleri yeniden APK kurmadan önizlenip uygulanır. İlk gerçek kaynaklı paket üç etkinlik ekler. Toplam bütçe, giriş/yol/ek masraf ve bilinmeyen ayrımı takvime bağlanır. 69 otomatik kontrol ve 0.9 geçişiyle mobil akış geçti. Android ARM64 paketi ve iOS Hermes kod paketi hazır. Otomatik katalog eşitlemesi ve sürüm imzası kapsamı açık. |
 | Şifreli yedek 0.11 | [Yerel dosya aktarımı](docs/design/LOCAL_BACKUP.md) defter, takvim, kişisel yer ve favorileri kapsar. Parola ve içerik doğrulaması, tarih/adet önizlemesi ve açık değiştirme onayı eklendi. 75 otomatik test, 0.10'dan mobil web geçişi ve tarayıcı ile Android şifreleme sınıfı arasında dosya uyumu geçti. Android 9 emülatöründe dosya kaydetme, yanlış parola ve geri yükleme denendi. Android ARM64 paket denetimi ve iOS Hermes paketleme tamamlandı. Fiziksel cihaz, iOS yerel derleme ve bağımsız güvenlik incelemesi açık. |
 | 0.11 arayüz incelemesi | [Ekran bulguları ve 0.12 tasarım önerisi](docs/design/V1_INTERFACE_AND_LOCALIZATION.md#10-aralık--011-ekran-incelemesi) kaydedildi. İlk bakışta harcama payı önde. Plan/Takvim ayrımı, benzer düğmelerin dağılımı, keşif sonuçlarının görünürlüğü ve ayar grupları çalışma alanı. 390 piksel web gözlemi mevcut. Büyük yazı, ekran okuyucu, fiziksel cihaz ve öğrenci karşılaştırması açık. |
+| Arayüz yerleşimi 0.12 | [Uygulama ve denetimler](app/README.md#0120-arayüz-yerleşimi). Bugün'de tek ana eylem ve sıradaki ödeme, Plan'da iki görünüm, Keşfet'te katlanabilir filtreler, Ayarlar'da grup ve silme onayı. 320/390 piksel ve TR/EN/DE önizleme, önceki defter ve katalog/yedek doğrulaması, 75 otomatik test ve aynı imzalı Android ARM64 APK geçti. iOS Hermes hazır. Fiziksel cihaz, ekran okuyucu, öğrenci karşılaştırması ve iOS imzası açık. |
 
 [R01 raporu](docs/research/R01-product-market.md), [kaynak sicili](docs/evidence/SOURCE_REGISTER.md) ve [oturum devri](docs/management/SESSION_HANDOFF.md) araştırmanın güncel kayıtlarıdır.

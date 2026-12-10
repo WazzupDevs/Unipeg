@@ -9,13 +9,12 @@ import { CampusBudgetView, emptyBudgetDraft } from './CampusBudgetView';
 import { CatalogImport } from './CatalogImport';
 import type { VisitEstimate } from './campusBudget';
 import type { CatalogPack } from './catalogPack';
-import { CampusWeekPreview } from './CampusWeekPreview';
 import { campusCalendars } from './campusCatalogData';
 import { discoverable, entryPrice, eventDayAllowed, eventEnd, publicAdmission, registrationClosed, weekEvents } from './campusWeek';
 import { agendaWord } from './agendaText';
 import { campusWord } from './campusText';
 import { addDays, analyze, forecastDay, horizon, maximumRules, yearEnd, type Currency, type Day, type Ledger } from './ledger';
-import { Action, Choices, CurrencyChoice, Field, FormActions, amountInput, formStyles, optionalDate, optionalMoney } from './ledgerControls';
+import { Action, Choices, CurrencyChoice, Field, FormActions, ListAction, amountInput, formStyles, optionalDate, optionalMoney } from './ledgerControls';
 import { makeId } from './ledgerForms';
 import { ledgerMoney, word } from './ledgerText';
 import { availableSpending, comparePlan } from './planComparison';
@@ -271,6 +270,8 @@ export function CampusDiscover({ state, language, busy, ledger, calendarDay, scr
   const [view, setView] = useState<DiscoverView>(initialWeek ? 'campusWeek' : 'nearby');
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('allPlaces');
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [manageOpen, setManageOpen] = useState(false);
   const [limit, setLimit] = useState(12);
   const [linkError, setLinkError] = useState(false);
   const [budgetDraft, setBudgetDraft] = useState(emptyBudgetDraft);
@@ -282,7 +283,14 @@ export function CampusDiscover({ state, language, busy, ledger, calendarDay, scr
   const packed = new Set(pack?.entries.map((entry) => entry.id));
   const weekly = weekEvents(places, campus?.id ?? null, calendarDay);
   const campusCalendar = campus ? campusCalendars[campus.id] : undefined;
-  const changeView = (next: DiscoverView) => { setView(next); setFilter('allPlaces'); setQuery(''); setLimit(12); setLinkError(false); };
+  const changeView = (next: DiscoverView) => {
+    setView(next);
+    setFilter('allPlaces');
+    setFiltersOpen(false);
+    setQuery('');
+    setLimit(12);
+    setLinkError(false);
+  };
   const openSource = (source: string) => {
     setLinkError(false);
     void Linking.openURL(source).catch(() => setLinkError(true));
@@ -349,17 +357,15 @@ export function CampusDiscover({ state, language, busy, ledger, calendarDay, scr
   }
   return <>
     <View style={formStyles.block}>
-      <Text accessibilityRole="header" style={styles.heading}>{w('discover')}</Text>
-      <View style={[formStyles.case, formStyles.hero]}>
-        <Text style={[formStyles.title, formStyles.heroTitle]}>{campus?.university ?? w('ownCampus')}</Text>
-        <Text style={[formStyles.hint, formStyles.heroDetail]}>{campus ? campusLocation(campus) : w('campusOptional')}</Text>
-        <View style={formStyles.wrap}>
-          <Action label={w(campus ? 'changeCampus' : 'chooseCampus')} disabled={busy} secondary onPress={() => changePanel({ kind: 'campus' })} />
-        </View>
+      <Text accessibilityRole="header" style={formStyles.heading}>{w('discover')}</Text>
+      <View style={formStyles.group}>
+        <ListAction label={campus?.university ?? w('chooseCampus')} disabled={busy}
+          accessibilityLabel={campus ? `${w('changeCampus')} · ${campus.university}` : undefined}
+          detail={campus ? campusLocation(campus) : w('campusOptional')}
+          onPress={() => changePanel({ kind: 'campus' })} />
       </View>
+      <Field label={w('findPlace')} value={query} change={(next) => { setQuery(next); setLimit(12); }} />
     </View>
-    {view === 'nearby' && campus && <CampusWeekPreview today={calendarDay} count={weekly.length}
-      language={language} open={() => changeView('campusWeek')} />}
     <View style={formStyles.block}>
       <View style={formStyles.wrap}>
         {(['nearby', 'campusWeek', 'campusOffers', 'favorites'] as const).map((item) =>
@@ -371,16 +377,14 @@ export function CampusDiscover({ state, language, busy, ledger, calendarDay, scr
           <Action label={w('campusCalendar')} onPress={() => openSource(campusCalendar)} secondary />
         </View>}
       </View>}
-      <Field label={w('findPlace')} value={query} change={(next) => { setQuery(next); setLimit(12); }} />
-      <Choices label={w('category')} options={filters.map((item) => [item, w(item)] as const)}
-        value={activeFilter} onChange={(next) => { setFilter(next); setLimit(12); }} />
-      {activeFilter === 'withinRoom' && <Text style={formStyles.hint}>{w('roomHint')}</Text>}
       <View style={formStyles.wrap}>
-        <Action label={w('filterTotal')} onPress={() => changePanel({ kind: 'budget' })} />
-        <Action label={w('addPlace')} disabled={busy || full} secondary onPress={() => changePanel({ kind: 'edit' })} />
-        <Action label={w('importPack')} disabled={busy} secondary onPress={() => changePanel({ kind: 'pack' })} />
+        <Action label={activeFilter === 'allPlaces' ? w('filters') : `${w('filters')} · ${w(activeFilter)}`}
+          secondary expanded={filtersOpen} onPress={() => setFiltersOpen(!filtersOpen)} />
+        <Action label={w('filterTotal')} tone="quiet" onPress={() => changePanel({ kind: 'budget' })} />
       </View>
-      {full && <Text style={formStyles.hint}>{w('placeLimit')}</Text>}
+      {filtersOpen && <Choices label={w('category')} options={filters.map((item) => [item, w(item)] as const)}
+        value={activeFilter} onChange={(next) => { setFilter(next); setLimit(12); setFiltersOpen(false); }} />}
+      {activeFilter === 'withinRoom' && <Text style={formStyles.hint}>{w('roomHint')}</Text>}
     </View>
     {linkError && <Text accessibilityLiveRegion="polite" style={formStyles.warning}>{w('sourceError')}</Text>}
     {visible.length === 0 && <Text style={formStyles.hint}>{w(relevant.length ? 'noResults' : view === 'favorites' ? 'noFavorites' : view === 'campusWeek' ? 'weekEmpty' :
@@ -394,10 +398,7 @@ export function CampusDiscover({ state, language, busy, ledger, calendarDay, scr
       const offer = publicAdmission(item, calendarDay);
       const closed = registrationClosed(item, calendarDay);
       return <View key={item.id} style={formStyles.case}>
-        <View style={styles.placeHeader}>
-          <Text style={styles.kind}>{w(item.kind)}</Text>
-          <Text style={formStyles.hint}>{w(!item.source ? 'personal' : packed.has(item.id) ? 'packTag' : 'directory')}</Text>
-        </View>
+        <Text style={formStyles.hint}>{w(item.kind)} · <Text>{w(!item.source ? 'personal' : packed.has(item.id) ? 'packTag' : 'directory')}</Text></Text>
         <Text accessibilityRole="header" style={styles.placeTitle}>{item.title}</Text>
         {(location || item.day) && <Text style={formStyles.hint}>{[location, item.day && eventDateLabel(item, language)].filter(Boolean).join(' · ')}</Text>}
         {offer && !archived ? <AdmissionSummary item={item} today={calendarDay} language={language} /> :
@@ -414,22 +415,24 @@ export function CampusDiscover({ state, language, busy, ledger, calendarDay, scr
         {item.observedOn && <Text style={formStyles.hint}>{w('priceDate')} · {date(language, item.observedOn, 'full')}</Text>}
         <View style={formStyles.wrap}>
           <Action label={w('budget')} disabled={archived} onPress={() => visit(item)} />
-          <Action label={w(starred ? 'removeFavorite' : 'addFavorite')} secondary disabled={busy} selected={starred} onPress={() => {
+          <Action label={w(starred ? 'removeFavorite' : 'addFavorite')} tone="quiet" disabled={busy} selected={starred} onPress={() => {
             const next = starred ? state.favorites.filter((id) => id !== item.id) : [...state.favorites, item.id];
             void save({ ...state, favorites: next });
           }} />
-          {source ? <Action label={w('source')} secondary onPress={() => openSource(source)} /> : <Action label={w('editPlace')} secondary disabled={busy} onPress={() => changePanel({ kind: 'edit', place: item })} />}
+          {source ? <Action label={w('source')} tone="quiet" onPress={() => openSource(source)} /> : <Action label={w('editPlace')} tone="quiet" disabled={busy} onPress={() => changePanel({ kind: 'edit', place: item })} />}
         </View>
       </View>;
     })}
     {visible.length > limit && <Action label={word(language, 'more')} secondary onPress={() => setLimit(limit + 12)} />}
+    <Action label={w('manageCatalog')} tone="quiet" expanded={manageOpen} onPress={() => setManageOpen(!manageOpen)} />
+    {manageOpen && <View style={formStyles.group}>
+      <ListAction label={w('addPlace')} detail={full ? w('placeLimit') : undefined} disabled={busy || full} onPress={() => changePanel({ kind: 'edit' })} />
+      <ListAction label={w('importPack')} divider disabled={busy} onPress={() => changePanel({ kind: 'pack' })} />
+    </View>}
   </>;
 }
 
 const styles = StyleSheet.create({
-  heading: { fontSize: 35, fontWeight: '800', letterSpacing: -1.55, color: '#18251E' },
-  placeHeader: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', columnGap: 10 },
-  kind: { fontWeight: '700', color: '#23553E', fontSize: 13 },
   offer: { backgroundColor: '#F1F5E6', borderRadius: 10, padding: 10, gap: 3 },
   placeTitle: { color: '#18251E', fontSize: 21, fontWeight: '700', letterSpacing: -0.35 },
 });

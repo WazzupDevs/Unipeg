@@ -162,8 +162,14 @@ Emülatör eki. Android 9 x86_64, Wi-Fi ve veri kapalı, temiz çalışma alanı
 
 0.11 mobil web önizlemesinde 390 × 844 piksel ve Türkçe sentetik defterle ilk kullanım, Bugün, Plan, Keşfet ve Ayarlar görüldü. Harcama payı önde. Düğme hiyerarşisi, Plan/Takvim geçişi, Keşfet'te sonuçların konumu ve ayarların gruplandırılması için [öneri ve kabul ölçütleri](../design/V1_INTERFACE_AND_LOCALIZATION.md#10-aralık--011-ekran-incelemesi) kaydedildi. Uygulamanın test edilen paketi 0.11. Git tabanı `6cbbe3b`. Bu oturum commit mesajı `docs: review UniPeg 0.11 interface and priorities`. Proje durumu güncellendi. Fiziksel ekran ve öğrenci gözlemi, 0.12 kapsamı ve katalog dağıtım kararları açık.
 
+## 10 Aralık — 0.12.0 arayüz yerleşimi
+
+`prototype/interface-refinement` tabanı `7271d91`. Bugün'de ana harcama denemesi, işlem ayrıntısına giden sıradaki ödeme, gerçekleşen kayıt satırları, Plan'da Bütçe/Takvim ve korunan vade, Keşfet'te katlanabilir filtre ve yönetim, Ayarlar'da grup ve silme onayı uygulandı. Defter ve katalog biçimleri ortak. [Ekran yerleşimi](../design/V1_INTERFACE_AND_LOCALIZATION.md#012-yerel-prototip), [kabul betiği](../../app/scripts/verify-interface.py), proje durumu ve değişiklik kaydı güncellendi.
+
+75 otomatik test, TypeScript, 0.11'den mobil web geçişi, 250 TL pay ve 180 TL deneme, başa baş/açık/eksik tutar, TR/EN/DE, kampüs, kart, yedek ve geri yükleme geçti. İlk arayüz denetiminde boş deftere yedek geri yükleme mesajının ekranla birlikte sıfırlandığı görüldü. Yedek ekranı aynı konumda tutularak düzeltildi ve yeniden doğrulandı. Android ARM64 APK sürüm 12, 0.11 ile aynı test imzası, 16 KB hizalama ve paket denetimi geçti. iOS Hermes kod paketi hazır. Fiziksel cihaz, ekran okuyucu, imzalı iOS paketi ve öğrenci karşılaştırması açık. Commit mesajı `feat: refine the UniPeg decision and campus interface`.
+
 ## Devam promptu
 
 ```text
-Unipeg projesinde prototype/encrypted-backup dalından devam et. AGENTS.md okuma sırasını izle. 0.11 arayüz bulgularından Bugün → Harcama dene → Plan/Takvim ana yolunu, ayrıca Keşfet ve Ayarlar gruplarını tasarım adayı olarak incele. Aynı sentetik defterlerle 0.11'i temel al. 0.11 şifreli dosya biçimini ve katalog/kişisel veri ayrımını koru. Katalog imza ve otomatik dağıtım seçeneklerini D06/D10/D12 altında mevcut çevrimdışı güncellemeyle ayrı kıyasla.
+Unipeg projesinde prototype/interface-refinement dalından devam et. AGENTS.md okuma sırasını izle. 0.12 yerleşimini ve veri uyumluluğunu temel al. Yetkili fiziksel cihaz kanıtı varsa ilk karar ve erişilebilirlik sonuçlarını kaydet. Kampüs kapsamını büyütürken katalog imza ve otomatik dağıtım seçeneklerini D06/D10/D12 altında mevcut çevrimdışı güncellemeyle ayrı kıyasla.
 ```

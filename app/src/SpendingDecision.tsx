@@ -123,6 +123,9 @@ export function RoomExplanation({ ledger, language, useExpected, result, close }
     <Text style={formStyles.detail}>{w('openingNow')} · {show(result.available)}</Text>
     {through && <Text style={formStyles.hint}>{t(language, 'through')} · {date(language, through, 'full')}</Text>}
     {incomplete && <Text style={formStyles.warning}>{w('missingTitle')}</Text>}
+    {result.missing.slice(0, 5).map(({ id, name, reason }) => <Text key={id} style={formStyles.hint}>
+      {name} · {w(reason === 'date' ? 'missingDate' : reason === 'amount' ? 'missingAmount' : 'overdue')}
+    </Text>)}
     {tightest && <>
       <Text style={formStyles.title}>{w('lowestPoint')}</Text>
       <Text style={tightest.worst < 0 ? formStyles.warning : formStyles.amount}>{date(language, tightest.day, 'full')} · {show(tightest.worst)}</Text>

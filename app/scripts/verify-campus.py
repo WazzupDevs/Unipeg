@@ -1,5 +1,6 @@
 """Exercise Discover and a 0.6 workspace upgrade in the mobile web export."""
 import argparse
+import re
 from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -47,9 +48,15 @@ with sync_playwright() as driver:
     page.on('pageerror', lambda error: errors.append(str(error)))
 
     def button(name):
+        if name == 'Kampüsü değiştir':
+            return page.get_by_role('button', name=re.compile(r'^Kampüsü değiştir(?: · .+)?$'))
         return page.get_by_role('button', name=name, exact=True)
 
     def tap(name):
+        if name in ('Eğlence', 'Ücretsiz giriş', 'Tümü') and button(name).count() == 0:
+            page.get_by_role('button', name=re.compile(r'^Filtreler(?: · .+)?$')).click()
+        if name in ('Yer veya etkinlik ekle', 'Katalog paketi yükle') and button(name).count() == 0:
+            button('Yerler ve katalog').click()
         button(name).click()
 
     def field(name):

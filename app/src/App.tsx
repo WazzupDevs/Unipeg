@@ -9,7 +9,6 @@ import {
   forecast, initial, monthEnd, opening, parseExpense, scenarioEntries, shortEnd, termEnd, today,
   type Entry, type Language, type Preferences,
 } from './budget';
-import { agendaWord } from './agendaText';
 import { TodayAgenda, VisitAgenda } from './VisitAgenda';
 import { CampusWeekPreview } from './CampusWeekPreview';
 import { BackupSettings, type RestoreResult } from './BackupSettings';
@@ -21,8 +20,8 @@ import { campusWord } from './campusText';
 import { readCatalog, readPreferences, readWorkspace, restoreSavedWorkspace, writeCatalog, writePreferences, writeWorkspace } from './storage';
 import { forecastDay, localDay } from './ledger';
 import { removeLedger, replaceLedger, undoLedger, type Workspace } from './ledgerState';
-import { LedgerPicker, LedgerScreen } from './LedgerScreen';
-import { Action } from './ledgerControls';
+import { defaultPlanSelection, LedgerPicker, LedgerScreen, type PlanSelection } from './LedgerScreen';
+import { Action, formStyles } from './ledgerControls';
 import { word } from './ledgerText';
 import { date, figure, money, t, unit } from './text';
 
@@ -50,7 +49,7 @@ function Button({ title, onPress, primary = false, disabled = false }: {
   );
 }
 
-function Brand({ language, demo, personal }: { language: Language; demo: boolean; personal: boolean }) {
+function Brand({ language, demo }: { language: Language; demo: boolean }) {
   return (
     <View style={styles.header}>
       <View style={styles.brand}>
@@ -61,8 +60,8 @@ function Brand({ language, demo, personal }: { language: Language; demo: boolean
         </View>
         <Text style={styles.wordmark}>UniPeg</Text>
       </View>
-      {(demo || personal) && <View style={styles.sample}>
-        <Text style={styles.sampleText}>{demo ? t(language, 'sample') : word(language, 'personal')}</Text>
+      {demo && <View style={styles.sample}>
+        <Text style={styles.sampleText}>{t(language, 'sample')}</Text>
       </View>}
     </View>
   );
@@ -361,6 +360,7 @@ export default function App() {
   const [saveError, setSaveError] = useState(false);
   const [saving, setSaving] = useState(false);
   const [tab, setTab] = useState<Tab>('today');
+  const [plan, setPlan] = useState<{ ledgerId: string; selection: PlanSelection } | null>(null);
   const [agenda, setAgenda] = useState<{ id?: string } | null>(null);
   const openAgenda = (id?: string) => { setAgenda({ id }); setTab('plan'); };
   const [discoverTarget, setDiscoverTarget] = useState<string | undefined>();
@@ -374,6 +374,7 @@ export default function App() {
   const scrollTop = useCallback(() => { scroll.current?.scrollTo({ y: 0, animated: false }); }, []);
   const language = prefs?.language ?? initial.language;
   const activeLedger = workspace?.ledgers.find((ledger) => ledger.id === workspace.active);
+  const activePlan = plan && plan.ledgerId === activeLedger?.id ? plan.selection : defaultPlanSelection;
   const demo = workspace?.active === 'demo';
   const activeDay = activeLedger ? forecastDay(activeLedger, calendarDay) : calendarDay;
   const campusState = workspace?.campus;
@@ -477,13 +478,18 @@ export default function App() {
   const entries = useMemo(() => scenarioEntries(prefs?.delayed ?? false), [prefs?.delayed]);
   const short = useMemo(() => forecast(entries, shortEnd, prefs?.expense), [entries, prefs?.expense]);
   const term = useMemo(() => forecast(entries, termEnd, prefs?.expense), [entries, prefs?.expense]);
+  const dataSettings = workspace && <View style={formStyles.block}>
+    <Text accessibilityRole="header" style={styles.sectionTitle}>{word(language, 'dataSettings')}</Text>
+    <BackupSettings language={language} workspace={workspace} disabled={saving} restore={restoreBackup} />
+  </View>;
+  const personalSettings = prefs && <LanguageSettings prefs={prefs} save={save} disabled={saving} />;
 
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
       <StatusBar style="dark" />
       <SafeAreaView style={styles.safeArea}>
         <KeyboardAvoidingView style={styles.shell} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-          <Brand language={language} demo={demo} personal={Boolean(activeLedger)} />
+          <Brand language={language} demo={demo} />
           {prefs && workspace ? (
             <>
               <ScrollView ref={scroll} showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContents} keyboardShouldPersistTaps="handled">
@@ -515,7 +521,9 @@ export default function App() {
                     backToBudget={() => setAgenda(null)} discover={() => switchTab('discover')} revisit={revisit} /> : activeLedger
                     ? <LedgerScreen key={`${activeLedger.id}-${tab}`} ledger={activeLedger} tab={tab}
                       current={activeDay} language={language} busy={saving} scrollTop={scrollTop}
-                      openAgenda={openAgenda}
+                      openAgenda={openAgenda} planSelection={activePlan}
+                      onPlanChange={(selection) => setPlan({ ledgerId: activeLedger.id, selection })}
+                      settings={tab === 'settings' ? personalSettings : undefined}
                       daily={tab === 'today' && <>
                         <TodayAgenda ledger={activeLedger} current={activeDay} language={language}
                           openAgenda={openAgenda} discover={() => switchTab('discover')} />
@@ -526,18 +534,18 @@ export default function App() {
                       onUndo={() => saveWorkspace(undoLedger(workspace, activeLedger.id))}
                       onSwitch={() => { void saveWorkspace({ ...workspace, active: null }); }}
                       onDelete={() => { void saveWorkspace(removeLedger(workspace, activeLedger.id)); }} />
-                    : <LedgerPicker workspace={workspace} language={language} current={calendarDay} busy={saving} scrollTop={scrollTop}
+                    : tab === 'settings' ? <>
+                      <Text accessibilityRole="header" style={formStyles.heading}>{t(language, 'settings')}</Text>
+                      {personalSettings}
+                    </> : <LedgerPicker workspace={workspace} language={language} current={calendarDay} busy={saving} scrollTop={scrollTop}
+                      discover={tab === 'today' ? () => switchTab('discover') : undefined}
                       onOpen={(active) => { void saveWorkspace({ ...workspace, active }).then((ok) => { if (ok) setTab('today'); }); }}
                       onCreate={(value) => saveWorkspace(replaceLedger(workspace, value)).then((ok) => {
                         if (ok) setTab('today');
                         return ok;
                       })} />}
-                  {!activeLedger && tab === 'today' && <View style={styles.entryList}>
-                    <Action label={agendaWord(language, 'firstStart')} secondary onPress={() => switchTab('discover')} />
-                  </View>}
-                  {tab === 'settings' && <LanguageSettings prefs={prefs} save={save} disabled={saving} />}
                 </>}
-                {tab === 'settings' && <BackupSettings language={language} workspace={workspace} disabled={saving} restore={restoreBackup} />}
+                {tab === 'settings' && dataSettings}
               </ScrollView>
               <TabBar tab={tab} language={language} setTab={switchTab} />
               {demo && expenseOpen && <ExpenseSheet prefs={prefs} entries={entries} save={save} saving={saving} saveError={saveError}

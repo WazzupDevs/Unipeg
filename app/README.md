@@ -1,6 +1,6 @@
 # UniPeg cihaz prototipi
 
-UniPeg çevrimdışı bir kişisel bütçe defteri açar. 0.11.0 kişisel defteri, takvimi, yerleri ve favorileri parola korumalı dosyaya aktarır. 0.1.0'daki 1 Ocak–31 Mart 2027 tarihli sentetik defter **Örnek defteri aç** yolundan denenebilir. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
+UniPeg çevrimdışı bir kişisel bütçe defteri açar. 0.12.0 Bugün, Plan/Takvim, Keşfet ve Ayarlar akışlarını düzenler. 1 Ocak–31 Mart 2027 tarihli sentetik defter **Örneklerle dene → Örnek defteri aç** yolundan denenebilir. Türkçe, İngilizce ve Almanca arayüz sistem yazı tipini kullanır.
 
 ## Çalıştırma
 
@@ -20,6 +20,13 @@ npm run android:verify
 - iOS kaynakları aynı ekran ve hesap kodunu kullanır. Mac üzerinde `npm run ios` ile yüklenebilir cihaz/simülatör derlemesi denenir.
 
 Android yapılandırmasında ağ ve harici dosya izinleri kaldırılır. 0.1.0 tercihi ve örnek senaryo korunur. 0.2.0 defterleri tek doğrulanmış işlemle ayrı SQLite tablosuna yazılır. Hesaplama ve kayıt çevrimdışı yürür. Gerçek cihaz performansı, işletim sistemi yedeği ve geri yükleme davranışı ayrı [cihaz kabul planında](../docs/testing/FIRST_DEVICE_ACCEPTANCE.md) doğrulanır.
+
+## 0.12.0 arayüz yerleşimi
+
+- Bugün'de **Harcama dene**, hesabın ayrıntısı ve sıradaki işleme doğrudan bağlantı. **Plan → Bütçe planı / Takvim** geçişinde bütçenin son seçilen dönemi korunur.
+- Keşfet'te **Filtreler** ve **Yerler ve katalog** açılır. Ayarlar'da yedek, dil ve defter ayrı gruplarda. Silme işlemi **Defter ayrıntıları** içinde onaylanır.
+- 75 otomatik test ve TypeScript geçti. 0.11 defteriyle 320/390 piksel arayüz, üç dil, harcama, takvim, kampüs paketi ve şifreli yedek akışları denendi. Tekrar için `python scripts/verify-interface.py <0.11-web> <0.12-web>`.
+- Android ARM64 APK, sürüm kodu 12 ve 0.11 ortak test imzası. Dosya 27.990.502 bayt, SHA-256 `ed1b539f199d7a67ec818c4c438a989020384d35d7a458f85a25734115064776`. iOS Hermes kod paketi üretildi. Fiziksel cihaz testi ve iOS cihaz imzası açık.
 
 ## 0.11.0 şifreli yedek
 

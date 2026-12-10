@@ -52,6 +52,8 @@ const copy = {
   changeCampus: ['Kampüsü değiştir', 'Change campus', 'Campus wechseln'],
   addCampus: ['Üniversitemi ekle', 'Add my university', 'Meine Universität hinzufügen'],
   ownCampus: ['Üniversite ve kampüs', 'University and campus', 'Universität und Campus'],
+  filters: ['Filtreler', 'Filters', 'Filter'],
+  manageCatalog: ['Yerler ve katalog', 'Manage places and catalog', 'Orte und Katalog verwalten'],
   university: ['Üniversite adı', 'University name', 'Name der Universität'],
   campusName: ['Kampüs adı (isteğe bağlı)', 'Campus name (optional)', 'Campusname (optional)'],
   city: ['Şehir', 'City', 'Stadt'],

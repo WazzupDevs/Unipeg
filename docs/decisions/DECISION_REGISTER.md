@@ -320,6 +320,12 @@ D14 takvim araştırma girdisi olarak ay sonu, günü sonradan belirleme ve tek 
 - **Prototip** — D07, D10 ve D12 için şifreli dosya, parola denetimi, yedek önizlemesi ve açık geri yükleme onayı. Kapsam kişisel çalışma alanı. [Dosya biçimi ve kontroller](../design/LOCAL_BACKUP.md)
 - **Sınır** — Üretimdeki veri yönetimi ve kurtarma kararları araştırma aşamasında. Kataloğun doğrulaması, imzalanması ve otomatik dağıtımı için D06/D10/D12 kapsamında ayrı karar açık.
 
+### 0.12 arayüz yerleşimi
+
+- **Kayıt** — Proje sahibi 2026-12-10 tarihinde 0.11 ekran incelemesinin ardından geliştirmeye devam edilmesini istedi.
+- **Prototip** — Bugün harcama kararı ve sıradaki ödeme, Plan/Takvim seçimi, Keşfet ve Ayarlar yerleşimi. Aynı defter, hesap kuralları ve katalog veri ayrımı kullanılır. [Arayüz kabulü](../design/V1_INTERFACE_AND_LOCALIZATION.md#012-yerel-prototip)
+- **Açık** — Öğrenci kullanılabilirlik karşılaştırması, imzalı iOS cihaz doğrulaması, D02 V1 kapsamı ve D06/D10/D12 imzalı katalog dağıtımı.
+
 ## Durum sözlüğü
 
 | Durum | Gerekçe |

@@ -2,6 +2,7 @@ import type { Language } from './budget';
 
 const copy = {
   agenda: ['Takvim', 'Calendar', 'Kalender'],
+  allVisits: ['Takvime dön', 'Back to calendar', 'Zurück zum Kalender'],
   weekly: ['Önümüzdeki 7 gün', 'Next 7 days', 'Nächste 7 Tage'],
   upcoming: ['Tüm planlar', 'All plans', 'Alle Pläne'],
   history: ['Geçmiş', 'History', 'Verlauf'],

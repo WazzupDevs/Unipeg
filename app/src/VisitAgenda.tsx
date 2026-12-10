@@ -5,7 +5,7 @@ import { agendaWord } from './agendaText';
 import { campusWord } from './campusText';
 import { RecordCardExpense } from './CardAndWeekly';
 import { yearEnd, type Day, type Ledger, type Occurrence } from './ledger';
-import { Action, Choices, Field, FormActions, amountInput, formStyles, optionalDate, optionalMoney } from './ledgerControls';
+import { Action, Choices, Field, FormActions, PlanTabs, amountInput, formStyles, optionalDate, optionalMoney } from './ledgerControls';
 import { makeId, OccurrenceForm, PostedForm } from './ledgerForms';
 import { ledgerMoney, word } from './ledgerText';
 import { date, t } from './text';
@@ -133,13 +133,12 @@ export function VisitAgenda({ ledger, current, language, busy, initialId, save, 
 
   return <>
     <Text accessibilityRole="header" style={formStyles.heading}>{t(language, 'plan')}</Text>
-    <View style={formStyles.wrap}>
-      <Action label={entry ? w('agenda') : w('budget')} onPress={entry ? close : backToBudget} secondary />
-      {undo && <Action label={word(language, 'undoChange')} disabled={busy} onPress={() => { void undo().then((ok) => { if (ok) back(); }); }} secondary />}
-    </View>
+    <PlanTabs language={language} calendar select={backToBudget} />
+    {entry && <Action label={w('allVisits')} onPress={close} tone="quiet" />}
+    {undo && <Action label={word(language, 'undoChange')} disabled={busy} onPress={() => { void undo().then((ok) => { if (ok) back(); }); }} tone="quiet" />}
     {entry ? <View style={formStyles.case}>
       <Text accessibilityRole="header" style={formStyles.heading}>{entry.name}</Text>
-      <Text style={formStyles.hint}>{[date(language, entry.visit.day, 'full'), entry.visit.area].filter(Boolean).join(' · ')}</Text>
+      <Text style={formStyles.hint}>{[w('planDay'), date(language, entry.visit.day, 'full'), entry.visit.area].filter(Boolean).join(' · ')}</Text>
       <Text style={formStyles.title}>{w(entry.status === 'scheduled' ? 'planned' : entry.status)}</Text>
       <Text style={formStyles.label}>{w('estimate')} · {show(entry.visit.entry + entry.visit.transport + entry.visit.extras)}</Text>
       <View style={styles.breakdown}>
